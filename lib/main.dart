@@ -324,12 +324,19 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
 
       bool matchesSub = true;
       if (activeCategory == 'properties') {
-        if (activeSubFilter == '2bhk') matchesSub = item.title.contains('2BHK');
-        else if (activeSubFilter == 'city') matchesSub = item.isCity;
-        else if (activeSubFilter == 'outskirts') matchesSub = !item.isCity;
-        else if (activeSubFilter == 'ai_pick') matchesSub = item.isAiPick;
-        else if (activeSubFilter == 'metro') matchesSub = item.nearMetro;
-        else if (activeSubFilter == 'bus_stop') matchesSub = item.nearBusStop;
+        if (activeSubFilter == '2bhk') {
+          matchesSub = item.title.contains('2BHK');
+        } else if (activeSubFilter == 'city') {
+          matchesSub = item.isCity;
+        } else if (activeSubFilter == 'outskirts') {
+          matchesSub = !item.isCity;
+        } else if (activeSubFilter == 'ai_pick') {
+          matchesSub = item.isAiPick;
+        } else if (activeSubFilter == 'metro') {
+          matchesSub = item.nearMetro;
+        } else if (activeSubFilter == 'bus_stop') {
+          matchesSub = item.nearBusStop;
+        }
       }
 
       return matchesCat && matchesSearch && matchesSub;
