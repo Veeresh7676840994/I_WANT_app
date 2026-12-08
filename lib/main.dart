@@ -230,15 +230,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: 'Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)',
       priceText: '₹20,899',
       source: 'Flipkart vs. Amazon India vs. Nearby Store • Koramangala',
-      badge: 'Best Value: Flipkart',
+      badge: '★ AI PICK: Flipkart (₹20,899)',
       bestValuePlatform: 'Flipkart Deals (Flat ₹1,100 Bank Offer + Free Delivery)',
-      aiSuggestion: 'AI Suggestion: Flipkart offers lowest net price (₹20,899). Nearby Brand Store offers instant pickup at ₹21,499.',
+      aiSuggestion: 'AI PICK SUGGESTION: Flipkart offers the Best Value to Buy at ₹20,899 (Save ₹1,100 via bank discount). Nearby Brand Store recommended for instant pickup at ₹21,499 with free glass guard.',
       analysis: '7000mAh battery • 50MP Sony OIS camera • 1-yr Motorola brand warranty',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Flipkart Super Deals', 'price': '₹20,899', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹1,100 bank discount'},
-        {'dealer': 'Amazon India', 'price': '₹21,999', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹3,000'},
-        {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes tempered glass + back cover'},
+        {'dealer': 'Flipkart Super Deals', 'price': '₹20,899', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,100 bank discount', 'isBest': 'true'},
+        {'dealer': 'Amazon India', 'price': '₹21,999', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹3,000', 'isBest': 'false'},
+        {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes free tempered glass + back cover', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
@@ -248,15 +248,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
       priceText: '₹1,19,999',
       source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar',
-      badge: 'Best Value: Nearby Store',
+      badge: '★ AI PICK: Nearby Store',
       bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
-      aiSuggestion: 'AI Suggestion: Nearby Brand Store is best for instant pickup & cashback. Amazon is best for No-Cost EMI.',
+      aiSuggestion: 'AI PICK SUGGESTION: Nearby Brand Store is the Best Value to Buy (Instant ₹8,000 Cashback + Free Armor Case + Instant Handover).',
       analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free case + ₹8k cashback'},
-        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer'},
+        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': '★ AI PICK & BEST VALUE: Free case + ₹8k cashback', 'isBest': 'true'},
+        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months', 'isBest': 'false'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
@@ -266,14 +266,14 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: 'Mivi One 5G TWS Earbuds / Noise Cancelling Earbuds',
       priceText: '₹1,399',
       source: 'Flipkart vs. Amazon India vs. Nearby Electronics Hub',
-      badge: 'Best Value: Flipkart',
+      badge: '★ AI PICK: Flipkart',
       bestValuePlatform: 'Flipkart Deals (Special Launch Price ₹1,399)',
-      aiSuggestion: 'AI Suggestion: Flipkart offers lowest launch rate ₹1,399 vs Amazon ₹1,599.',
+      aiSuggestion: 'AI PICK SUGGESTION: Flipkart is the Best Value to Buy at launch rate ₹1,399 (Save ₹200 vs Amazon).',
       analysis: '50-hour playback • Low latency gaming mode • 1-year Mivi warranty',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Flipkart Special Deal', 'price': '₹1,399', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat 55% Off deal'},
-        {'dealer': 'Amazon India', 'price': '₹1,599', 'eta': '2 Days', 'note': 'Standard delivery'},
+        {'dealer': 'Flipkart Special Deal', 'price': '₹1,399', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Flat 55% Off deal', 'isBest': 'true'},
+        {'dealer': 'Amazon India', 'price': '₹1,599', 'eta': '2 Days', 'note': 'Standard delivery', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
@@ -283,13 +283,13 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: 'Honda SP 125 • Disc Spec',
       priceText: '₹1,04,500',
       source: 'Verified Showroom • Indiranagar, Bengaluru',
-      badge: 'Multi-Dealer Matrix',
-      aiSuggestion: 'AI Suggestion: Ananda Honda has immediate delivery; Surakshaa Motors includes free helmet.',
+      badge: '★ AI PICK: Ananda Honda',
+      aiSuggestion: 'AI PICK SUGGESTION: Ananda Honda is the Best Value to Buy (₹1,03,800 + Immediate Delivery + First Year Roadside Assist).',
       analysis: 'Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover'},
-        {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': 'First year roadside assist included'},
+        {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': '★ AI PICK & BEST VALUE: First year roadside assist included', 'isBest': 'true'},
+        {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
@@ -299,8 +299,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: '2BHK Independent Floor • HSR Layout / Electronic City',
       priceText: '₹18,500/mo',
       source: 'City Inside • Near Main Road • Near Namma Metro & BMTC Bus Stop',
-      badge: '2BHK Rate • City Zone',
-      aiSuggestion: 'AI Suggestion: Direct owner listing saves ₹18,500 brokerage fee.',
+      badge: '★ AI PICK: Direct Owner',
+      aiSuggestion: 'AI PICK SUGGESTION: Direct Owner Listing is the Best Value to Buy/Rent (Zero Brokerage saves ₹18,500 upfront).',
       analysis: '2BHK Rate ₹28/sq.ft • Cauvery Water + Borewell • No Brokerage',
       isAiPick: true,
       isCity: true,
@@ -308,7 +308,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       nearMainRoad: true,
       nearBusStop: true,
       quotes: [
-        {'dealer': 'Direct Owner Listing', 'price': '₹18,500/mo', 'eta': 'Immediate Move-In', 'note': 'Deposit 3 months • 24x7 Water'},
+        {'dealer': 'Direct Owner Listing', 'price': '₹18,500/mo', 'eta': 'Immediate Move-In', 'note': '★ AI PICK & BEST VALUE: Deposit 3 months • Zero Brokerage', 'isBest': 'true'},
       ],
     ),
   ];
@@ -652,7 +652,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                             Expanded(
                               child: Text(
                                 item.aiSuggestion,
-                                style: TextStyle(color: widget.textPrimary, fontSize: 11, fontWeight: FontWeight.w500),
+                                style: TextStyle(color: widget.textPrimary, fontSize: 11, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],
@@ -950,29 +950,88 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Quotes: ${item.title}', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16)),
-            const SizedBox(height: 12),
-            ...item.quotes.map((q) => Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: widget.bg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
+            const SizedBox(height: 8),
+
+            // AI PICK & BEST VALUE BOX AT TOP OF MODAL
+            if (item.aiSuggestion.isNotEmpty) ...[
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: widget.gold, width: 1.5),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.stars, color: Color(0xFFEAB308), size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        item.aiSuggestion,
+                        style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
+
+            ...item.quotes.map((q) {
+              final isBest = q['isBest'] == 'true';
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: isBest ? widget.gold.withValues(alpha: 0.12) : widget.bg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: isBest ? widget.gold : widget.borderColor, width: isBest ? 1.8 : 1.0),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(q['dealer']!, style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13)),
+                          Row(
+                            children: [
+                              Text(q['dealer']!, style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13)),
+                              if (isBest) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.green,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text('★ BEST VALUE TO BUY', style: TextStyle(color: Colors.black, fontSize: 9, fontWeight: FontWeight.w900)),
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 2),
                           Text(q['note']!, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
+                          Text('ETA: ${q['eta']!}', style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 10, fontWeight: FontWeight.bold)),
                         ],
                       ),
-                      ElevatedButton(
-                        onPressed: () => lockQuote(item.title, q['dealer']!, q['price']!),
-                        style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
-                        child: const Text('Lock Quote', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
-                      )
-                    ],
-                  ),
-                )),
+                    ),
+                    const SizedBox(width: 8),
+                    Column(
+                      children: [
+                        Text(q['price']!, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.w900, fontSize: 14)),
+                        const SizedBox(height: 4),
+                        ElevatedButton(
+                          onPressed: () => lockQuote(item.title, q['dealer']!, q['price']!),
+                          style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
+                          child: const Text('Lock Quote', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              );
+            }),
           ],
         ),
       ),
