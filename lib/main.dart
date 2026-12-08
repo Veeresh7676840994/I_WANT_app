@@ -392,9 +392,9 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: widget.gold.withOpacity(0.15),
+                    color: widget.gold.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: widget.gold.withOpacity(0.4)),
+                    border: Border.all(color: widget.gold.withValues(alpha: 0.4)),
                   ),
                   child: Text(
                     'WEB',
@@ -472,7 +472,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               filled: true,
               fillColor: widget.cardBg,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold.withOpacity(0.5))),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold.withValues(alpha: 0.5))),
               focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold, width: 2)),
             ),
           ),
@@ -525,9 +525,9 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: widget.gold.withOpacity(0.15),
+                            color: widget.gold.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: widget.gold.withOpacity(0.4)),
+                            border: Border.all(color: widget.gold.withValues(alpha: 0.4)),
                           ),
                           child: Text(item.badge, style: TextStyle(color: widget.gold, fontSize: 10, fontWeight: FontWeight.bold)),
                         ),
@@ -542,9 +542,9 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.12),
+                          color: Colors.green.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.green.withOpacity(0.3)),
+                          border: Border.all(color: Colors.green.withValues(alpha: 0.3)),
                         ),
                         child: Text(
                           '★ Best Value: ${item.bestValuePlatform}',
@@ -649,7 +649,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withOpacity(0.3))),
+                  decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withValues(alpha: 0.3))),
                   child: const Text('🔔 Price Alert: Honda SP 125 price dropped by ₹1,200 at Ananda Honda', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
                 ),
               ],
@@ -662,7 +662,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               itemBuilder: (ctx, i) => Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.gold.withOpacity(0.4))),
+                decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.gold.withValues(alpha: 0.4))),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -695,7 +695,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: widget.gold.withOpacity(0.4))),
+            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: widget.gold.withValues(alpha: 0.4))),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -758,7 +758,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           // Delete Personal Info Section ("backend it should be saved")
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.red.withOpacity(0.4))),
+            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.red.withValues(alpha: 0.4))),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -816,7 +816,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: isSelected ? widget.gold.withOpacity(0.2) : widget.cardBg,
+          color: isSelected ? widget.gold.withValues(alpha: 0.2) : widget.cardBg,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: isSelected ? widget.gold : widget.borderColor),
         ),
