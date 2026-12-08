@@ -75,13 +75,13 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType;
+  final String subType; // "phone", "laptop", "headphone", "speaker", "tv", "rental", "bike", "car", "tanker"
   final String title;
   final String priceText;
   final String source;
   final String badge;
   final String analysis;
-  final String bestValuePlatform; // e.g., "Flipkart", "Nearby Store", "Swiggy", "Zomato", "Direct"
+  final String bestValuePlatform;
   final bool isAiPick;
   final bool isCity;
   final bool nearMetro;
@@ -142,7 +142,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   String searchQuery = '';
   String activeCategory = 'all';
   String activeSubFilter = 'all';
-  int activeTab = 0; // 0 = Home/Feed, 1 = Saved Hub, 2 = Enquiries & Reports, 3 = Profile
+  int activeTab = 0;
 
   List<Map<String, String>> savedCarts = [];
   List<Map<String, String>> savedItems = [];
@@ -223,12 +223,12 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 3. Electronics & Gadgets (Best Value: Flipkart vs Amazon vs Nearby Store)
+    // 3. Electronics & Gadgets (Separated: Phone, Laptop, Headphone, Speaker, TV)
     CatalogItem(
-      id: 'el_1',
+      id: 'el_phone_1',
       categoryKey: 'electronics',
       subType: 'phone',
-      title: 'Samsung Galaxy S24 Ultra (256GB)',
+      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
       priceText: '₹1,19,999',
       source: 'Flipkart vs. Amazon vs. Nearby Brand Store • Koramangala',
       badge: 'Best Value: Nearby Store',
@@ -241,8 +241,91 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Amazon India', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months'},
       ],
     ),
+    CatalogItem(
+      id: 'el_phone_2',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Apple iPhone 15 Pro Max (256GB - Natural Titanium)',
+      priceText: '₹1,34,900',
+      source: 'Flipkart vs. Amazon vs. Imagine Apple Store • Indiranagar',
+      badge: 'Best Value: Flipkart',
+      bestValuePlatform: 'Flipkart Deals (Flat ₹9,000 HDFC Card Instant Discount)',
+      analysis: 'Apple Care+ eligible • Authorized Apple Service 1.2 km away',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Flipkart Super Deals', 'price': '₹1,34,900', 'eta': 'Tomorrow', 'note': 'BEST VALUE: ₹9k HDFC discount'},
+        {'dealer': 'Imagine Apple Store (Indiranagar)', 'price': '₹1,39,900', 'eta': 'Instant Pickup', 'note': 'Includes original 20W charger'},
+        {'dealer': 'Amazon India', 'price': '₹1,36,500', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹15,000'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_laptop_1',
+      categoryKey: 'electronics',
+      subType: 'laptop',
+      title: 'Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
+      priceText: '₹1,24,900',
+      source: 'Flipkart vs. Amazon vs. SP Road Laptop Hub',
+      badge: 'Best Value: SP Road Partner',
+      bestValuePlatform: 'SP Road Authorized Store (Free Sleeve + USB-C Hub)',
+      analysis: 'Battery service reserve ₹2,100/yr • 18-hr real battery run • GST invoice',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'SP Road Authorized Laptop Store', 'price': '₹1,24,900', 'eta': 'Same Day', 'note': 'BEST VALUE: Free multi-port hub'},
+        {'dealer': 'Amazon Electronics', 'price': '₹1,26,900', 'eta': 'Tomorrow', 'note': 'Standard brand warranty'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,25,500', 'eta': '2 Days', 'note': 'No-cost EMI 18 months'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_headphone_1',
+      categoryKey: 'electronics',
+      subType: 'headphone',
+      title: 'Sony WH-1000XM5 Wireless Noise-Cancelling Headphones',
+      priceText: '₹26,990',
+      source: 'Amazon vs. Flipkart vs. Croma / Reliance Digital',
+      badge: 'Best Value: Amazon',
+      bestValuePlatform: 'Amazon India (Flat ₹3,000 Coupon + ICICI Cashback)',
+      analysis: '30-hr battery life • Replacement ear-cushion SLA 24 hrs • 1-yr Sony warranty',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Amazon India Deals', 'price': '₹26,990', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹3,000 coupon'},
+        {'dealer': 'Croma Digital (Koramangala)', 'price': '₹28,990', 'eta': 'Instant Pickup', 'note': 'Includes demo + setup'},
+        {'dealer': 'Flipkart Deals', 'price': '₹27,500', 'eta': '2 Days', 'note': 'Standard bank offer'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_speaker_1',
+      categoryKey: 'electronics',
+      subType: 'speaker',
+      title: 'JBL Charge 5 Portable Waterproof Bluetooth Speaker (40W)',
+      priceText: '₹13,499',
+      source: 'Amazon vs. Flipkart vs. Nearby Brand Store',
+      badge: 'Best Value: Nearby Store',
+      bestValuePlatform: 'Nearby JBL Brand Store (Free Carrying Case & Instant Pickup)',
+      analysis: 'IP67 dust & water resistant • Built-in powerbank • Authorized JBL hub',
+      isAiPick: false,
+      quotes: [
+        {'dealer': 'JBL Brand Store (Indiranagar)', 'price': '₹13,499', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free hard case'},
+        {'dealer': 'Amazon Electronics', 'price': '₹13,999', 'eta': 'Tomorrow', 'note': 'Standard delivery'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_tv_1',
+      categoryKey: 'electronics',
+      subType: 'tv',
+      title: 'LG 55-inch 4K Smart OLED TV (OLED55C3)',
+      priceText: '₹1,14,990',
+      source: 'Reliance Digital vs. Croma vs. Flipkart',
+      badge: 'Best Value: Reliance Digital',
+      bestValuePlatform: 'Reliance Digital (Free Installation + 3-Year Panel Warranty)',
+      analysis: 'Panel replacement SLA < 48 hrs • Free wall-mount installation',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Reliance Digital (HSR)', 'price': '₹1,14,990', 'eta': 'Same Day Wallmount', 'note': 'BEST VALUE: 3-yr panel warranty'},
+        {'dealer': 'Croma Megastore', 'price': '₹1,16,500', 'eta': 'Tomorrow', 'note': 'Free soundbar combo offer'},
+      ],
+    ),
 
-    // 4. Food Delivery App Portal (Swiggy vs Zomato vs Ownly vs Direct)
+    // 4. Food Delivery App Portal
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -337,6 +420,18 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         } else if (activeSubFilter == 'bus_stop') {
           matchesSub = item.nearBusStop;
         }
+      } else if (activeCategory == 'electronics') {
+        if (activeSubFilter == 'phone') {
+          matchesSub = item.subType == 'phone';
+        } else if (activeSubFilter == 'laptop') {
+          matchesSub = item.subType == 'laptop';
+        } else if (activeSubFilter == 'headphone') {
+          matchesSub = item.subType == 'headphone';
+        } else if (activeSubFilter == 'speaker') {
+          matchesSub = item.subType == 'speaker';
+        } else if (activeSubFilter == 'tv') {
+          matchesSub = item.subType == 'tv';
+        }
       }
 
       return matchesCat && matchesSearch && matchesSub;
@@ -349,7 +444,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     });
     Navigator.of(context).pop();
     setState(() {
-      activeTab = 1; // Switch to Saved Hub
+      activeTab = 1;
     });
   }
 
@@ -370,6 +465,21 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         ),
         backgroundColor: Colors.redAccent,
       ),
+    );
+  }
+
+  Widget _buildSubFilterChip(String label, String valueKey) {
+    final isSelected = activeSubFilter == valueKey;
+    return ChoiceChip(
+      label: Text(label, style: TextStyle(fontSize: 11, color: isSelected ? Colors.black : widget.textPrimary, fontWeight: FontWeight.bold)),
+      selected: isSelected,
+      selectedColor: widget.gold,
+      backgroundColor: widget.cardBg,
+      onSelected: (selected) {
+        setState(() {
+          activeSubFilter = selected ? valueKey : 'all';
+        });
+      },
     );
   }
 
@@ -467,7 +577,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             onChanged: (val) => setState(() => searchQuery = val),
             style: TextStyle(color: widget.textPrimary, fontSize: 14),
             decoration: InputDecoration(
-              hintText: widget.isKannada ? 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಹೊಂಡಾ SP 125, 2BHK, ಸ್ವಿಗ್ಗಿ vs ಜೊಮ್ಯಾಟೋ, ಸಿಮೆಂಟ್)...' : 'Ask AI what you want (e.g. Honda SP 125, 2BHK, Swiggy vs Zomato)...',
+              hintText: widget.isKannada ? 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಸ್ಯಾಮ್ಸಂಗ್, ಐಫೋನ್, ಲ್ಯಾಪ್‌ಟಾಪ್, ಸ್ಪೀಕರ್)...' : 'Ask AI what you want (e.g. Samsung, iPhone, Laptop, Speaker)...',
               prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
               filled: true,
               fillColor: widget.cardBg,
@@ -491,15 +601,56 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 2.1,
             children: [
+              _buildCategoryTile('Smartphones & Electronics', 'Phones • Laptops • Headphones • Speakers', Icons.devices, 'electronics'),
               _buildCategoryTile('Rent, House & Land', 'City/Outskirts • 2BHK • Metro/Bus', Icons.location_city, 'properties'),
               _buildCategoryTile('Food Delivery App', 'Swiggy vs Zomato vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
-              _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Store', Icons.devices, 'electronics'),
               _buildCategoryTile('Water Delivery App', '20L RO Cans & 6k/12k Tankers', Icons.water_drop, 'water'),
               _buildCategoryTile('Construction Materials', 'Cement, Steel TMT, Sand & Bricks', Icons.construction, 'construction'),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+
+          // DYNAMIC ELECTRONICS SUB-FILTER BAR
+          if (activeCategory == 'electronics') ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: widget.cardBg,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: widget.gold.withValues(alpha: 0.4)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.isKannada ? 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ವಿಭಾಗದ ಫಿಲ್ಟರ್‌ಗಳು' : 'Electronics & Gadgets Sub-Filters',
+                    style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildSubFilterChip('All Electronics', 'all'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Smartphones', 'phone'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Laptops & MacBooks', 'laptop'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Headphones & Earbuds', 'headphone'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Bluetooth Speakers', 'speaker'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('TVs & Appliances', 'tv'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
 
           // Active Listings Feed
           ListView.builder(
@@ -586,7 +737,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     );
   }
 
-  // TAB 1: SAVED HUB (Carts, Saved Items, Price Alerts, Ask Quotation)
+  // TAB 1: SAVED HUB
   Widget _buildSavedHubTab() {
     return DefaultTabController(
       length: 4,
@@ -611,7 +762,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         ),
         body: TabBarView(
           children: [
-            // Carts
             ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -624,8 +774,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 ),
               ],
             ),
-
-            // Saved Items
             ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: savedItems.length,
@@ -642,8 +790,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 ),
               ),
             ),
-
-            // Price Alerts
             ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -654,8 +800,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 ),
               ],
             ),
-
-            // Ask Quotation
             ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: askedQuotations.length,
@@ -728,7 +872,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     );
   }
 
-  // TAB 3: PROFILE WITH BACKEND DELETION QUEUE
+  // TAB 3: PROFILE
   Widget _buildProfileTab() {
     final TextEditingController deleteController = TextEditingController();
     return SingleChildScrollView(
@@ -738,8 +882,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         children: [
           Text(widget.isKannada ? 'ನನ್ನ ಪ್ರೊಫೈಲ್ & ವಿವರಗಳು' : 'Personal Info & Profile Details', style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
-
-          // User Card
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: widget.borderColor)),
@@ -755,7 +897,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           ),
           const SizedBox(height: 20),
 
-          // Delete Personal Info Section ("backend it should be saved")
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.red.withValues(alpha: 0.4))),
@@ -811,7 +952,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   Widget _buildCategoryTile(String title, String desc, IconData icon, String catKey) {
     final isSelected = activeCategory == catKey;
     return InkWell(
-      onTap: () => setState(() => activeCategory = isSelected ? 'all' : catKey),
+      onTap: () => setState(() {
+        activeCategory = isSelected ? 'all' : catKey;
+        activeSubFilter = 'all';
+      }),
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.all(10),
