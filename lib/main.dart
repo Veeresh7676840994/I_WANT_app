@@ -168,7 +168,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi, 2BHK)...',
+      'searchHint': 'Ask AI what you want (e.g. Meghana Biryani, Empire Kabab, Moto g57, 2BHK)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -177,7 +177,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೋಟೋ g57, ಐಫೋನ್, 2BHK)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಎಂಪೈರ್ ಕಬಾಬ್, 2BHK)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -186,7 +186,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Samsung, iPhone, 2BHK)...',
+      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Biryani, Empire, iPhone)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -195,16 +195,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Samsung, iPhone, 2BHK)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Biryani, Empire, iPhone)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫైల్',
+      'profile': 'ప్రొఫైಲ್',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Samsung, iPhone, 2BHK)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Biryani, Empire, iPhone)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -213,7 +213,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Samsung, iPhone, 2BHK)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Biryani, Empire, iPhone)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -223,6 +223,83 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   };
 
   final List<CatalogItem> catalog = [
+    // 1. Food Delivery - Biryani & Rice
+    CatalogItem(
+      id: 'fd_1',
+      categoryKey: 'food',
+      subType: 'biryani',
+      title: 'Meghana Foods • Special Chicken Biryani (Family Pack)',
+      priceText: '₹340',
+      source: 'Zomato vs. Swiggy vs. Ownly App vs. Direct Restaurant Takeaway',
+      badge: '★ AI PICK: Direct Restaurant (₹340)',
+      bestValuePlatform: 'Direct Takeaway / Ownly (Save ₹65 vs. Swiggy/Zomato)',
+      aiSuggestion: 'AI PICK SUGGESTION: Direct Restaurant / Ownly App is the Best Value to Buy at ₹340 (Zero platform fee & zero surge charge). Swiggy & Zomato charge ₹405 total due to ₹45 delivery + packing fees.',
+      analysis: 'Hot thermal packing • Fresh spices • 35 min delivery SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Direct Restaurant Takeaway / Ownly App', 'price': '₹340', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free extra salan + zero surge fee', 'isBest': 'true'},
+        {'dealer': 'Zomato Delivery', 'price': '₹395', 'eta': '32 Mins', 'note': 'Includes ₹35 packaging + platform fee', 'isBest': 'false'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + rain surge fee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'fd_2',
+      categoryKey: 'food',
+      subType: 'biryani',
+      title: 'Empire Restaurant - Since 1966 • Special Chicken Grill & Biryani Combo',
+      priceText: '₹350',
+      source: 'Zomato vs. Swiggy vs. Empire Direct App',
+      badge: '★ AI PICK: Empire Direct',
+      bestValuePlatform: 'Empire Direct App (Flat ₹50 Off + Free Delivery)',
+      aiSuggestion: 'AI PICK SUGGESTION: Empire Direct App is the Best Value to Buy at ₹350 with flat ₹50 direct coupon. Zomato & Swiggy charge ₹420+ after surge fees.',
+      analysis: 'Signature Empire Grill • Includes Mint Chutney & Salan • Late Night 2 AM Delivery',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Empire Direct Delivery', 'price': '₹350', 'eta': '35 Mins', 'note': '★ AI PICK & BEST VALUE: Flat ₹50 direct discount', 'isBest': 'true'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹420', 'eta': '40 Mins', 'note': 'Includes delivery + distance fee', 'isBest': 'false'},
+        {'dealer': 'Zomato Delivery', 'price': '₹415', 'eta': '38 Mins', 'note': 'Standard packaging fee applied', 'isBest': 'false'},
+      ],
+    ),
+
+    // 2. Food Delivery - Burgers & Fast Food
+    CatalogItem(
+      id: 'fd_3',
+      categoryKey: 'food',
+      subType: 'burger',
+      title: 'Burger King • Veg Whopper Meal + Crispy Fries & Drink',
+      priceText: '₹200',
+      source: 'Zomato vs. Swiggy vs. BK Direct Delivery',
+      badge: '★ AI PICK: Zomato Pro',
+      bestValuePlatform: 'Zomato (50% Off Coupon - Net ₹200 for One)',
+      aiSuggestion: 'AI PICK SUGGESTION: Zomato offers the Best Value to Buy at ₹200 using 50% Off code "WELCOME50". Swiggy is ₹240.',
+      analysis: 'Flame grilled patty • Free Coke refill in-store • 30 min SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Zomato Deals', 'price': '₹200', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 50% Off coupon applied', 'isBest': 'true'},
+        {'dealer': 'BK Direct App', 'price': '₹220', 'eta': '25 Mins', 'note': 'Free Crown + Crown points', 'isBest': 'false'},
+        {'dealer': 'Swiggy Super', 'price': '₹240', 'eta': '32 Mins', 'note': 'Includes ₹40 delivery fee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'fd_4',
+      categoryKey: 'food',
+      subType: 'burger',
+      title: 'KFC • Hot & Crispy 4-Piece Bucket + Dip',
+      priceText: '₹399',
+      source: 'Zomato vs. Swiggy vs. KFC App',
+      badge: '★ AI PICK: KFC App',
+      bestValuePlatform: 'KFC Direct App (Free 2-pc Wings Addon)',
+      aiSuggestion: 'AI PICK SUGGESTION: KFC App gives the Best Value to Buy (₹399 + Free 2-piece Hot Wings addon worth ₹110).',
+      analysis: '100% Original Secret Recipe • Fresh hot thermal bag',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'KFC Direct App', 'price': '₹399', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free 2-pc wings addon', 'isBest': 'true'},
+        {'dealer': 'Zomato Deals', 'price': '₹449', 'eta': '35 Mins', 'note': 'Includes packing charge', 'isBest': 'false'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹459', 'eta': '35 Mins', 'note': 'Standard delivery fee', 'isBest': 'false'},
+      ],
+    ),
+
+    // 3. Electronics & Gadgets
     CatalogItem(
       id: 'el_phone_1',
       categoryKey: 'electronics',
@@ -241,41 +318,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes free tempered glass + back cover', 'isBest': 'false'},
       ],
     ),
-    CatalogItem(
-      id: 'el_phone_2',
-      categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
-      priceText: '₹1,19,999',
-      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar',
-      badge: '★ AI PICK: Nearby Store',
-      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
-      aiSuggestion: 'AI PICK SUGGESTION: Nearby Brand Store is the Best Value to Buy (Instant ₹8,000 Cashback + Free Armor Case + Instant Handover).',
-      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': '★ AI PICK & BEST VALUE: Free case + ₹8k cashback', 'isBest': 'true'},
-        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months', 'isBest': 'false'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer', 'isBest': 'false'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_headphone_1',
-      categoryKey: 'electronics',
-      subType: 'headphone',
-      title: 'Mivi One 5G TWS Earbuds / Noise Cancelling Earbuds',
-      priceText: '₹1,399',
-      source: 'Flipkart vs. Amazon India vs. Nearby Electronics Hub',
-      badge: '★ AI PICK: Flipkart',
-      bestValuePlatform: 'Flipkart Deals (Special Launch Price ₹1,399)',
-      aiSuggestion: 'AI PICK SUGGESTION: Flipkart is the Best Value to Buy at launch rate ₹1,399 (Save ₹200 vs Amazon).',
-      analysis: '50-hour playback • Low latency gaming mode • 1-year Mivi warranty',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Flipkart Special Deal', 'price': '₹1,399', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Flat 55% Off deal', 'isBest': 'true'},
-        {'dealer': 'Amazon India', 'price': '₹1,599', 'eta': '2 Days', 'note': 'Standard delivery', 'isBest': 'false'},
-      ],
-    ),
+
+    // 4. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -292,6 +336,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover', 'isBest': 'false'},
       ],
     ),
+
+    // 5. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -324,33 +370,23 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           item.bestValuePlatform.toLowerCase().contains(q);
 
       bool matchesSub = true;
-      if (activeCategory == 'properties') {
+      if (activeCategory == 'food') {
+        if (activeSubFilter == 'biryani') {
+          matchesSub = item.subType == 'biryani';
+        } else if (activeSubFilter == 'burger') {
+          matchesSub = item.subType == 'burger';
+        }
+      } else if (activeCategory == 'properties') {
         if (activeSubFilter == '2bhk') {
           matchesSub = item.title.contains('2BHK');
         } else if (activeSubFilter == 'city') {
           matchesSub = item.isCity;
         } else if (activeSubFilter == 'outskirts') {
           matchesSub = !item.isCity;
-        } else if (activeSubFilter == 'ai_pick') {
-          matchesSub = item.isAiPick;
-        } else if (activeSubFilter == 'metro') {
-          matchesSub = item.nearMetro;
-        } else if (activeSubFilter == 'bus_stop') {
-          matchesSub = item.nearBusStop;
         }
       } else if (activeCategory == 'electronics') {
         if (activeSubFilter == 'phone') {
           matchesSub = item.subType == 'phone';
-        } else if (activeSubFilter == 'laptop') {
-          matchesSub = item.subType == 'laptop';
-        } else if (activeSubFilter == 'headphone') {
-          matchesSub = item.subType == 'headphone';
-        } else if (activeSubFilter == 'speaker') {
-          matchesSub = item.subType == 'speaker';
-        } else if (activeSubFilter == 'accessory') {
-          matchesSub = item.subType == 'accessory';
-        } else if (activeSubFilter == 'tv') {
-          matchesSub = item.subType == 'tv';
         }
       }
 
@@ -532,9 +568,9 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 2.1,
             children: [
+              _buildCategoryTile('Food Delivery App Portal', 'Zomato vs Swiggy vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Stores', Icons.devices, 'electronics'),
               _buildCategoryTile('Rent, House & Land', 'City/Outskirts • 2BHK • Metro/Bus', Icons.location_city, 'properties'),
-              _buildCategoryTile('Food Delivery App', 'Swiggy vs Zomato vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
               _buildCategoryTile('Water Delivery App', '20L RO Cans & 6k/12k Tankers', Icons.water_drop, 'water'),
               _buildCategoryTile('Construction Materials', 'Cement, Steel TMT, Sand & Bricks', Icons.construction, 'construction'),
@@ -542,8 +578,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           ),
           const SizedBox(height: 16),
 
-          // DYNAMIC ELECTRONICS SUB-FILTER BAR
-          if (activeCategory == 'electronics') ...[
+          // DYNAMIC FOOD SUB-FILTER BAR
+          if (activeCategory == 'food') ...[
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -555,7 +591,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Electronics & Gadgets Sub-Filters',
+                    'Food Delivery App Comparison Filters',
                     style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
@@ -563,19 +599,11 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        _buildSubFilterChip('All Electronics', 'all'),
+                        _buildSubFilterChip('All Restaurants & Dishes', 'all'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Smartphones', 'phone'),
+                        _buildSubFilterChip('Biryani & Rice', 'biryani'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Laptops & MacBooks', 'laptop'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Earbuds & Headphones', 'headphone'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Bluetooth Speakers', 'speaker'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Auto & Mobile Acc', 'accessory'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('TVs & Appliances', 'tv'),
+                        _buildSubFilterChip('Burgers & Fast Food', 'burger'),
                       ],
                     ),
                   ),
@@ -666,7 +694,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                           child: ElevatedButton.icon(
                             onPressed: () => _showQuoteModal(item),
                             icon: const Icon(Icons.scale, size: 14),
-                            label: const Text('Compare Platform Quotes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                            label: const Text('Compare App Prices', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
                             style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
                           ),
                         ),
@@ -726,7 +754,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
-                  child: const Text('Cart 1: 50 Cement Bags + 20L RO Water Cans (Ready for Checkout)', style: TextStyle(fontSize: 12)),
+                  child: const Text('Cart 1: Meghana Biryani + 20L RO Water Cans (Ready for Checkout)', style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -752,7 +780,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withValues(alpha: 0.3))),
-                  child: const Text('🔔 Price Alert: Moto g57 5G dropped by ₹1,100 on Flipkart', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
+                  child: const Text('🔔 Price Alert: Empire Biryani Combo dropped to ₹350 on Direct App', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
                 ),
               ],
             ),
@@ -803,21 +831,21 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                   children: [
                     Icon(Icons.assessment, color: widget.gold),
                     const SizedBox(width: 8),
-                    Text('Export Side-by-Side PDF / Excel Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text('Export Side-by-Side Food App Price Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Download side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.',
+                  'Download side-by-side food delivery app price breakdowns (Zomato vs Swiggy vs Ownly vs Direct Restaurant), platform fee comparisons, and vehicle quotes.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Report generated & downloaded to device.')));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Food Comparison Report generated & downloaded.')));
                   },
                   icon: const Icon(Icons.download, size: 16),
-                  label: const Text('Export Comparison Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                  label: const Text('Export Food Price Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                   style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
                 )
               ],
@@ -949,7 +977,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Quotes: ${item.title}', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Quotes & Prices: ${item.title}', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
 
             // AI PICK & BEST VALUE BOX AT TOP OF MODAL
