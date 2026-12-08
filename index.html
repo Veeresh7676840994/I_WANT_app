@@ -35,7 +35,6 @@
     body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; transition: background-color 0.3s, color 0.3s; }
     .gold-glow { box-shadow: 0 0 15px rgba(234, 179, 8, 0.25); }
     .gold-gradient { background: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%); }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #EAB30840; border-radius: 3px; }
@@ -96,7 +95,7 @@
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-400">
           <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         </div>
-        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Honda SP 125, Cement rates, Udupi train, RO water)..." class="w-full pl-12 pr-28 py-4 bg-zinc-900/90 border-2 border-gold-500/50 rounded-2xl text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition shadow-lg gold-glow" />
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Honda SP 125, 2BHK Rent, Cement, Water)..." class="w-full pl-12 pr-28 py-4 bg-zinc-900/90 border-2 border-gold-500/50 rounded-2xl text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition shadow-lg gold-glow" />
         <button onclick="executeSearchTrigger()" class="absolute right-2 top-2 bottom-2 px-5 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1">
           <span id="search-btn-text">Search</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -107,21 +106,21 @@
       <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
         <span class="text-zinc-400 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending in Bengaluru:</span>
         <button onclick="setSearch('Honda SP 125')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Honda SP 125</button>
-        <button onclick="setSearch('UltraTech Cement')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">UltraTech Cement</button>
+        <button onclick="setSearch('2BHK Rent HSR')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">2BHK Rent HSR</button>
         <button onclick="setSearch('Gokarna Train Fare')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Gokarna Train & Stay</button>
-        <button onclick="setSearch('20L Water Can Delivery')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">20L Water Cans</button>
+        <button onclick="setSearch('Water Tanker 6000L')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Water Tankers</button>
         <button onclick="setSearch('AC Foam Jet Service')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">AC Repair</button>
       </div>
     </section>
 
-    <!-- SYMMETRICAL 2x3 EXPLORE CATEGORIES GRID -->
+    <!-- SYMMETRICAL 2x3 EXPLORE CATEGORIES GRID (Category Portals) -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold tracking-wide flex items-center gap-2" id="grid-title">
           <i class="fa-solid fa-grip-vertical text-gold-500"></i>
-          Explore Categories
+          Explore Categories (Category Portals)
         </h2>
-        <span class="text-xs text-zinc-400 font-medium" id="grid-sub">Consolidated Marketplace (6 Groups)</span>
+        <span class="text-xs text-zinc-400 font-medium" id="grid-sub">Dedicated Portals inside One Platform</span>
       </div>
 
       <!-- 2x3 Grid Container -->
@@ -140,30 +139,30 @@
           </div>
         </div>
 
-        <!-- 2. Travels & Stays -->
+        <!-- 2. Travels, Stays & Rentals -->
         <div onclick="selectCategory('travels')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-plane-departure"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-2-title">Travels & Stays</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-2-desc">Train, Bus & Flights, Car/Bike Rentals, Hotels & Beach-Near Stays</p>
+            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-2-title">Travels, Stays & Rental Houses</h3>
+            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-2-desc">Stays, Rental Houses, 2BHK Rate, City/Outskirts, Metro, Train & Flights</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Direct Fares • No Buy/Rent Toggle</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">2BHK Rate • City/Village • Metro/Bus</span>
             </div>
           </div>
         </div>
 
-        <!-- 3. Water -->
+        <!-- 3. Water Delivery App -->
         <div onclick="selectCategory('water')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-faucet-drip"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-3-title">Water</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-3-desc">20L RO Mineral Cans, 6,000L / 12,000L Water Tankers & Subscriptions</p>
+            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-3-title">Water Delivery App</h3>
+            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-3-desc">20L RO Cans, 6,000L / 12,000L Tankers, TDS PPM Check & Subscriptions</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">ISI Certified • Doorstep Dispatch</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">TDS 65 ppm • Morning 7 AM Slot</span>
             </div>
           </div>
         </div>
@@ -212,6 +211,14 @@
       </div>
     </section>
 
+    <!-- DYNAMIC SUB-FILTER BAR -->
+    <div id="sub-filter-bar" class="p-4 rounded-2xl bg-zinc-900 border border-gold-500/30 hidden space-y-2">
+      <div class="text-xs font-bold text-gold-400" id="sub-filter-title">Category Sub-Filters</div>
+      <div class="flex items-center flex-wrap gap-2 text-xs" id="sub-filter-chips">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
     <!-- ACTIVE FEED & LISTINGS -->
     <section class="space-y-4">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -219,12 +226,12 @@
           <i class="fa-solid fa-list-check"></i>
           <span id="active-cat-name">All Marketplace Options</span>
         </h3>
-        <span class="text-xs text-zinc-400" id="item-count-text">Showing 8 verified offers</span>
+        <span class="text-xs text-zinc-400" id="item-count-text">Showing 9 verified offers</span>
       </div>
 
       <!-- Listing Cards Feed Container -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="listings-container">
-        <!-- Rendered dynamically via app.js -->
+        <!-- Rendered dynamically via JS -->
       </div>
     </section>
 
@@ -276,7 +283,6 @@
   <!-- MODAL: MULTI-DEALER QUOTE COMPARISON MATRIX -->
   <div id="quote-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-zinc-900 border border-gold-500/50 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-lg text-gold-400 flex items-center gap-2" id="quote-modal-title">
@@ -286,11 +292,7 @@
         </div>
         <button onclick="closeModal('quote-modal')" class="text-zinc-400 hover:text-white p-2 text-lg">✕</button>
       </div>
-      <!-- Modal Body -->
-      <div class="p-5 space-y-4 overflow-y-auto flex-1" id="quote-modal-body">
-        <!-- Rendered dynamically -->
-      </div>
-      <!-- Modal Footer -->
+      <div class="p-5 space-y-4 overflow-y-auto flex-1" id="quote-modal-body"></div>
       <div class="p-4 border-t border-zinc-800 bg-zinc-950 flex justify-end">
         <button onclick="closeModal('quote-modal')" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Close</button>
       </div>
@@ -300,7 +302,6 @@
   <!-- MODAL: SERVICE ANALYSIS -->
   <div id="service-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-zinc-900 border border-gold-500/50 rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-lg text-gold-400 flex items-center gap-2" id="service-modal-title">
@@ -310,18 +311,14 @@
         </div>
         <button onclick="closeModal('service-modal')" class="text-zinc-400 hover:text-white p-2 text-lg">✕</button>
       </div>
-      <!-- Modal Body -->
-      <div class="p-5 space-y-4 overflow-y-auto flex-1" id="service-modal-body">
-        <!-- Rendered dynamically -->
-      </div>
-      <!-- Modal Footer -->
+      <div class="p-5 space-y-4 overflow-y-auto flex-1" id="service-modal-body"></div>
       <div class="p-4 border-t border-zinc-800 bg-zinc-950 flex justify-end">
         <button onclick="closeModal('service-modal')" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- DRAWER: SAVED ITEMS & QUOTES -->
+  <!-- DRAWERS -->
   <div id="saved-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
       <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
@@ -334,7 +331,6 @@
     </div>
   </div>
 
-  <!-- DRAWER: BENGALURU RTO DIRECTORY -->
   <div id="rto-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
       <h3 class="font-bold text-lg text-gold-400 flex items-center gap-2">
@@ -374,7 +370,6 @@
     </div>
   </div>
 
-  <!-- DRAWER: OWNERSHIP VAULT -->
   <div id="vault-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
       <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
@@ -398,7 +393,6 @@
     </div>
   </div>
 
-  <!-- DRAWER: PERSONAL DATA DELETION REQUEST -->
   <div id="deletion-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
       <h3 class="font-bold text-lg text-rose-400 flex items-center gap-2">
@@ -428,21 +422,20 @@
 
   <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
-    // DATA MODEL & TRANSLATIONS
     const translations = {
       en: {
         tagline: "ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.",
-        searchPlaceholder: "Ask AI what you want (e.g. Honda SP 125, Cement rates, Udupi train, RO water)...",
+        searchPlaceholder: "Ask AI what you want (e.g. Honda SP 125, 2BHK Rent, Cement, Water)...",
         searchBtn: "Search",
         trending: "Trending in Bengaluru:",
-        gridTitle: "Explore Categories",
-        gridSub: "Consolidated Marketplace (6 Groups)",
+        gridTitle: "Explore Categories (Category Portals)",
+        gridSub: "Dedicated Portals inside One Platform",
         cat1Title: "Construction Materials",
         cat1Desc: "Cement, Steel (TMT), M-Sand, P-Sand, Bricks, Tiles & Plumbing",
-        cat2Title: "Travels & Stays",
-        cat2Desc: "Train, Bus & Flights, Car/Bike Rentals, Hotels & Beach-Near Stays",
-        cat3Title: "Water",
-        cat3Desc: "20L RO Mineral Cans, 6,000L / 12,000L Water Tankers & Subscriptions",
+        cat2Title: "Travels, Stays & Rental Houses",
+        cat2Desc: "Stays, Rental Houses, 2BHK Rate, City/Outskirts, Metro, Train & Flights",
+        cat3Title: "Water Delivery App",
+        cat3Desc: "20L RO Cans, 6,000L / 12,000L Tankers, TDS PPM Check & Subscriptions",
         cat4Title: "Home Services",
         cat4Desc: "Electrician, Plumber, AC/RO Repair, Deep Cleaning & Painting",
         cat5Title: "Bikes, Cars & Vehicles",
@@ -455,17 +448,17 @@
       },
       kn: {
         tagline: "ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.",
-        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಹೊಂಡಾ SP 125, ಸಿಮೆಂಟ್ ದರ, ಉಡುಪಿ ರೈಲು, ವಾಟರ್)...",
+        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಹೊಂಡಾ SP 125, 2BHK ಬಾಡಿಗೆ, ಸಿಮೆಂಟ್, ನೀರು)...",
         searchBtn: "ಹುಡುಕಿ",
         trending: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಜನಪ್ರಿಯ:",
-        gridTitle: "ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
-        gridSub: "ಸಂಯೋಜಿತ ಮಾರುಕಟ್ಟೆ (6 ಗುಂಪುಗಳು)",
+        gridTitle: "ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ (ಮಿನಿ-ಆಪ್ ನಂತೆ)",
+        gridSub: "ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ ವಿವಿಧ ಪೋರ್ಟಲ್‌ಗಳು",
         cat1Title: "ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು",
         cat1Desc: "ಸಿಮೆಂಟ್, ಸ್ಟೀಲ್, ಎಂ-ಸ್ಯಾಂಡ್, ಪಿ-ಸ್ಯಾಂಡ್, ಇಟ್ಟಿಗೆ ಮತ್ತು ಟೈಲ್ಸ್",
-        cat2Title: "ಟ್ರಾವೆಲ್ಸ್ ಮತ್ತು ಸ್ಟೇಗಳು",
-        cat2Desc: "ರೈಲು, ಬಸ್ & ವಿಮಾನ, ಕಾರ್/ಬೈಕ್ ಬಾಡಿಗೆ, ಹೋಟೆಲ್ & ಬೀಚ್ ಸ್ಟೇ",
-        cat3Title: "ನೀರು (ವಾಟರ್)",
-        cat3Desc: "20L RO ವಾಟರ್ ಕ್ಯಾನಿಸ್ಟರ್, 6,000L / 12,000L ಟ್ಯಾಂಕರ್",
+        cat2Title: "ಟ್ರಾವೆಲ್ಸ್, ಸ್ಟೇಗಳು & ಮನೆ ಬಾಡಿಗೆ",
+        cat2Desc: "ಸ್ಟೇಗಳು, ಮನೆ ಬಾಡಿಗೆ, 2BHK, ಮೆಟ್ರೋ, ರೈಲು & ವಿಮಾನ ದರಗಳು",
+        cat3Title: "ನೀರು ಪೂರೈಕೆ (ವಾಟರ್ ಆಪ್)",
+        cat3Desc: "20L RO ವಾಟರ್ ಕ್ಯಾನಿಸ್ಟರ್, 6,000L / 12,000L ಟ್ಯಾಂಕರ್, TDS ಪರಿಶೀಲನೆ",
         cat4Title: "ಹೋಮ್ ಸರ್ವಿಸ್",
         cat4Desc: "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್, AC/RO ರಿಪೇರಿ ಮತ್ತು ಕ್ಲೀನಿಂಗ್",
         cat5Title: "ಬೈಕ್, ಕಾರ್ ಮತ್ತು ವಾಹನಗಳು",
@@ -482,12 +475,13 @@
       {
         id: "veh_1",
         category: "vehicles",
+        subType: "bike",
         title: "Honda SP 125 • Disc Spec",
         priceText: "₹1,04,500",
-        priceVal: 104500,
         source: "Verified Showroom • Indiranagar, Bengaluru",
         badge: "Multi-Dealer Matrix",
-        analysis: "Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty",
+        analysis: "Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty • KA-01 to KA-61 RTO",
+        isAiPick: true,
         quotes: [
           { dealer: "Surakshaa Motors (HSR)", price: "₹1,04,500", eta: "2 Days", note: "Free helmet + seat cover" },
           { dealer: "Ananda Honda (Indiranagar)", price: "₹1,03,800", eta: "Immediate", note: "Includes first year roadside assist" },
@@ -497,40 +491,63 @@
       {
         id: "veh_2",
         category: "vehicles",
+        subType: "car",
         title: "Maruti Suzuki Swift ZXi",
         priceText: "₹8,95,000",
-        priceVal: 895000,
-        source: "Kalyani Nexa / Arena • Indiranagar",
+        source: "Kalyani Nexa / Arena • Indiranagar, Bengaluru",
         badge: "Zero-Dep Insurance",
-        analysis: "1st 3 free services • ₹4,200/yr maintenance reserve",
+        analysis: "1st 3 free services • ₹4,200/yr maintenance reserve • KA RTO tax + EMI",
+        isAiPick: true,
         quotes: [
           { dealer: "Kalyani Nexa (Indiranagar)", price: "₹8,95,000", eta: "3 Days", note: "Zero-dep + RTI insurance included" },
           { dealer: "Pratham Motors (Whitefield)", price: "₹8,98,000", eta: "5 Days", note: "Includes rain visor & mud flaps" }
         ]
       },
       {
-        id: "cm_1",
-        category: "construction",
-        title: "UltraTech OPC 53 Grade Cement (50 Bags)",
-        priceText: "₹18,250",
-        priceVal: 18250,
-        source: "Wholesale Depot • Peenya Industrial Area",
-        badge: "Bulk Yard Direct",
-        analysis: "Fresh batch < 10 days • Same-day unloading tipper support",
+        id: "prop_1",
+        category: "travels",
+        subType: "rental",
+        title: "2BHK Independent Floor • HSR Layout / Electronic City",
+        priceText: "₹18,500/mo",
+        source: "City Inside • Near Main Road • Near Namma Metro & BMTC Bus Stop",
+        badge: "2BHK Rate • City Zone",
+        analysis: "2BHK Rate ₹28/sq.ft • Cauvery Water + Borewell • No Brokerage",
+        isAiPick: true,
+        isCity: true,
+        nearMetro: true,
+        nearBusStop: true,
         quotes: [
-          { dealer: "Peenya Wholesale Depot", price: "₹18,250", eta: "Same Day", note: "Free unloading within 15 km" },
-          { dealer: "Yelahanka Builders Yard", price: "₹18,500", eta: "4 Hours", note: "Weighbridge certificate slip" }
+          { dealer: "Direct Owner Listing", price: "₹18,500/mo", eta: "Immediate Move-In", note: "Deposit 3 months • 24x7 Water" },
+          { dealer: "Verified Managed Property", price: "₹19,000/mo", eta: "Same Day", note: "Includes covered car parking" }
+        ]
+      },
+      {
+        id: "prop_2",
+        category: "travels",
+        subType: "rental",
+        title: "3BHK Villa / Gated Farmhouse • Yelahanka Outskirts / Devanahalli",
+        priceText: "₹24,000/mo",
+        source: "Outskirts / Village • Near Main Highway • Bus Stop 200m",
+        badge: "Outskirts Villa • Green Zone",
+        analysis: "Quiet green residential zone • Solar power backup • Near Airport link road",
+        isAiPick: false,
+        isCity: false,
+        nearMetro: false,
+        nearBusStop: true,
+        quotes: [
+          { dealer: "Outskirts Green Estates", price: "₹24,000/mo", eta: "1 Week", note: "Organic garden access + borewell" }
         ]
       },
       {
         id: "ts_1",
         category: "travels",
-        title: "Bengaluru → Gokarna / Udupi Express",
+        subType: "train_bus",
+        title: "Bengaluru → Gokarna / Udupi / Mangaluru Express",
         priceText: "From ₹540",
-        priceVal: 540,
-        source: "KSRTC Sleeper / Budget Train / AC Train",
+        source: "KSRTC Sleeper / Budget Train / AC Train / Flight Fares",
         badge: "Direct Fare • No Buy/Rent",
-        analysis: "Direct fare guarantee — compares AC Sleeper, Bus & Flights without convenience markups",
+        analysis: "E app use maddidre kadime brutte: Direct fare guarantee comparing Train, Bus, Car & Flight",
+        isAiPick: true,
         quotes: [
           { dealer: "KSRTC Sleeper Direct", price: "₹850", eta: "Overnight", note: "Direct platform booking" },
           { dealer: "Budget Train Express", price: "₹540", eta: "9 Hours", note: "No platform surge fee" }
@@ -539,26 +556,57 @@
       {
         id: "wt_1",
         category: "water",
+        subType: "20l_can",
         title: "20L RO Mineral Water Can Subscription (30 Cans)",
-        priceText: "₹1,050",
-        priceVal: 1050,
-        source: "ISI Certified RO Plant • HSR Layout",
-        badge: "Doorstep Delivery",
-        analysis: "TDS 65 ppm • Morning 7 AM delivery window • Free sanitization",
+        priceText: "₹1,050 / mo",
+        source: "ISI Certified RO Plant • HSR Layout / BTM / Indiranagar",
+        badge: "Morning 7 AM Slot",
+        analysis: "TDS 65 ppm tested • Free dispenser sanitization • Daily 7 AM doorstep delivery",
+        isAiPick: true,
         quotes: [
-          { dealer: "HSR Aqua Pure Agency", price: "₹1,050", eta: "7:00 AM Daily", note: "Includes dispenser sanitization" },
-          { dealer: "Koramangala Water Hub", price: "₹1,020", eta: "Morning Slot", note: "Refill exchange Guarantee" }
+          { dealer: "HSR Aqua Pure Agency", price: "₹1,050", eta: "Daily 7:00 AM", note: "Includes dispenser sanitization" },
+          { dealer: "Koramangala Water Hub", price: "₹1,020", eta: "Morning Slot", note: "Refill exchange guarantee" }
+        ]
+      },
+      {
+        id: "wt_2",
+        category: "water",
+        subType: "tanker",
+        title: "6,000L / 12,000L Potable Water Tanker Delivery",
+        priceText: "₹1,200 / load",
+        source: "Cauvery & Tested Borewell Springs • Bengaluru City Delivery",
+        badge: "6,000L & 12,000L Tanker",
+        analysis: "GPS tracked tanker • Lab-tested potable water • Emergency 2-hour dispatch",
+        isAiPick: true,
+        quotes: [
+          { dealer: "Bengaluru Express Water Tankers", price: "₹1,200 (6kL)", eta: "2 Hours", note: "Fresh spring water slip" },
+          { dealer: "City Bulk Water Heavy Tipper", price: "₹2,100 (12kL)", eta: "3 Hours", note: "High-flow pump pipe included" }
+        ]
+      },
+      {
+        id: "cm_1",
+        category: "construction",
+        subType: "cement",
+        title: "UltraTech OPC 53 Grade Cement (50 Bags)",
+        priceText: "₹18,250",
+        source: "Wholesale Yard Depot • Peenya Industrial Area",
+        badge: "Bulk Yard Direct",
+        analysis: "Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip",
+        isAiPick: true,
+        quotes: [
+          { dealer: "Peenya Wholesale Depot", price: "₹18,250", eta: "Same Day", note: "Free unloading within 15 km" }
         ]
       },
       {
         id: "hs_1",
         category: "home_services",
+        subType: "ac_repair",
         title: "Split AC Foam-Jet Service & Gas Pressure Check",
         priceText: "₹499",
-        priceVal: 499,
-        source: "Background Verified Technician • Bengaluru",
+        source: "Background Verified Technician • Bengaluru Doorstep",
         badge: "30-Day Guarantee",
-        analysis: "Fixed rate card • 30-day service rework guarantee included",
+        analysis: "Fixed rate card • 30-day service rework guarantee • Original spares",
+        isAiPick: true,
         quotes: [
           { dealer: "Bengaluru Pro Techs", price: "₹499", eta: "60 Mins", note: "30-day service warranty" }
         ]
@@ -566,15 +614,15 @@
       {
         id: "el_1",
         category: "electronics",
+        subType: "phone",
         title: "Samsung Galaxy S24 Ultra (256GB)",
         priceText: "₹1,19,999",
-        priceVal: 119999,
-        source: "Brand Store vs. Online Marketplaces",
+        source: "Brand Store vs. Online Marketplaces • Koramangala",
         badge: "Offline vs Online",
-        analysis: "Authorized service hub < 2.5 km • 1-yr brand warranty",
+        analysis: "Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup",
+        isAiPick: true,
         quotes: [
-          { dealer: "Indiranagar Brand Store", price: "₹1,19,999", eta: "Instant Store Pickup", note: "Includes ₹8,000 bank cashback" },
-          { dealer: "Online Marketplace Partner", price: "₹1,21,500", eta: "2 Days", note: "Standard warranty" }
+          { dealer: "Indiranagar Brand Store", price: "₹1,19,999", eta: "Instant Pickup", note: "Includes ₹8,000 bank cashback" }
         ]
       }
     ];
@@ -583,17 +631,18 @@
     let currentTheme = 'black';
     let savedList = [];
     let activeCategory = 'all';
+    let activeSubFilter = 'all';
 
-    // INITIALIZATION
     document.addEventListener('DOMContentLoaded', () => {
       renderListings();
     });
 
-    // NAVIGATION & SEARCH
     function resetToHome() {
       activeCategory = 'all';
+      activeSubFilter = 'all';
       document.getElementById('search-input').value = '';
       document.getElementById('active-cat-name').innerText = "All Marketplace Options";
+      hideSubFilterBar();
       renderListings();
     }
 
@@ -614,6 +663,8 @@
 
     function selectCategory(catKey) {
       activeCategory = catKey;
+      activeSubFilter = 'all';
+
       const titles = {
         construction: translations[currentLang].cat1Title,
         travels: translations[currentLang].cat2Title,
@@ -623,10 +674,52 @@
         electronics: translations[currentLang].cat6Title
       };
       document.getElementById('active-cat-name').innerText = titles[catKey] || "All Marketplace Options";
+
+      setupSubFilters(catKey);
       renderListings();
     }
 
-    // RENDER LISTING CARDS
+    function setupSubFilters(catKey) {
+      const bar = document.getElementById('sub-filter-bar');
+      const chipsContainer = document.getElementById('sub-filter-chips');
+      const title = document.getElementById('sub-filter-title');
+
+      if (catKey === 'travels') {
+        bar.classList.remove('hidden');
+        title.innerText = (currentLang === 'kn') ? "ಪ್ರಯಾಣ, ಸ್ಟೇ & ಮನೆ ಬಾಡಿಗೆ ಫಿಲ್ಟರ್‌ಗಳು" : "Travel, Stay & Rental House Filters";
+        chipsContainer.innerHTML = `
+          <button onclick="setSubFilter('all')" class="sub-chip px-3 py-1 rounded-xl bg-gold-500 text-black font-bold">All</button>
+          <button onclick="setSubFilter('2bhk')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">2BHK Rate</button>
+          <button onclick="setSubFilter('city')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">City / Inside</button>
+          <button onclick="setSubFilter('outskirts')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Outskirts / Village</button>
+          <button onclick="setSubFilter('ai_pick')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">AI Pick</button>
+          <button onclick="setSubFilter('metro')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Near Metro</button>
+          <button onclick="setSubFilter('bus_stop')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Near Bus Stop</button>
+          <button onclick="setSubFilter('train')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Train Fares</button>
+          <button onclick="setSubFilter('stays')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Beach Stays</button>
+        `;
+      } else if (catKey === 'water') {
+        bar.classList.remove('hidden');
+        title.innerText = (currentLang === 'kn') ? "ನೀರು ಪೂರೈಕೆ ಫಿಲ್ಟರ್‌ಗಳು (ವಾಟರ್ ಆಪ್)" : "Water Delivery Portal Filters";
+        chipsContainer.innerHTML = `
+          <button onclick="setSubFilter('all')" class="sub-chip px-3 py-1 rounded-xl bg-gold-500 text-black font-bold">All Water</button>
+          <button onclick="setSubFilter('20l_can')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">20L RO Cans</button>
+          <button onclick="setSubFilter('tanker')" class="sub-chip px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 hover:bg-zinc-700">Water Tanker (6k/12k L)</button>
+        `;
+      } else {
+        hideSubFilterBar();
+      }
+    }
+
+    function setSubFilter(key) {
+      activeSubFilter = key;
+      renderListings(document.getElementById('search-input').value);
+    }
+
+    function hideSubFilterBar() {
+      document.getElementById('sub-filter-bar').classList.add('hidden');
+    }
+
     function renderListings(searchFilter = '') {
       const container = document.getElementById('listings-container');
       container.innerHTML = '';
@@ -637,13 +730,29 @@
           item.title.toLowerCase().includes(searchFilter) ||
           item.source.toLowerCase().includes(searchFilter) ||
           item.badge.toLowerCase().includes(searchFilter);
-        return matchesCat && matchesSearch;
+
+        let matchesSub = true;
+        if (activeCategory === 'travels') {
+          if (activeSubFilter === '2bhk') matchesSub = item.subType === 'rental' && item.title.includes('2BHK');
+          else if (activeSubFilter === 'city') matchesSub = item.isCity;
+          else if (activeSubFilter === 'outskirts') matchesSub = !item.isCity;
+          else if (activeSubFilter === 'ai_pick') matchesSub = item.isAiPick;
+          else if (activeSubFilter === 'metro') matchesSub = item.nearMetro;
+          else if (activeSubFilter === 'bus_stop') matchesSub = item.nearBusStop;
+          else if (activeSubFilter === 'train') matchesSub = item.subType === 'train_bus';
+          else if (activeSubFilter === 'stays') matchesSub = item.subType === 'stay';
+        } else if (activeCategory === 'water') {
+          if (activeSubFilter === '20l_can') matchesSub = item.subType === '20l_can';
+          else if (activeSubFilter === 'tanker') matchesSub = item.subType === 'tanker';
+        }
+
+        return matchesCat && matchesSearch && matchesSub;
       });
 
       document.getElementById('item-count-text').innerText = `Showing ${filtered.length} verified offer(s)`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-2 p-8 text-center bg-zinc-900 border border-zinc-800 rounded-2xl text-zinc-400 text-xs">No matching offers found for "${searchFilter}". Try searching Honda SP 125, Cement, or Gokarna...</div>`;
+        container.innerHTML = `<div class="col-span-2 p-8 text-center bg-zinc-900 border border-zinc-800 rounded-2xl text-zinc-400 text-xs">No matching offers found for active filters. Try clearing sub-filters...</div>`;
         return;
       }
 
@@ -675,7 +784,6 @@
       });
     }
 
-    // MODAL HANDLERS
     function openQuoteModal(itemId) {
       const item = mockCatalog.find(i => i.id === itemId);
       if (!item) return;
@@ -765,7 +873,6 @@
       closeDrawer('deletion-drawer');
     }
 
-    // THEME & LANGUAGE TOGGLES
     function toggleTheme() {
       const html = document.documentElement;
       if (currentTheme === 'black') {
@@ -811,7 +918,6 @@
       renderListings();
     }
 
-    // MODAL & DRAWER UTILITIES
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
     function openDrawer(id) { document.getElementById(id).classList.remove('translate-x-full'); }
