@@ -82,6 +82,7 @@ class CatalogItem {
   final String badge;
   final String analysis;
   final String bestValuePlatform;
+  final String aiSuggestion; // AI Recommendation reasoning
   final bool isAiPick;
   final bool isCity;
   final bool nearMetro;
@@ -99,6 +100,7 @@ class CatalogItem {
     required this.badge,
     required this.analysis,
     this.bestValuePlatform = '',
+    this.aiSuggestion = '',
     this.isAiPick = false,
     this.isCity = true,
     this.nearMetro = false,
@@ -156,11 +158,30 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       id: 'el_phone_1',
       categoryKey: 'electronics',
       subType: 'phone',
+      title: 'Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)',
+      priceText: '₹20,899',
+      source: 'Flipkart vs. Amazon India vs. Nearby Store • Koramangala',
+      badge: 'Best Value: Flipkart',
+      bestValuePlatform: 'Flipkart Deals (Flat ₹1,100 Bank Offer + Free Delivery)',
+      aiSuggestion: 'AI Suggestion: Flipkart offers lowest net price (₹20,899). Nearby Brand Store offers instant pickup at ₹21,499.',
+      analysis: '7000mAh battery • 50MP Sony OIS camera • 1-yr Motorola brand warranty',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Flipkart Super Deals', 'price': '₹20,899', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹1,100 bank discount'},
+        {'dealer': 'Amazon India', 'price': '₹21,999', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹3,000'},
+        {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes tempered glass + back cover'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_phone_2',
+      categoryKey: 'electronics',
+      subType: 'phone',
       title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
       priceText: '₹1,19,999',
-      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Koramangala',
+      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar',
       badge: 'Best Value: Nearby Store',
       bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
+      aiSuggestion: 'AI Suggestion: Nearby Brand Store is best for instant pickup & cashback. Amazon is best for No-Cost EMI.',
       analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
       isAiPick: true,
       quotes: [
@@ -170,14 +191,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
     CatalogItem(
-      id: 'el_phone_2',
+      id: 'el_phone_3',
       categoryKey: 'electronics',
       subType: 'phone',
       title: 'Apple iPhone 15 Pro Max (256GB - Natural Titanium)',
       priceText: '₹1,34,900',
-      source: 'Amazon India vs. Flipkart vs. Imagine Apple Store • Indiranagar',
+      source: 'Flipkart vs. Amazon India vs. Imagine Apple Store',
       badge: 'Best Value: Flipkart',
       bestValuePlatform: 'Flipkart Deals (Flat ₹9,000 HDFC Card Instant Discount)',
+      aiSuggestion: 'AI Suggestion: Flipkart has highest bank discount. Imagine Store recommended for immediate AppleCare+ setup.',
       analysis: 'Apple Care+ eligible • Authorized Apple Service 1.2 km away',
       isAiPick: true,
       quotes: [
@@ -186,24 +208,27 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Imagine Apple Store (Indiranagar)', 'price': '₹1,39,900', 'eta': 'Instant Pickup', 'note': 'Includes original 20W charger'},
       ],
     ),
+
+    // 2. Electronics - Earbuds & Headphones
     CatalogItem(
-      id: 'el_phone_3',
+      id: 'el_headphone_1',
       categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'OnePlus 12 5G (16GB RAM / 512GB - Silky Black)',
-      priceText: '₹64,999',
-      source: 'Amazon India vs. OnePlus Experience Store • HSR Layout',
-      badge: 'Best Value: Amazon',
-      bestValuePlatform: 'Amazon India (Flat ₹4,000 Coupon + ICICI Card Offer)',
-      analysis: 'Snapdragon 8 Gen 3 • 100W SuperVOOC • 2-year warranty',
-      isAiPick: false,
+      subType: 'headphone',
+      title: 'Mivi One 5G TWS Earbuds / Noise Cancelling Earbuds',
+      priceText: '₹1,399',
+      source: 'Flipkart vs. Amazon India vs. Nearby Electronics Hub',
+      badge: 'Best Value: Flipkart',
+      bestValuePlatform: 'Flipkart Deals (Special Launch Price ₹1,399)',
+      aiSuggestion: 'AI Suggestion: Flipkart offers lowest launch rate ₹1,399 vs Amazon ₹1,599.',
+      analysis: '50-hour playback • Low latency gaming mode • 1-year Mivi warranty',
+      isAiPick: true,
       quotes: [
-        {'dealer': 'Amazon India Deals', 'price': '₹64,999', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹4,000 coupon'},
-        {'dealer': 'OnePlus Store (HSR Layout)', 'price': '₹68,999', 'eta': 'Instant Pickup', 'note': 'Includes OnePlus Buds Pro 2 combo'},
+        {'dealer': 'Flipkart Special Deal', 'price': '₹1,399', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat 55% Off deal'},
+        {'dealer': 'Amazon India', 'price': '₹1,599', 'eta': '2 Days', 'note': 'Standard delivery'},
       ],
     ),
 
-    // 2. Electronics - Laptops & PC Accessories
+    // 3. Electronics - Laptops
     CatalogItem(
       id: 'el_laptop_1',
       categoryKey: 'electronics',
@@ -213,6 +238,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       source: 'Amazon India vs. Flipkart vs. SP Road Laptop Hub',
       badge: 'Best Value: SP Road Partner',
       bestValuePlatform: 'SP Road Authorized Store (Free Sleeve + USB-C Hub)',
+      aiSuggestion: 'AI Suggestion: SP Road partner offers same price plus ₹3,500 worth free accessories.',
       analysis: 'Battery service reserve ₹2,100/yr • 18-hr real battery run • GST invoice',
       isAiPick: true,
       quotes: [
@@ -222,78 +248,26 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 3. Electronics - Headphones, Earbuds & Neckbands
+    // 4. Electronics - Auto & Mobile Accessories
     CatalogItem(
-      id: 'el_headphone_1',
+      id: 'el_acc_1',
       categoryKey: 'electronics',
-      subType: 'headphone',
-      title: 'Sony WH-1000XM5 Wireless ANC Headphones',
-      priceText: '₹26,990',
-      source: 'Amazon India vs. Flipkart vs. Croma / Reliance Digital',
-      badge: 'Best Value: Amazon',
-      bestValuePlatform: 'Amazon India (Flat ₹3,000 Coupon + ICICI Cashback)',
-      analysis: '30-hr battery life • Replacement ear-cushion SLA 24 hrs • 1-yr Sony warranty',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Amazon India Deals', 'price': '₹26,990', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹3,000 coupon'},
-        {'dealer': 'Croma Digital (Koramangala)', 'price': '₹28,990', 'eta': 'Instant Pickup', 'note': 'Includes demo + setup'},
-        {'dealer': 'Flipkart Deals', 'price': '₹27,500', 'eta': '2 Days', 'note': 'Standard bank offer'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_headphone_2',
-      categoryKey: 'electronics',
-      subType: 'headphone',
-      title: 'boAt Airdopes 141 ANC TWS Earbuds (42H Playback)',
-      priceText: '₹1,299',
-      source: 'Amazon India vs. Flipkart vs. Nearby Store',
-      badge: 'Best Value: Amazon',
-      bestValuePlatform: 'Amazon India (54% Off Lightning Deal)',
-      analysis: '32dB Active Noise Cancellation • 1-year boAt doorstep replacement',
+      subType: 'accessory',
+      title: 'Automunk LED Fog Lights for Universal Motorcycles/Cars',
+      priceText: '₹277',
+      source: 'Flipkart vs. Amazon India vs. JC Road Accessories Market',
+      badge: 'Best Value: Flipkart',
+      bestValuePlatform: 'Flipkart Saver Deal (68% Off + Bank Offer)',
+      aiSuggestion: 'AI Suggestion: Flipkart is ₹110 cheaper than JC Road retail markets.',
+      analysis: '5 Beam modes • Waterproof IP68 casing • Universal mounting bracket',
       isAiPick: false,
       quotes: [
-        {'dealer': 'Amazon India Deals', 'price': '₹1,299', 'eta': 'Tomorrow', 'note': 'BEST VALUE: 54% Off deal'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,499', 'eta': '2 Days', 'note': 'Standard delivery'},
+        {'dealer': 'Flipkart Saver Deal', 'price': '₹277', 'eta': '2 Days', 'note': 'BEST VALUE: 68% Off'},
+        {'dealer': 'JC Road Auto Market', 'price': '₹380', 'eta': 'Instant Pickup', 'note': 'Fitting labor ₹100 extra'},
       ],
     ),
 
-    // 4. Electronics - Bluetooth Speakers & Smart Home
-    CatalogItem(
-      id: 'el_speaker_1',
-      categoryKey: 'electronics',
-      subType: 'speaker',
-      title: 'JBL Charge 5 Portable Waterproof Bluetooth Speaker (40W)',
-      priceText: '₹13,499',
-      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store',
-      badge: 'Best Value: Nearby Store',
-      bestValuePlatform: 'Nearby JBL Brand Store (Free Carrying Case & Instant Pickup)',
-      analysis: 'IP67 dust & water resistant • Built-in powerbank • Authorized JBL hub',
-      isAiPick: false,
-      quotes: [
-        {'dealer': 'JBL Brand Store (Indiranagar)', 'price': '₹13,499', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free hard case'},
-        {'dealer': 'Amazon Electronics', 'price': '₹13,999', 'eta': 'Tomorrow', 'note': 'Standard delivery'},
-      ],
-    ),
-
-    // 5. Electronics - TVs & Appliances
-    CatalogItem(
-      id: 'el_tv_1',
-      categoryKey: 'electronics',
-      subType: 'tv',
-      title: 'LG 55-inch 4K Smart OLED TV (OLED55C3)',
-      priceText: '₹1,14,990',
-      source: 'Reliance Digital vs. Croma vs. Amazon India',
-      badge: 'Best Value: Reliance Digital',
-      bestValuePlatform: 'Reliance Digital (Free Installation + 3-Year Panel Warranty)',
-      analysis: 'Panel replacement SLA < 48 hrs • Free wall-mount installation',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Reliance Digital (HSR)', 'price': '₹1,14,990', 'eta': 'Same Day Wallmount', 'note': 'BEST VALUE: 3-yr panel warranty'},
-        {'dealer': 'Amazon India', 'price': '₹1,16,500', 'eta': 'Tomorrow', 'note': 'Free soundbar combo offer'},
-      ],
-    ),
-
-    // 6. Vehicles
+    // 5. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -302,6 +276,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       priceText: '₹1,04,500',
       source: 'Verified Showroom • Indiranagar, Bengaluru',
       badge: 'Multi-Dealer Matrix',
+      aiSuggestion: 'AI Suggestion: Ananda Honda has immediate delivery; Surakshaa Motors includes free helmet.',
       analysis: 'Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty • KA-01 to KA-61 RTO',
       isAiPick: true,
       quotes: [
@@ -310,7 +285,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 7. Properties
+    // 6. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -319,6 +294,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       priceText: '₹18,500/mo',
       source: 'City Inside • Near Main Road • Near Namma Metro & BMTC Bus Stop',
       badge: '2BHK Rate • City Zone',
+      aiSuggestion: 'AI Suggestion: Direct owner listing saves ₹18,500 brokerage fee.',
       analysis: '2BHK Rate ₹28/sq.ft • Cauvery Water + Borewell • No Brokerage',
       isAiPick: true,
       isCity: true,
@@ -330,7 +306,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 8. Food Delivery
+    // 7. Food Delivery
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -340,6 +316,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       source: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant',
       badge: 'Best Value: Direct / Ownly',
       bestValuePlatform: 'Direct Delivery / Ownly (Save ₹65 vs. Swiggy/Zomato Surge)',
+      aiSuggestion: 'AI Suggestion: Ordering direct or via Ownly saves ₹65 in platform surge and delivery fees.',
       analysis: 'No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins',
       isAiPick: true,
       quotes: [
@@ -383,6 +360,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           matchesSub = item.subType == 'headphone';
         } else if (activeSubFilter == 'speaker') {
           matchesSub = item.subType == 'speaker';
+        } else if (activeSubFilter == 'accessory') {
+          matchesSub = item.subType == 'accessory';
         } else if (activeSubFilter == 'tv') {
           matchesSub = item.subType == 'tv';
         }
@@ -555,7 +534,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 2.1,
             children: [
-              _buildCategoryTile('Smartphones & Electronics', 'Phones • Laptops • Headphones • Speakers', Icons.devices, 'electronics'),
+              _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Stores', Icons.devices, 'electronics'),
               _buildCategoryTile('Rent, House & Land', 'City/Outskirts • 2BHK • Metro/Bus', Icons.location_city, 'properties'),
               _buildCategoryTile('Food Delivery App', 'Swiggy vs Zomato vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
@@ -592,9 +571,11 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                         const SizedBox(width: 6),
                         _buildSubFilterChip('Laptops & MacBooks', 'laptop'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Headphones & Earbuds', 'headphone'),
+                        _buildSubFilterChip('Earbuds & Headphones', 'headphone'),
                         const SizedBox(width: 6),
                         _buildSubFilterChip('Bluetooth Speakers', 'speaker'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Auto & Mobile Acc', 'accessory'),
                         const SizedBox(width: 6),
                         _buildSubFilterChip('TVs & Appliances', 'tv'),
                       ],
@@ -657,6 +638,29 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                         ),
                       ),
                     ],
+                    if (item.aiSuggestion.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.auto_awesome, color: Color(0xFFD4AF37), size: 14),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                item.aiSuggestion,
+                                style: TextStyle(color: widget.textPrimary, fontSize: 11, fontWeight: FontWeight.w500),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 10),
                     Row(
                       children: [
@@ -664,7 +668,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                           child: ElevatedButton.icon(
                             onPressed: () => _showQuoteModal(item),
                             icon: const Icon(Icons.scale, size: 14),
-                            label: const Text('Compare Quotes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                            label: const Text('Compare Platform Quotes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
                             style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
                           ),
                         ),
@@ -750,7 +754,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withValues(alpha: 0.3))),
-                  child: const Text('🔔 Price Alert: Honda SP 125 price dropped by ₹1,200 at Ananda Honda', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
+                  child: const Text('🔔 Price Alert: Moto g57 5G dropped by ₹1,100 on Flipkart', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
                 ),
               ],
             ),
@@ -806,7 +810,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  widget.isKannada ? 'ಎಲ್ಲಾ ಶೋರೂಮ್‌ಗಳ ಆನ್-ರೋಡ್ ದರ, ಇನ್ಶೂರೆನ್ಸ್ ವಿವರ ಮತ್ತು ಡೆಲಿವರಿ ಸಮಯದ ವರದಿ ರಫ್ತು ಮಾಡಿ.' : 'Download side-by-side dealer quotes, food app delivery fee breakdowns, and 2BHK rental rate reports.',
+                  widget.isKannada ? 'ಎಲ್ಲಾ ಶೋರೂಮ್‌ಗಳ ಆನ್-ರೋಡ್ ದರ, ಇನ್ಶೂರೆನ್ಸ್ ವಿವರ ಮತ್ತು ಡೆಲಿವರಿ ಸಮಯದ ವರದಿ ರಫ್ತು ಮಾಡಿ.' : 'Download side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
