@@ -75,7 +75,7 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType; // "phone", "laptop", "headphone", "speaker", "tv", "rental", "bike", "car", "tanker"
+  final String subType; // "phone", "laptop", "headphone", "speaker", "tv", "accessory", "rental", "bike", "car", "tanker"
   final String title;
   final String priceText;
   final String source;
@@ -151,7 +151,149 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   List<Map<String, String>> backendDeletionQueue = [];
 
   final List<CatalogItem> catalog = [
-    // 1. Vehicles
+    // 1. Electronics - Smartphones
+    CatalogItem(
+      id: 'el_phone_1',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
+      priceText: '₹1,19,999',
+      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Koramangala',
+      badge: 'Best Value: Nearby Store',
+      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
+      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free case + ₹8k cashback'},
+        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_phone_2',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Apple iPhone 15 Pro Max (256GB - Natural Titanium)',
+      priceText: '₹1,34,900',
+      source: 'Amazon India vs. Flipkart vs. Imagine Apple Store • Indiranagar',
+      badge: 'Best Value: Flipkart',
+      bestValuePlatform: 'Flipkart Deals (Flat ₹9,000 HDFC Card Instant Discount)',
+      analysis: 'Apple Care+ eligible • Authorized Apple Service 1.2 km away',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Flipkart Super Deals', 'price': '₹1,34,900', 'eta': 'Tomorrow', 'note': 'BEST VALUE: ₹9k HDFC discount'},
+        {'dealer': 'Amazon India', 'price': '₹1,36,500', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹15,000'},
+        {'dealer': 'Imagine Apple Store (Indiranagar)', 'price': '₹1,39,900', 'eta': 'Instant Pickup', 'note': 'Includes original 20W charger'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_phone_3',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'OnePlus 12 5G (16GB RAM / 512GB - Silky Black)',
+      priceText: '₹64,999',
+      source: 'Amazon India vs. OnePlus Experience Store • HSR Layout',
+      badge: 'Best Value: Amazon',
+      bestValuePlatform: 'Amazon India (Flat ₹4,000 Coupon + ICICI Card Offer)',
+      analysis: 'Snapdragon 8 Gen 3 • 100W SuperVOOC • 2-year warranty',
+      isAiPick: false,
+      quotes: [
+        {'dealer': 'Amazon India Deals', 'price': '₹64,999', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹4,000 coupon'},
+        {'dealer': 'OnePlus Store (HSR Layout)', 'price': '₹68,999', 'eta': 'Instant Pickup', 'note': 'Includes OnePlus Buds Pro 2 combo'},
+      ],
+    ),
+
+    // 2. Electronics - Laptops & PC Accessories
+    CatalogItem(
+      id: 'el_laptop_1',
+      categoryKey: 'electronics',
+      subType: 'laptop',
+      title: 'Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
+      priceText: '₹1,24,900',
+      source: 'Amazon India vs. Flipkart vs. SP Road Laptop Hub',
+      badge: 'Best Value: SP Road Partner',
+      bestValuePlatform: 'SP Road Authorized Store (Free Sleeve + USB-C Hub)',
+      analysis: 'Battery service reserve ₹2,100/yr • 18-hr real battery run • GST invoice',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'SP Road Authorized Laptop Store', 'price': '₹1,24,900', 'eta': 'Same Day', 'note': 'BEST VALUE: Free multi-port hub'},
+        {'dealer': 'Amazon Electronics', 'price': '₹1,26,900', 'eta': 'Tomorrow', 'note': 'Standard brand warranty'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,25,500', 'eta': '2 Days', 'note': 'No-cost EMI 18 months'},
+      ],
+    ),
+
+    // 3. Electronics - Headphones, Earbuds & Neckbands
+    CatalogItem(
+      id: 'el_headphone_1',
+      categoryKey: 'electronics',
+      subType: 'headphone',
+      title: 'Sony WH-1000XM5 Wireless ANC Headphones',
+      priceText: '₹26,990',
+      source: 'Amazon India vs. Flipkart vs. Croma / Reliance Digital',
+      badge: 'Best Value: Amazon',
+      bestValuePlatform: 'Amazon India (Flat ₹3,000 Coupon + ICICI Cashback)',
+      analysis: '30-hr battery life • Replacement ear-cushion SLA 24 hrs • 1-yr Sony warranty',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Amazon India Deals', 'price': '₹26,990', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹3,000 coupon'},
+        {'dealer': 'Croma Digital (Koramangala)', 'price': '₹28,990', 'eta': 'Instant Pickup', 'note': 'Includes demo + setup'},
+        {'dealer': 'Flipkart Deals', 'price': '₹27,500', 'eta': '2 Days', 'note': 'Standard bank offer'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_headphone_2',
+      categoryKey: 'electronics',
+      subType: 'headphone',
+      title: 'boAt Airdopes 141 ANC TWS Earbuds (42H Playback)',
+      priceText: '₹1,299',
+      source: 'Amazon India vs. Flipkart vs. Nearby Store',
+      badge: 'Best Value: Amazon',
+      bestValuePlatform: 'Amazon India (54% Off Lightning Deal)',
+      analysis: '32dB Active Noise Cancellation • 1-year boAt doorstep replacement',
+      isAiPick: false,
+      quotes: [
+        {'dealer': 'Amazon India Deals', 'price': '₹1,299', 'eta': 'Tomorrow', 'note': 'BEST VALUE: 54% Off deal'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,499', 'eta': '2 Days', 'note': 'Standard delivery'},
+      ],
+    ),
+
+    // 4. Electronics - Bluetooth Speakers & Smart Home
+    CatalogItem(
+      id: 'el_speaker_1',
+      categoryKey: 'electronics',
+      subType: 'speaker',
+      title: 'JBL Charge 5 Portable Waterproof Bluetooth Speaker (40W)',
+      priceText: '₹13,499',
+      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store',
+      badge: 'Best Value: Nearby Store',
+      bestValuePlatform: 'Nearby JBL Brand Store (Free Carrying Case & Instant Pickup)',
+      analysis: 'IP67 dust & water resistant • Built-in powerbank • Authorized JBL hub',
+      isAiPick: false,
+      quotes: [
+        {'dealer': 'JBL Brand Store (Indiranagar)', 'price': '₹13,499', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free hard case'},
+        {'dealer': 'Amazon Electronics', 'price': '₹13,999', 'eta': 'Tomorrow', 'note': 'Standard delivery'},
+      ],
+    ),
+
+    // 5. Electronics - TVs & Appliances
+    CatalogItem(
+      id: 'el_tv_1',
+      categoryKey: 'electronics',
+      subType: 'tv',
+      title: 'LG 55-inch 4K Smart OLED TV (OLED55C3)',
+      priceText: '₹1,14,990',
+      source: 'Reliance Digital vs. Croma vs. Amazon India',
+      badge: 'Best Value: Reliance Digital',
+      bestValuePlatform: 'Reliance Digital (Free Installation + 3-Year Panel Warranty)',
+      analysis: 'Panel replacement SLA < 48 hrs • Free wall-mount installation',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Reliance Digital (HSR)', 'price': '₹1,14,990', 'eta': 'Same Day Wallmount', 'note': 'BEST VALUE: 3-yr panel warranty'},
+        {'dealer': 'Amazon India', 'price': '₹1,16,500', 'eta': 'Tomorrow', 'note': 'Free soundbar combo offer'},
+      ],
+    ),
+
+    // 6. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -165,26 +307,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover'},
         {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': 'First year roadside assist included'},
-        {'dealer': 'Silicon Honda (Whitefield)', 'price': '₹1,04,200', 'eta': '3 Days', 'note': 'Free Teflon coating'},
-      ],
-    ),
-    CatalogItem(
-      id: 'veh_2',
-      categoryKey: 'vehicles',
-      subType: 'car',
-      title: 'Maruti Suzuki Swift ZXi',
-      priceText: '₹8,95,000',
-      source: 'Kalyani Nexa / Arena • Indiranagar, Bengaluru',
-      badge: 'Zero-Dep Insurance',
-      analysis: '1st 3 free services • ₹4,200/yr maintenance reserve • KA RTO tax + EMI',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Kalyani Nexa (Indiranagar)', 'price': '₹8,95,000', 'eta': '3 Days', 'note': 'Zero-dep + RTI insurance included'},
-        {'dealer': 'Pratham Motors (Whitefield)', 'price': '₹8,98,000', 'eta': '5 Days', 'note': 'Includes rain visor & mud flaps'},
       ],
     ),
 
-    // 2. Rent, House, Properties & Land
+    // 7. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -201,131 +327,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       nearBusStop: true,
       quotes: [
         {'dealer': 'Direct Owner Listing', 'price': '₹18,500/mo', 'eta': 'Immediate Move-In', 'note': 'Deposit 3 months • 24x7 Water'},
-        {'dealer': 'Verified Managed Property', 'price': '₹19,000/mo', 'eta': 'Same Day', 'note': 'Includes covered car parking'},
-      ],
-    ),
-    CatalogItem(
-      id: 'prop_2',
-      categoryKey: 'properties',
-      subType: 'land',
-      title: '30x40 Residential Plot / Land • Yelahanka Outskirts / Devanahalli',
-      priceText: '₹38,50,000',
-      source: 'Outskirts / Village • Near Main Highway • Bus Stop 200m',
-      badge: 'BDA Approved • Green Zone',
-      analysis: 'Clear title A-Katha • Near Airport link road • High appreciation zone',
-      isAiPick: false,
-      isCity: false,
-      nearMetro: false,
-      nearMainRoad: true,
-      nearBusStop: true,
-      quotes: [
-        {'dealer': 'Outskirts Green Estates', 'price': '₹38,50,000', 'eta': 'Ready Registration', 'note': 'Gated boundary wall + water point'},
       ],
     ),
 
-    // 3. Electronics & Gadgets (Separated: Phone, Laptop, Headphone, Speaker, TV)
-    CatalogItem(
-      id: 'el_phone_1',
-      categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
-      priceText: '₹1,19,999',
-      source: 'Flipkart vs. Amazon vs. Nearby Brand Store • Koramangala',
-      badge: 'Best Value: Nearby Store',
-      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Bank Cashback + Free Case)',
-      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free case + ₹8k cashback'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer'},
-        {'dealer': 'Amazon India', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_phone_2',
-      categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Apple iPhone 15 Pro Max (256GB - Natural Titanium)',
-      priceText: '₹1,34,900',
-      source: 'Flipkart vs. Amazon vs. Imagine Apple Store • Indiranagar',
-      badge: 'Best Value: Flipkart',
-      bestValuePlatform: 'Flipkart Deals (Flat ₹9,000 HDFC Card Instant Discount)',
-      analysis: 'Apple Care+ eligible • Authorized Apple Service 1.2 km away',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Flipkart Super Deals', 'price': '₹1,34,900', 'eta': 'Tomorrow', 'note': 'BEST VALUE: ₹9k HDFC discount'},
-        {'dealer': 'Imagine Apple Store (Indiranagar)', 'price': '₹1,39,900', 'eta': 'Instant Pickup', 'note': 'Includes original 20W charger'},
-        {'dealer': 'Amazon India', 'price': '₹1,36,500', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹15,000'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_laptop_1',
-      categoryKey: 'electronics',
-      subType: 'laptop',
-      title: 'Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
-      priceText: '₹1,24,900',
-      source: 'Flipkart vs. Amazon vs. SP Road Laptop Hub',
-      badge: 'Best Value: SP Road Partner',
-      bestValuePlatform: 'SP Road Authorized Store (Free Sleeve + USB-C Hub)',
-      analysis: 'Battery service reserve ₹2,100/yr • 18-hr real battery run • GST invoice',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'SP Road Authorized Laptop Store', 'price': '₹1,24,900', 'eta': 'Same Day', 'note': 'BEST VALUE: Free multi-port hub'},
-        {'dealer': 'Amazon Electronics', 'price': '₹1,26,900', 'eta': 'Tomorrow', 'note': 'Standard brand warranty'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,25,500', 'eta': '2 Days', 'note': 'No-cost EMI 18 months'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_headphone_1',
-      categoryKey: 'electronics',
-      subType: 'headphone',
-      title: 'Sony WH-1000XM5 Wireless Noise-Cancelling Headphones',
-      priceText: '₹26,990',
-      source: 'Amazon vs. Flipkart vs. Croma / Reliance Digital',
-      badge: 'Best Value: Amazon',
-      bestValuePlatform: 'Amazon India (Flat ₹3,000 Coupon + ICICI Cashback)',
-      analysis: '30-hr battery life • Replacement ear-cushion SLA 24 hrs • 1-yr Sony warranty',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Amazon India Deals', 'price': '₹26,990', 'eta': 'Tomorrow', 'note': 'BEST VALUE: Flat ₹3,000 coupon'},
-        {'dealer': 'Croma Digital (Koramangala)', 'price': '₹28,990', 'eta': 'Instant Pickup', 'note': 'Includes demo + setup'},
-        {'dealer': 'Flipkart Deals', 'price': '₹27,500', 'eta': '2 Days', 'note': 'Standard bank offer'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_speaker_1',
-      categoryKey: 'electronics',
-      subType: 'speaker',
-      title: 'JBL Charge 5 Portable Waterproof Bluetooth Speaker (40W)',
-      priceText: '₹13,499',
-      source: 'Amazon vs. Flipkart vs. Nearby Brand Store',
-      badge: 'Best Value: Nearby Store',
-      bestValuePlatform: 'Nearby JBL Brand Store (Free Carrying Case & Instant Pickup)',
-      analysis: 'IP67 dust & water resistant • Built-in powerbank • Authorized JBL hub',
-      isAiPick: false,
-      quotes: [
-        {'dealer': 'JBL Brand Store (Indiranagar)', 'price': '₹13,499', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free hard case'},
-        {'dealer': 'Amazon Electronics', 'price': '₹13,999', 'eta': 'Tomorrow', 'note': 'Standard delivery'},
-      ],
-    ),
-    CatalogItem(
-      id: 'el_tv_1',
-      categoryKey: 'electronics',
-      subType: 'tv',
-      title: 'LG 55-inch 4K Smart OLED TV (OLED55C3)',
-      priceText: '₹1,14,990',
-      source: 'Reliance Digital vs. Croma vs. Flipkart',
-      badge: 'Best Value: Reliance Digital',
-      bestValuePlatform: 'Reliance Digital (Free Installation + 3-Year Panel Warranty)',
-      analysis: 'Panel replacement SLA < 48 hrs • Free wall-mount installation',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Reliance Digital (HSR)', 'price': '₹1,14,990', 'eta': 'Same Day Wallmount', 'note': 'BEST VALUE: 3-yr panel warranty'},
-        {'dealer': 'Croma Megastore', 'price': '₹1,16,500', 'eta': 'Tomorrow', 'note': 'Free soundbar combo offer'},
-      ],
-    ),
-
-    // 4. Food Delivery App Portal
+    // 8. Food Delivery
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -339,58 +344,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       isAiPick: true,
       quotes: [
         {'dealer': 'Direct Restaurant Takeaway/Delivery', 'price': '₹340', 'eta': '30 Mins', 'note': 'BEST VALUE: Free extra salan'},
-        {'dealer': 'Ownly App Deal', 'price': '₹355', 'eta': '35 Mins', 'note': 'Flat ₹40 coupon applied'},
         {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + surge'},
-        {'dealer': 'Zomato Gold', 'price': '₹395', 'eta': '32 Mins', 'note': 'Includes packing charge'},
-      ],
-    ),
-
-    // 5. Water
-    CatalogItem(
-      id: 'wt_1',
-      categoryKey: 'water',
-      subType: '20l_can',
-      title: '20L RO Mineral Water Can Subscription (30 Cans)',
-      priceText: '₹1,050 / mo',
-      source: 'ISI Certified RO Plant • HSR Layout / BTM / Indiranagar',
-      badge: 'Morning 7 AM Slot',
-      analysis: 'TDS 65 ppm tested • Free dispenser sanitization • Daily 7 AM doorstep delivery',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'HSR Aqua Pure Agency', 'price': '₹1,050', 'eta': 'Daily 7:00 AM', 'note': 'Includes dispenser sanitization'},
-        {'dealer': 'Koramangala Water Hub', 'price': '₹1,020', 'eta': 'Morning Slot', 'note': 'Refill exchange guarantee'},
-      ],
-    ),
-
-    // 6. Home Services
-    CatalogItem(
-      id: 'hs_1',
-      categoryKey: 'home_services',
-      subType: 'ac_repair',
-      title: 'Split AC Foam-Jet Service & Gas Pressure Check',
-      priceText: '₹499',
-      source: 'Background Verified Technician • Bengaluru Doorstep',
-      badge: '30-Day Guarantee',
-      analysis: 'Fixed rate card • 30-day service rework guarantee • Original spares',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Bengaluru Pro Techs', 'price': '₹499', 'eta': '60 Mins', 'note': '30-day service warranty'},
-      ],
-    ),
-
-    // 7. Construction Materials
-    CatalogItem(
-      id: 'cm_1',
-      categoryKey: 'construction',
-      subType: 'cement',
-      title: 'UltraTech OPC 53 Grade Cement (50 Bags)',
-      priceText: '₹18,250',
-      source: 'Wholesale Yard Depot • Peenya Industrial Area',
-      badge: 'Bulk Yard Direct',
-      analysis: 'Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Peenya Wholesale Depot', 'price': '₹18,250', 'eta': 'Same Day', 'note': 'Free unloading within 15 km'},
       ],
     ),
   ];
