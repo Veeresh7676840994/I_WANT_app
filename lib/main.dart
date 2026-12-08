@@ -81,6 +81,7 @@ class CatalogItem {
   final String source;
   final String badge;
   final String analysis;
+  final String bestValuePlatform; // e.g., "Flipkart", "Nearby Store", "Swiggy", "Zomato", "Direct"
   final bool isAiPick;
   final bool isCity;
   final bool nearMetro;
@@ -97,6 +98,7 @@ class CatalogItem {
     required this.source,
     required this.badge,
     required this.analysis,
+    this.bestValuePlatform = '',
     this.isAiPick = false,
     this.isCity = true,
     this.nearMetro = false,
@@ -140,9 +142,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   String searchQuery = '';
   String activeCategory = 'all';
   String activeSubFilter = 'all';
-  List<Map<String, String>> savedQuotes = [];
+  int activeTab = 0; // 0 = Home/Feed, 1 = Saved Hub, 2 = Enquiries & Reports, 3 = Profile
+
+  List<Map<String, String>> savedCarts = [];
+  List<Map<String, String>> savedItems = [];
+  List<Map<String, String>> priceAlerts = [];
+  List<Map<String, String>> askedQuotations = [];
+  List<Map<String, String>> backendDeletionQueue = [];
 
   final List<CatalogItem> catalog = [
+    // 1. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -174,9 +183,11 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Pratham Motors (Whitefield)', 'price': '₹8,98,000', 'eta': '5 Days', 'note': 'Includes rain visor & mud flaps'},
       ],
     ),
+
+    // 2. Rent, House, Properties & Land
     CatalogItem(
       id: 'prop_1',
-      categoryKey: 'travels',
+      categoryKey: 'properties',
       subType: 'rental',
       title: '2BHK Independent Floor • HSR Layout / Electronic City',
       priceText: '₹18,500/mo',
@@ -195,52 +206,63 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     ),
     CatalogItem(
       id: 'prop_2',
-      categoryKey: 'travels',
-      subType: 'rental',
-      title: '3BHK Villa / Gated Farmhouse • Yelahanka Outskirts / Devanahalli',
-      priceText: '₹24,000/mo',
+      categoryKey: 'properties',
+      subType: 'land',
+      title: '30x40 Residential Plot / Land • Yelahanka Outskirts / Devanahalli',
+      priceText: '₹38,50,000',
       source: 'Outskirts / Village • Near Main Highway • Bus Stop 200m',
-      badge: 'Outskirts Villa • Green Zone',
-      analysis: 'Quiet green residential zone • Solar power backup • Near Airport link road',
+      badge: 'BDA Approved • Green Zone',
+      analysis: 'Clear title A-Katha • Near Airport link road • High appreciation zone',
       isAiPick: false,
       isCity: false,
       nearMetro: false,
       nearMainRoad: true,
       nearBusStop: true,
       quotes: [
-        {'dealer': 'Outskirts Green Estates', 'price': '₹24,000/mo', 'eta': '1 Week', 'note': 'Organic garden access + borewell'},
+        {'dealer': 'Outskirts Green Estates', 'price': '₹38,50,000', 'eta': 'Ready Registration', 'note': 'Gated boundary wall + water point'},
       ],
     ),
+
+    // 3. Electronics & Gadgets (Best Value: Flipkart vs Amazon vs Nearby Store)
     CatalogItem(
-      id: 'ts_1',
-      categoryKey: 'travels',
-      subType: 'train_bus',
-      title: 'Bengaluru → Gokarna / Udupi / Mangaluru Express',
-      priceText: 'From ₹540',
-      source: 'KSRTC Sleeper / Budget Train / AC Train / Flight Fares',
-      badge: 'Direct Fare • No Buy/Rent',
-      analysis: 'E app use maddidre kadime brutte: Direct fare guarantee comparing Train, Bus, Car & Flight',
+      id: 'el_1',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Samsung Galaxy S24 Ultra (256GB)',
+      priceText: '₹1,19,999',
+      source: 'Flipkart vs. Amazon vs. Nearby Brand Store • Koramangala',
+      badge: 'Best Value: Nearby Store',
+      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Bank Cashback + Free Case)',
+      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
       isAiPick: true,
       quotes: [
-        {'dealer': 'KSRTC Sleeper Direct', 'price': '₹850', 'eta': 'Overnight', 'note': 'Direct platform booking'},
-        {'dealer': 'Budget Train Express', 'price': '₹540', 'eta': '9 Hours', 'note': 'No platform surge fee'},
-        {'dealer': 'AC Sleeper Bus Combo', 'price': '₹920', 'eta': 'Overnight', 'note': 'Drop at Beach Junction'},
+        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': 'BEST VALUE: Free case + ₹8k cashback'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer'},
+        {'dealer': 'Amazon India', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months'},
       ],
     ),
+
+    // 4. Food Delivery App Portal (Swiggy vs Zomato vs Ownly vs Direct)
     CatalogItem(
-      id: 'ts_2',
-      categoryKey: 'travels',
-      subType: 'stay',
-      title: 'Gokarna Beachfront Sea-View Homestay / Cottage',
-      priceText: '₹1,850/night',
-      source: 'Kudle / Om Beach Near • 150m Walk to Shore',
-      badge: 'Beach Near Stay',
-      analysis: '200m walking distance to Om Beach • 24x7 power backup • Bike rental available',
+      id: 'fd_1',
+      categoryKey: 'food',
+      subType: 'biryani',
+      title: 'Meghana Foods Special Chicken Biryani (Family Pack)',
+      priceText: '₹340',
+      source: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant',
+      badge: 'Best Value: Direct / Ownly',
+      bestValuePlatform: 'Direct Delivery / Ownly (Save ₹65 vs. Swiggy/Zomato Surge)',
+      analysis: 'No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Coastal Sunset Homestay', 'price': '₹1,850/night', 'eta': 'Instant Confirmation', 'note': 'Free breakfast + Beach access'},
+        {'dealer': 'Direct Restaurant Takeaway/Delivery', 'price': '₹340', 'eta': '30 Mins', 'note': 'BEST VALUE: Free extra salan'},
+        {'dealer': 'Ownly App Deal', 'price': '₹355', 'eta': '35 Mins', 'note': 'Flat ₹40 coupon applied'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + surge'},
+        {'dealer': 'Zomato Gold', 'price': '₹395', 'eta': '32 Mins', 'note': 'Includes packing charge'},
       ],
     ),
+
+    // 5. Water
     CatalogItem(
       id: 'wt_1',
       categoryKey: 'water',
@@ -256,36 +278,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Koramangala Water Hub', 'price': '₹1,020', 'eta': 'Morning Slot', 'note': 'Refill exchange guarantee'},
       ],
     ),
-    CatalogItem(
-      id: 'wt_2',
-      categoryKey: 'water',
-      subType: 'tanker',
-      title: '6,000L / 12,000L Potable Water Tanker Delivery',
-      priceText: '₹1,200 / load',
-      source: 'Cauvery & Tested Borewell Springs • Bengaluru City Delivery',
-      badge: '6,000L & 12,000L Tanker',
-      analysis: 'GPS tracked tanker • Lab-tested potable water • Emergency 2-hour dispatch',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Bengaluru Express Water Tankers', 'price': '₹1,200 (6kL)', 'eta': '2 Hours', 'note': 'Fresh spring water slip'},
-        {'dealer': 'City Bulk Water Heavy Tipper', 'price': '₹2,100 (12kL)', 'eta': '3 Hours', 'note': 'High-flow pump pipe included'},
-      ],
-    ),
-    CatalogItem(
-      id: 'cm_1',
-      categoryKey: 'construction',
-      subType: 'cement',
-      title: 'UltraTech OPC 53 Grade Cement (50 Bags)',
-      priceText: '₹18,250',
-      source: 'Wholesale Yard Depot • Peenya Industrial Area',
-      badge: 'Bulk Yard Direct',
-      analysis: 'Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Peenya Wholesale Depot', 'price': '₹18,250', 'eta': 'Same Day', 'note': 'Free unloading within 15 km'},
-        {'dealer': 'Yelahanka Builders Yard', 'price': '₹18,500', 'eta': '4 Hours', 'note': 'Weighbridge certificate slip'},
-      ],
-    ),
+
+    // 6. Home Services
     CatalogItem(
       id: 'hs_1',
       categoryKey: 'home_services',
@@ -300,19 +294,20 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Bengaluru Pro Techs', 'price': '₹499', 'eta': '60 Mins', 'note': '30-day service warranty'},
       ],
     ),
+
+    // 7. Construction Materials
     CatalogItem(
-      id: 'el_1',
-      categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Samsung Galaxy S24 Ultra (256GB)',
-      priceText: '₹1,19,999',
-      source: 'Brand Store vs. Online Marketplaces • Koramangala',
-      badge: 'Offline vs Online',
-      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
+      id: 'cm_1',
+      categoryKey: 'construction',
+      subType: 'cement',
+      title: 'UltraTech OPC 53 Grade Cement (50 Bags)',
+      priceText: '₹18,250',
+      source: 'Wholesale Yard Depot • Peenya Industrial Area',
+      badge: 'Bulk Yard Direct',
+      analysis: 'Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': 'Includes ₹8,000 bank cashback'},
-        {'dealer': 'Online Marketplace Partner', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard warranty'},
+        {'dealer': 'Peenya Wholesale Depot', 'price': '₹18,250', 'eta': 'Same Day', 'note': 'Free unloading within 15 km'},
       ],
     ),
   ];
@@ -324,33 +319,17 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       final matchesSearch = q.isEmpty ||
           item.title.toLowerCase().contains(q) ||
           item.source.toLowerCase().contains(q) ||
-          item.badge.toLowerCase().contains(q);
+          item.badge.toLowerCase().contains(q) ||
+          item.bestValuePlatform.toLowerCase().contains(q);
 
       bool matchesSub = true;
-      if (activeCategory == 'travels') {
-        if (activeSubFilter == '2bhk') {
-          matchesSub = item.subType == 'rental' && item.title.contains('2BHK');
-        } else if (activeSubFilter == 'city') {
-          matchesSub = item.isCity;
-        } else if (activeSubFilter == 'outskirts') {
-          matchesSub = !item.isCity;
-        } else if (activeSubFilter == 'ai_pick') {
-          matchesSub = item.isAiPick;
-        } else if (activeSubFilter == 'metro') {
-          matchesSub = item.nearMetro;
-        } else if (activeSubFilter == 'bus_stop') {
-          matchesSub = item.nearBusStop;
-        } else if (activeSubFilter == 'train') {
-          matchesSub = item.subType == 'train_bus' || item.source.contains('Train');
-        } else if (activeSubFilter == 'stays') {
-          matchesSub = item.subType == 'stay';
-        }
-      } else if (activeCategory == 'water') {
-        if (activeSubFilter == '20l_can') {
-          matchesSub = item.subType == '20l_can';
-        } else if (activeSubFilter == 'tanker') {
-          matchesSub = item.subType == 'tanker';
-        }
+      if (activeCategory == 'properties') {
+        if (activeSubFilter == '2bhk') matchesSub = item.title.contains('2BHK');
+        else if (activeSubFilter == 'city') matchesSub = item.isCity;
+        else if (activeSubFilter == 'outskirts') matchesSub = !item.isCity;
+        else if (activeSubFilter == 'ai_pick') matchesSub = item.isAiPick;
+        else if (activeSubFilter == 'metro') matchesSub = item.nearMetro;
+        else if (activeSubFilter == 'bus_stop') matchesSub = item.nearBusStop;
       }
 
       return matchesCat && matchesSearch && matchesSub;
@@ -359,235 +338,36 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
 
   void lockQuote(String title, String dealer, String price) {
     setState(() {
-      savedQuotes.add({'title': title, 'dealer': dealer, 'price': price});
+      askedQuotations.add({'title': title, 'dealer': dealer, 'price': price, 'date': 'Today'});
     });
     Navigator.of(context).pop();
-    showSavedDrawer();
+    setState(() {
+      activeTab = 1; // Switch to Saved Hub
+    });
   }
 
-  void showSavedDrawer() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: widget.cardBg,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  widget.isKannada ? 'ಉಳಿಸಲಾದ ಆಫರ್‌ಗಳು' : 'Saved Items & Locked Quotes',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E7D32),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(ctx).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            if (savedQuotes.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Text(
-                  widget.isKannada ? 'ಇನ್ನೂ ಯಾವುದೇ ಆಫರ್ ಉಳಿಸಲಾಗಿಲ್ಲ.' : 'No saved quotes yet. Click "Lock Quote" to store offers.',
-                  style: TextStyle(color: widget.textSecondary, fontSize: 13),
-                ),
-              )
-            else
-              ...savedQuotes.map(
-                (s) => Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: widget.isDarkMode ? Colors.black26 : Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFF2E7D32).withOpacity(0.3)),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(s['title']!, style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 13)),
-                          Text(s['dealer']!, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
-                        ],
-                      ),
-                      Text(s['price']!, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.bold, fontSize: 13)),
-                    ],
-                  ),
-                ),
-              ),
-          ],
+  void requestBackendDeletion(String emailOrPhone) {
+    setState(() {
+      backendDeletionQueue.add({
+        'user': emailOrPhone,
+        'status': 'LOGGED_AND_SAVED_IN_BACKEND',
+        'timestamp': DateTime.now().toString(),
+      });
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          widget.isKannada
+              ? 'ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಅಳಿಸುವಿಕೆ ವಿನಂತಿ ಬ್ಯಾಕೆಂಡ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.'
+              : 'Personal data deletion request logged & saved in backend queue.',
         ),
+        backgroundColor: Colors.redAccent,
       ),
-    );
-  }
-
-  void showQuoteModal(CatalogItem item) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: widget.cardBg,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    'Quote Comparison: ${item.title}',
-                    style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(ctx).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            ...item.quotes.map(
-              (q) => Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: widget.isDarkMode ? Colors.grey.shade900 : Colors.grey.shade100,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: widget.borderColor),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(q['dealer']!, style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13)),
-                          Text(q['note']!, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
-                          Text('ETA: ${q['eta']}', style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 10, fontWeight: FontWeight.bold)),
-                        ],
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(q['price']!, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.w900, fontSize: 14)),
-                        const SizedBox(height: 6),
-                        ElevatedButton(
-                          onPressed: () => lockQuote(item.title, q['dealer']!, q['price']!),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: widget.gold,
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          ),
-                          child: const Text('Lock Quote', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
-  void showServiceModal(CatalogItem item) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: widget.cardBg,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    'Service Analysis: ${item.title}',
-                    style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.of(ctx).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.blue.withOpacity(0.3)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Maintenance & Warranty Audit', style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 13)),
-                  const SizedBox(height: 4),
-                  Text(item.analysis, style: TextStyle(color: widget.textPrimary, fontSize: 12)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSubFilterChip(String label, String valueKey) {
-    final isSelected = activeSubFilter == valueKey;
-    return ChoiceChip(
-      label: Text(label, style: TextStyle(fontSize: 11, color: isSelected ? Colors.black : widget.textPrimary, fontWeight: FontWeight.bold)),
-      selected: isSelected,
-      selectedColor: widget.gold,
-      backgroundColor: widget.cardBg,
-      onSelected: (selected) {
-        setState(() {
-          activeSubFilter = selected ? valueKey : 'all';
-        });
-      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final tTagline = widget.isKannada
-        ? 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.'
-        : 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.';
-    final tPlaceholder = widget.isKannada
-        ? 'ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಹೊಂಡಾ SP 125, 2BHK ಬಾಡಿಗೆ, ಸಿಮೆಂಟ್, ನೀರು)...'
-        : 'Ask AI what you want (e.g. Honda SP 125, 2BHK Rent, Cement, Water)...';
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: widget.bg,
@@ -617,7 +397,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               ],
             ),
             Text(
-              tTagline,
+              widget.isKannada ? 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.' : 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
               style: TextStyle(color: widget.textSecondary, fontSize: 10, fontWeight: FontWeight.w500),
             ),
           ],
@@ -626,7 +406,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           IconButton(
             icon: Icon(widget.isDarkMode ? Icons.wb_sunny : Icons.nightlight_round, color: widget.gold),
             onPressed: widget.onToggleTheme,
-            tooltip: widget.isDarkMode ? 'Light Theme' : 'Dark Theme',
           ),
           TextButton.icon(
             onPressed: widget.onToggleLanguage,
@@ -636,275 +415,261 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 12),
             ),
           ),
-          IconButton(
-            icon: Badge(
-              label: Text('${savedQuotes.length}'),
-              child: const Icon(Icons.bookmark_border, color: Color(0xFF2E7D32)),
-            ),
-            onPressed: showSavedDrawer,
-            tooltip: 'Saved Quotes',
-          ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Search Box
-            TextField(
-              onChanged: (val) {
-                setState(() {
-                  searchQuery = val;
-                });
-              },
-              style: TextStyle(color: widget.textPrimary, fontSize: 14),
-              decoration: InputDecoration(
-                hintText: tPlaceholder,
-                hintStyle: TextStyle(color: widget.textSecondary, fontSize: 13),
-                prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
-                filled: true,
-                fillColor: widget.cardBg,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: widget.gold.withOpacity(0.5), width: 1.5),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: widget.gold, width: 2),
-                ),
-              ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: activeTab,
+        onTap: (idx) => setState(() => activeTab = idx),
+        selectedItemColor: widget.gold,
+        unselectedItemColor: widget.textSecondary,
+        backgroundColor: widget.cardBg,
+        type: BottomNavigationBarType.fixed,
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: widget.isKannada ? 'ಹೋಮ್' : 'Home'),
+          BottomNavigationBarItem(
+            icon: Badge(
+              label: Text('${savedCarts.length + savedItems.length + priceAlerts.length + askedQuotations.length}'),
+              child: const Icon(Icons.bookmark),
             ),
-            const SizedBox(height: 20),
+            label: widget.isKannada ? 'ಉಳಿಸಲಾಗಿದೆ' : 'Saved Hub',
+          ),
+          BottomNavigationBarItem(icon: const Icon(Icons.assessment), label: widget.isKannada ? 'ವರದಿಗಳು' : 'Enquiries & Reports'),
+          BottomNavigationBarItem(icon: const Icon(Icons.person), label: widget.isKannada ? 'ಪ್ರೊಫೈಲ್' : 'Profile'),
+        ],
+      ),
+      body: IndexedStack(
+        index: activeTab,
+        children: [
+          _buildHomeFeedTab(),
+          _buildSavedHubTab(),
+          _buildEnquiriesAndReportsTab(),
+          _buildProfileTab(),
+        ],
+      ),
+    );
+  }
 
-            // Symmetrical 2x3 Explore Categories Grid
-            Text(
-              widget.isKannada ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ (ಮಿನಿ-ಆಪ್ ನಂತೆ)' : 'Explore Categories (Category Portals)',
-              style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
+  // TAB 0: HOME / FEED
+  Widget _buildHomeFeedTab() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            onChanged: (val) => setState(() => searchQuery = val),
+            style: TextStyle(color: widget.textPrimary, fontSize: 14),
+            decoration: InputDecoration(
+              hintText: widget.isKannada ? 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಹೊಂಡಾ SP 125, 2BHK, ಸ್ವಿಗ್ಗಿ vs ಜೊಮ್ಯಾಟೋ, ಸಿಮೆಂಟ್)...' : 'Ask AI what you want (e.g. Honda SP 125, 2BHK, Swiggy vs Zomato)...',
+              prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
+              filled: true,
+              fillColor: widget.cardBg,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold.withOpacity(0.5))),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold, width: 2)),
             ),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: MediaQuery.of(context).size.width > 700 ? 3 : 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              childAspectRatio: 2.2,
-              children: [
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು' : 'Construction Materials',
-                  desc: 'Cement, TMT Steel, Sand, Bricks & Tiles',
-                  icon: Icons.construction,
-                  catKey: 'construction',
-                ),
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ಟ್ರಾವೆಲ್ಸ್ ಮತ್ತು ಸ್ಟೇಗಳು / ಮನೆಗಳು' : 'Travels, Stays & Rentals',
-                  desc: 'Stays, Rentals, 2BHK, Metro, Train & Flights',
-                  icon: Icons.flight_takeoff,
-                  catKey: 'travels',
-                ),
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ನೀರು (ವಾಟರ್ ಆಪ್)' : 'Water Delivery App',
-                  desc: '20L RO Cans & 6k/12k Water Tankers',
-                  icon: Icons.water_drop,
-                  catKey: 'water',
-                ),
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ಹೋಮ್ ಸರ್ವಿಸ್' : 'Home Services',
-                  desc: 'Electrician, Plumber, AC Repair & Cleaning',
-                  icon: Icons.home_repair_service,
-                  catKey: 'home_services',
-                ),
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ಬೈಕ್, ಕಾರ್ & ವಾಹನಗಳು' : 'Bikes, Cars & Vehicles',
-                  desc: 'Bikes, Scooters, Cars, Insurance & EMI',
-                  icon: Icons.directions_car,
-                  catKey: 'vehicles',
-                ),
-                _buildCategoryCard(
-                  title: widget.isKannada ? 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್' : 'Smartphones & Electronics',
-                  desc: 'Phones, Laptops, Earbuds & TV',
-                  icon: Icons.devices,
-                  catKey: 'electronics',
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
+          ),
+          const SizedBox(height: 20),
 
-            // DYNAMIC CATEGORY SUB-FILTER BAR (For Travels/Stays/Rentals, Water, Vehicles, etc.)
-            if (activeCategory == 'travels') ...[
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: widget.cardBg,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: widget.gold.withOpacity(0.4)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.isKannada ? 'ಪ್ರಯಾಣ, ಸ್ಟೇ & ಮನೆ ಬಾಡಿಗೆ ಫಿಲ್ಟರ್‌ಗಳು' : 'Travel, Stay & Rental House Filters',
-                      style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
-                    ),
-                    const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          _buildSubFilterChip('All', 'all'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('2BHK Rate', '2bhk'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('City / Inside', 'city'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Outskirts / Village', 'outskirts'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('AI Pick', 'ai_pick'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Near Metro', 'metro'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Near Bus Stop', 'bus_stop'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Train Fares', 'train'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Beach Stays', 'stays'),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-            ] else if (activeCategory == 'water') ...[
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: widget.cardBg,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: widget.gold.withOpacity(0.4)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.isKannada ? 'ನೀರು ಪೂರೈಕೆ ಫಿಲ್ಟರ್‌ಗಳು (ವಾಟರ್ ಆಪ್)' : 'Water Delivery Portal Filters',
-                      style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
-                    ),
-                    const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          _buildSubFilterChip('All Water', 'all'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('20L RO Cans', '20l_can'),
-                          const SizedBox(width: 6),
-                          _buildSubFilterChip('Water Tanker (6k/12k L)', 'tanker'),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
+          Text(
+            widget.isKannada ? 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು' : 'Explore Categories (Portals)',
+            style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            crossAxisCount: MediaQuery.of(context).size.width > 700 ? 3 : 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 2.1,
+            children: [
+              _buildCategoryTile('Rent, House & Land', 'City/Outskirts • 2BHK • Metro/Bus', Icons.location_city, 'properties'),
+              _buildCategoryTile('Food Delivery App', 'Swiggy vs Zomato vs Ownly vs Direct', Icons.fastfood, 'food'),
+              _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
+              _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Store', Icons.devices, 'electronics'),
+              _buildCategoryTile('Water Delivery App', '20L RO Cans & 6k/12k Tankers', Icons.water_drop, 'water'),
+              _buildCategoryTile('Construction Materials', 'Cement, Steel TMT, Sand & Bricks', Icons.construction, 'construction'),
             ],
+          ),
+          const SizedBox(height: 20),
 
-            // Active Listings Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  widget.isKannada ? 'ಆಫರ್‌ಗಳು & ದರಗಳು' : 'Verified Offers & Portal Rates',
-                  style: TextStyle(color: widget.gold, fontSize: 16, fontWeight: FontWeight.bold),
+          // Active Listings Feed
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: filteredCatalog.length,
+            itemBuilder: (ctx, idx) {
+              final item = filteredCatalog[idx];
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: widget.cardBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: widget.borderColor),
                 ),
-                Text(
-                  'Showing ${filteredCatalog.length} item(s)',
-                  style: TextStyle(color: widget.textSecondary, fontSize: 12),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // Listing Feed
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: filteredCatalog.length,
-              itemBuilder: (ctx, idx) {
-                final item = filteredCatalog[idx];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: widget.cardBg,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: widget.borderColor),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: widget.gold.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: widget.gold.withOpacity(0.4)),
-                            ),
-                            child: Text(item.badge, style: TextStyle(color: widget.gold, fontSize: 10, fontWeight: FontWeight.bold)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: widget.gold.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(color: widget.gold.withOpacity(0.4)),
                           ),
-                          Text(item.priceText, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.w900, fontSize: 15)),
-                        ],
-                      ),
+                          child: Text(item.badge, style: TextStyle(color: widget.gold, fontSize: 10, fontWeight: FontWeight.bold)),
+                        ),
+                        Text(item.priceText, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.w900, fontSize: 15)),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(item.title, style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text(item.source, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
+                    if (item.bestValuePlatform.isNotEmpty) ...[
                       const SizedBox(height: 6),
-                      Text(item.title, style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
-                      Text(item.source, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
-                      const SizedBox(height: 8),
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.blue.withOpacity(0.1),
+                          color: Colors.green.withOpacity(0.12),
                           borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: Colors.green.withOpacity(0.3)),
                         ),
-                        child: Text(item.analysis, style: const TextStyle(color: Colors.blue, fontSize: 11)),
+                        child: Text(
+                          '★ Best Value: ${item.bestValuePlatform}',
+                          style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 11, fontWeight: FontWeight.bold),
+                        ),
                       ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              onPressed: () => showQuoteModal(item),
-                              icon: const Icon(Icons.scale, size: 14),
-                              label: const Text('Compare Quotes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: widget.gold,
-                                foregroundColor: Colors.black,
-                                padding: const EdgeInsets.symmetric(vertical: 8),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () => showServiceModal(item),
-                              icon: Icon(Icons.build, size: 14, color: widget.gold),
-                              label: Text('Service Analysis', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 11)),
-                              style: OutlinedButton.styleFrom(
-                                side: BorderSide(color: widget.gold),
-                                padding: const EdgeInsets.symmetric(vertical: 8),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
                     ],
-                  ),
-                );
-              },
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () => _showQuoteModal(item),
+                            icon: const Icon(Icons.scale, size: 14),
+                            label: const Text('Compare Quotes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                            style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              savedItems.add({'title': item.title, 'price': item.priceText});
+                            });
+                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Saved to Saved Items tab')));
+                          },
+                          style: OutlinedButton.styleFrom(side: BorderSide(color: widget.gold)),
+                          child: Text('Save', style: TextStyle(color: widget.gold, fontSize: 11, fontWeight: FontWeight.bold)),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              );
+            },
+          )
+        ],
+      ),
+    );
+  }
+
+  // TAB 1: SAVED HUB (Carts, Saved Items, Price Alerts, Ask Quotation)
+  Widget _buildSavedHubTab() {
+    return DefaultTabController(
+      length: 4,
+      child: Scaffold(
+        backgroundColor: widget.bg,
+        appBar: AppBar(
+          backgroundColor: widget.cardBg,
+          elevation: 0,
+          title: Text(widget.isKannada ? 'ಉಳಿಸಲಾದ ಆಫರ್‌ಗಳ ಹಬ್' : 'Saved Hub & Quotations', style: TextStyle(color: widget.textPrimary, fontSize: 16, fontWeight: FontWeight.bold)),
+          bottom: TabBar(
+            isScrollable: true,
+            labelColor: widget.gold,
+            unselectedLabelColor: widget.textSecondary,
+            indicatorColor: widget.gold,
+            tabs: const [
+              Tab(text: 'Carts'),
+              Tab(text: 'Saved Items'),
+              Tab(text: 'Price Alerts'),
+              Tab(text: 'Ask Quotation'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            // Carts
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                const Text('Active Bundled Carts', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
+                  child: const Text('Cart 1: 50 Cement Bags + 20L RO Water Cans (Ready for Checkout)', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+
+            // Saved Items
+            ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: savedItems.length,
+              itemBuilder: (ctx, i) => Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(savedItems[i]['title']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                    Text(savedItems[i]['price']!, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.bold, fontSize: 13)),
+                  ],
+                ),
+              ),
+            ),
+
+            // Price Alerts
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withOpacity(0.3))),
+                  child: const Text('🔔 Price Alert: Honda SP 125 price dropped by ₹1,200 at Ananda Honda', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
+                ),
+              ],
+            ),
+
+            // Ask Quotation
+            ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: askedQuotations.length,
+              itemBuilder: (ctx, i) => Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.gold.withOpacity(0.4))),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(askedQuotations[i]['title']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                        Text(askedQuotations[i]['dealer']!, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
+                      ],
+                    ),
+                    Text(askedQuotations[i]['price']!, style: const TextStyle(color: Color(0xFF2E7D32), fontWeight: FontWeight.bold, fontSize: 13)),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -912,20 +677,134 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     );
   }
 
-  Widget _buildCategoryCard({
-    required String title,
-    required String desc,
-    required IconData icon,
-    required String catKey,
-  }) {
+  // TAB 2: ENQUIRIES & REPORTS
+  Widget _buildEnquiriesAndReportsTab() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.isKannada ? 'ಎನ್‌ಕ್ವೈರಿ & ದರ ವರದಿಗಳು' : 'Enquiries & Comparison Reports', style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: widget.gold.withOpacity(0.4))),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.assessment, color: widget.gold),
+                    const SizedBox(width: 8),
+                    Text(widget.isKannada ? 'ದಾಖಲೆ ವರದಿ ರಫ್ತು' : 'Export Side-by-Side PDF / Excel Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  widget.isKannada ? 'ಎಲ್ಲಾ ಶೋರೂಮ್‌ಗಳ ಆನ್-ರೋಡ್ ದರ, ಇನ್ಶೂರೆನ್ಸ್ ವಿವರ ಮತ್ತು ಡೆಲಿವರಿ ಸಮಯದ ವರದಿ ರಫ್ತು ಮಾಡಿ.' : 'Download side-by-side dealer quotes, food app delivery fee breakdowns, and 2BHK rental rate reports.',
+                  style: TextStyle(color: widget.textSecondary, fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Report generated & downloaded to device.')));
+                  },
+                  icon: const Icon(Icons.download, size: 16),
+                  label: const Text('Export Comparison Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                  style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  // TAB 3: PROFILE WITH BACKEND DELETION QUEUE
+  Widget _buildProfileTab() {
+    final TextEditingController deleteController = TextEditingController();
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.isKannada ? 'ನನ್ನ ಪ್ರೊಫೈಲ್ & ವಿವರಗಳು' : 'Personal Info & Profile Details', style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
+
+          // User Card
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: widget.borderColor)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('User: Bengaluru Resident Member', style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+                const SizedBox(height: 4),
+                Text('Status: Active Free Membership', style: TextStyle(color: widget.gold, fontSize: 12, fontWeight: FontWeight.bold)),
+                Text('Backend Deletion Logs Saved: ${backendDeletionQueue.length} request(s)', style: TextStyle(color: widget.textSecondary, fontSize: 11)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // Delete Personal Info Section ("backend it should be saved")
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.red.withOpacity(0.4))),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.delete_forever, color: Colors.red),
+                    SizedBox(width: 8),
+                    Text('Delete Personal Info (Backend Sync)', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 14)),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  widget.isKannada
+                      ? 'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಲು ವಿನಂತಿಸಿ. ಈ ವಿನಂತಿಯನ್ನು ಬ್ಯಾಕೆಂಡ್ ಡಾಟಾಬೇಸ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.'
+                      : 'Request complete deletion of personal profile data. The deletion log is saved in the backend database queue for compliance.',
+                  style: TextStyle(color: widget.textSecondary, fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: deleteController,
+                  style: TextStyle(color: widget.textPrimary, fontSize: 13),
+                  decoration: InputDecoration(
+                    hintText: 'Enter registered Phone / Email...',
+                    hintStyle: TextStyle(color: widget.textSecondary, fontSize: 12),
+                    filled: true,
+                    fillColor: widget.bg,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: widget.borderColor)),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton(
+                  onPressed: () {
+                    if (deleteController.text.trim().isNotEmpty) {
+                      requestBackendDeletion(deleteController.text.trim());
+                      deleteController.clear();
+                    }
+                  },
+                  style: OutlinedButton.styleFrom(side: const BorderSide(color: Colors.red)),
+                  child: const Text('Delete & Save Request in Backend', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 12)),
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryTile(String title, String desc, IconData icon, String catKey) {
     final isSelected = activeCategory == catKey;
     return InkWell(
-      onTap: () {
-        setState(() {
-          activeCategory = isSelected ? 'all' : catKey;
-          activeSubFilter = 'all';
-        });
-      },
+      onTap: () => setState(() => activeCategory = isSelected ? 'all' : catKey),
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.all(10),
@@ -943,21 +822,52 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 12),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Text(
-                    desc,
-                    style: TextStyle(color: widget.textSecondary, fontSize: 9),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  Text(title, style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 12), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(desc, style: TextStyle(color: widget.textSecondary, fontSize: 9), maxLines: 1, overflow: TextOverflow.ellipsis),
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showQuoteModal(CatalogItem item) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: widget.cardBg,
+      isScrollControlled: true,
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Quotes: ${item.title}', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            const SizedBox(height: 12),
+            ...item.quotes.map((q) => Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: widget.bg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(q['dealer']!, style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13)),
+                          Text(q['note']!, style: TextStyle(color: widget.textSecondary, fontSize: 11)),
+                        ],
+                      ),
+                      ElevatedButton(
+                        onPressed: () => lockQuote(item.title, q['dealer']!, q['price']!),
+                        style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
+                        child: const Text('Lock Quote', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+                      )
+                    ],
+                  ),
+                )),
           ],
         ),
       ),
