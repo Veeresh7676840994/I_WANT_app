@@ -4,6 +4,19 @@ void main() {
   runApp(const IWantApp());
 }
 
+enum AppLanguage {
+  en('EN', 'English'),
+  kn('KN', 'ಕನ್ನಡ'),
+  hi('HI', 'हिंदी'),
+  te('TE', 'తెలుగు'),
+  ta('TA', 'தமிழ்'),
+  ml('ML', 'മലയാളം');
+
+  final String code;
+  final String displayName;
+  const AppLanguage(this.code, this.displayName);
+}
+
 class IWantApp extends StatefulWidget {
   const IWantApp({super.key});
 
@@ -13,7 +26,7 @@ class IWantApp extends StatefulWidget {
 
 class _IWantAppState extends State<IWantApp> {
   bool isDarkMode = true;
-  bool isKannada = false;
+  AppLanguage currentLang = AppLanguage.en;
 
   void toggleTheme() {
     setState(() {
@@ -21,9 +34,9 @@ class _IWantAppState extends State<IWantApp> {
     });
   }
 
-  void toggleLanguage() {
+  void setLanguage(AppLanguage lang) {
     setState(() {
-      isKannada = !isKannada;
+      currentLang = lang;
     });
   }
 
@@ -58,7 +71,7 @@ class _IWantAppState extends State<IWantApp> {
       ),
       home: IWantHomeScreen(
         isDarkMode: isDarkMode,
-        isKannada: isKannada,
+        currentLang: currentLang,
         gold: gold,
         bg: bg,
         cardBg: cardBg,
@@ -66,7 +79,7 @@ class _IWantAppState extends State<IWantApp> {
         textSecondary: textSecondary,
         borderColor: borderColor,
         onToggleTheme: toggleTheme,
-        onToggleLanguage: toggleLanguage,
+        onSelectLanguage: setLanguage,
       ),
     );
   }
@@ -75,14 +88,14 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType; // "phone", "laptop", "headphone", "speaker", "tv", "accessory", "rental", "bike", "car", "tanker"
+  final String subType;
   final String title;
   final String priceText;
   final String source;
   final String badge;
   final String analysis;
   final String bestValuePlatform;
-  final String aiSuggestion; // AI Recommendation reasoning
+  final String aiSuggestion;
   final bool isAiPick;
   final bool isCity;
   final bool nearMetro;
@@ -112,7 +125,7 @@ class CatalogItem {
 
 class IWantHomeScreen extends StatefulWidget {
   final bool isDarkMode;
-  final bool isKannada;
+  final AppLanguage currentLang;
   final Color gold;
   final Color bg;
   final Color cardBg;
@@ -120,12 +133,12 @@ class IWantHomeScreen extends StatefulWidget {
   final Color textSecondary;
   final Color borderColor;
   final VoidCallback onToggleTheme;
-  final VoidCallback onToggleLanguage;
+  final ValueChanged<AppLanguage> onSelectLanguage;
 
   const IWantHomeScreen({
     super.key,
     required this.isDarkMode,
-    required this.isKannada,
+    required this.currentLang,
     required this.gold,
     required this.bg,
     required this.cardBg,
@@ -133,7 +146,7 @@ class IWantHomeScreen extends StatefulWidget {
     required this.textSecondary,
     required this.borderColor,
     required this.onToggleTheme,
-    required this.onToggleLanguage,
+    required this.onSelectLanguage,
   });
 
   @override
@@ -152,8 +165,64 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   List<Map<String, String>> askedQuotations = [];
   List<Map<String, String>> backendDeletionQueue = [];
 
+  final Map<AppLanguage, Map<String, String>> translations = {
+    AppLanguage.en: {
+      'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
+      'searchHint': 'Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi, 2BHK)...',
+      'categoriesTitle': 'Explore Category Portals',
+      'savedHub': 'Saved Hub',
+      'reports': 'Enquiries & Reports',
+      'profile': 'Profile',
+      'home': 'Home',
+    },
+    AppLanguage.kn: {
+      'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೋಟೋ g57, ಐಫೋನ್, 2BHK)...',
+      'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
+      'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
+      'reports': 'ವರದಿಗಳು',
+      'profile': 'ಪ್ರೊಫೈಲ್',
+      'home': 'ಹೋಮ್',
+    },
+    AppLanguage.hi: {
+      'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
+      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Samsung, iPhone, 2BHK)...',
+      'categoriesTitle': 'श्रेणियाँ और पोर्टल',
+      'savedHub': 'सेव किया गया',
+      'reports': 'रिपोर्ट्स',
+      'profile': 'प्रोफ़ाइल',
+      'home': 'होम',
+    },
+    AppLanguage.te: {
+      'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Samsung, iPhone, 2BHK)...',
+      'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
+      'savedHub': 'సేవ్ చేసినవి',
+      'reports': 'నివేదికలు',
+      'profile': 'ప్రొఫైల్',
+      'home': 'హోమ్',
+    },
+    AppLanguage.ta: {
+      'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Samsung, iPhone, 2BHK)...',
+      'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
+      'savedHub': 'சேமிக்கப்பட்டவை',
+      'reports': 'அறிக்கைகள்',
+      'profile': 'சுயவிவரம்',
+      'home': 'முகப்பு',
+    },
+    AppLanguage.ml: {
+      'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Samsung, iPhone, 2BHK)...',
+      'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
+      'savedHub': 'സേവ് ചെയ്തവ',
+      'reports': 'റിപ്പോർട്ടുകൾ',
+      'profile': 'പ്രൊഫൈൽ',
+      'home': 'ഹോം',
+    },
+  };
+
   final List<CatalogItem> catalog = [
-    // 1. Electronics - Smartphones
     CatalogItem(
       id: 'el_phone_1',
       categoryKey: 'electronics',
@@ -191,26 +260,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
     CatalogItem(
-      id: 'el_phone_3',
-      categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Apple iPhone 15 Pro Max (256GB - Natural Titanium)',
-      priceText: '₹1,34,900',
-      source: 'Flipkart vs. Amazon India vs. Imagine Apple Store',
-      badge: 'Best Value: Flipkart',
-      bestValuePlatform: 'Flipkart Deals (Flat ₹9,000 HDFC Card Instant Discount)',
-      aiSuggestion: 'AI Suggestion: Flipkart has highest bank discount. Imagine Store recommended for immediate AppleCare+ setup.',
-      analysis: 'Apple Care+ eligible • Authorized Apple Service 1.2 km away',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Flipkart Super Deals', 'price': '₹1,34,900', 'eta': 'Tomorrow', 'note': 'BEST VALUE: ₹9k HDFC discount'},
-        {'dealer': 'Amazon India', 'price': '₹1,36,500', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹15,000'},
-        {'dealer': 'Imagine Apple Store (Indiranagar)', 'price': '₹1,39,900', 'eta': 'Instant Pickup', 'note': 'Includes original 20W charger'},
-      ],
-    ),
-
-    // 2. Electronics - Earbuds & Headphones
-    CatalogItem(
       id: 'el_headphone_1',
       categoryKey: 'electronics',
       subType: 'headphone',
@@ -227,47 +276,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Amazon India', 'price': '₹1,599', 'eta': '2 Days', 'note': 'Standard delivery'},
       ],
     ),
-
-    // 3. Electronics - Laptops
-    CatalogItem(
-      id: 'el_laptop_1',
-      categoryKey: 'electronics',
-      subType: 'laptop',
-      title: 'Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
-      priceText: '₹1,24,900',
-      source: 'Amazon India vs. Flipkart vs. SP Road Laptop Hub',
-      badge: 'Best Value: SP Road Partner',
-      bestValuePlatform: 'SP Road Authorized Store (Free Sleeve + USB-C Hub)',
-      aiSuggestion: 'AI Suggestion: SP Road partner offers same price plus ₹3,500 worth free accessories.',
-      analysis: 'Battery service reserve ₹2,100/yr • 18-hr real battery run • GST invoice',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'SP Road Authorized Laptop Store', 'price': '₹1,24,900', 'eta': 'Same Day', 'note': 'BEST VALUE: Free multi-port hub'},
-        {'dealer': 'Amazon Electronics', 'price': '₹1,26,900', 'eta': 'Tomorrow', 'note': 'Standard brand warranty'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,25,500', 'eta': '2 Days', 'note': 'No-cost EMI 18 months'},
-      ],
-    ),
-
-    // 4. Electronics - Auto & Mobile Accessories
-    CatalogItem(
-      id: 'el_acc_1',
-      categoryKey: 'electronics',
-      subType: 'accessory',
-      title: 'Automunk LED Fog Lights for Universal Motorcycles/Cars',
-      priceText: '₹277',
-      source: 'Flipkart vs. Amazon India vs. JC Road Accessories Market',
-      badge: 'Best Value: Flipkart',
-      bestValuePlatform: 'Flipkart Saver Deal (68% Off + Bank Offer)',
-      aiSuggestion: 'AI Suggestion: Flipkart is ₹110 cheaper than JC Road retail markets.',
-      analysis: '5 Beam modes • Waterproof IP68 casing • Universal mounting bracket',
-      isAiPick: false,
-      quotes: [
-        {'dealer': 'Flipkart Saver Deal', 'price': '₹277', 'eta': '2 Days', 'note': 'BEST VALUE: 68% Off'},
-        {'dealer': 'JC Road Auto Market', 'price': '₹380', 'eta': 'Instant Pickup', 'note': 'Fitting labor ₹100 extra'},
-      ],
-    ),
-
-    // 5. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -277,15 +285,13 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       source: 'Verified Showroom • Indiranagar, Bengaluru',
       badge: 'Multi-Dealer Matrix',
       aiSuggestion: 'AI Suggestion: Ananda Honda has immediate delivery; Surakshaa Motors includes free helmet.',
-      analysis: 'Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty • KA-01 to KA-61 RTO',
+      analysis: 'Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty',
       isAiPick: true,
       quotes: [
         {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover'},
         {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': 'First year roadside assist included'},
       ],
     ),
-
-    // 6. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -303,25 +309,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       nearBusStop: true,
       quotes: [
         {'dealer': 'Direct Owner Listing', 'price': '₹18,500/mo', 'eta': 'Immediate Move-In', 'note': 'Deposit 3 months • 24x7 Water'},
-      ],
-    ),
-
-    // 7. Food Delivery
-    CatalogItem(
-      id: 'fd_1',
-      categoryKey: 'food',
-      subType: 'biryani',
-      title: 'Meghana Foods Special Chicken Biryani (Family Pack)',
-      priceText: '₹340',
-      source: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant',
-      badge: 'Best Value: Direct / Ownly',
-      bestValuePlatform: 'Direct Delivery / Ownly (Save ₹65 vs. Swiggy/Zomato Surge)',
-      aiSuggestion: 'AI Suggestion: Ordering direct or via Ownly saves ₹65 in platform surge and delivery fees.',
-      analysis: 'No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Direct Restaurant Takeaway/Delivery', 'price': '₹340', 'eta': '30 Mins', 'note': 'BEST VALUE: Free extra salan'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + surge'},
       ],
     ),
   ];
@@ -392,7 +379,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          widget.isKannada
+          widget.currentLang == AppLanguage.kn
               ? 'ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಅಳಿಸುವಿಕೆ ವಿನಂತಿ ಬ್ಯಾಕೆಂಡ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.'
               : 'Personal data deletion request logged & saved in backend queue.',
         ),
@@ -418,6 +405,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = translations[widget.currentLang]!;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: widget.bg,
@@ -447,7 +436,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
               ],
             ),
             Text(
-              widget.isKannada ? 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.' : 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
+              t['tagline']!,
               style: TextStyle(color: widget.textSecondary, fontSize: 10, fontWeight: FontWeight.w500),
             ),
           ],
@@ -457,13 +446,22 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             icon: Icon(widget.isDarkMode ? Icons.wb_sunny : Icons.nightlight_round, color: widget.gold),
             onPressed: widget.onToggleTheme,
           ),
-          TextButton.icon(
-            onPressed: widget.onToggleLanguage,
-            icon: Icon(Icons.language, color: widget.gold, size: 18),
-            label: Text(
-              widget.isKannada ? 'EN' : 'ಕನ್ನಡ',
-              style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 12),
+          PopupMenuButton<AppLanguage>(
+            onSelected: widget.onSelectLanguage,
+            icon: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.language, color: widget.gold, size: 18),
+                const SizedBox(width: 4),
+                Text(widget.currentLang.code, style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 12)),
+              ],
             ),
+            itemBuilder: (ctx) => AppLanguage.values.map((lang) {
+              return PopupMenuItem<AppLanguage>(
+                value: lang,
+                child: Text(lang.displayName, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+              );
+            }).toList(),
           ),
         ],
       ),
@@ -475,32 +473,32 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         backgroundColor: widget.cardBg,
         type: BottomNavigationBarType.fixed,
         items: [
-          BottomNavigationBarItem(icon: const Icon(Icons.home), label: widget.isKannada ? 'ಹೋಮ್' : 'Home'),
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: t['home']),
           BottomNavigationBarItem(
             icon: Badge(
               label: Text('${savedCarts.length + savedItems.length + priceAlerts.length + askedQuotations.length}'),
               child: const Icon(Icons.bookmark),
             ),
-            label: widget.isKannada ? 'ಉಳಿಸಲಾಗಿದೆ' : 'Saved Hub',
+            label: t['savedHub'],
           ),
-          BottomNavigationBarItem(icon: const Icon(Icons.assessment), label: widget.isKannada ? 'ವರದಿಗಳು' : 'Enquiries & Reports'),
-          BottomNavigationBarItem(icon: const Icon(Icons.person), label: widget.isKannada ? 'ಪ್ರೊಫೈಲ್' : 'Profile'),
+          BottomNavigationBarItem(icon: const Icon(Icons.assessment), label: t['reports']),
+          BottomNavigationBarItem(icon: const Icon(Icons.person), label: t['profile']),
         ],
       ),
       body: IndexedStack(
         index: activeTab,
         children: [
-          _buildHomeFeedTab(),
-          _buildSavedHubTab(),
-          _buildEnquiriesAndReportsTab(),
-          _buildProfileTab(),
+          _buildHomeFeedTab(t),
+          _buildSavedHubTab(t),
+          _buildEnquiriesAndReportsTab(t),
+          _buildProfileTab(t),
         ],
       ),
     );
   }
 
   // TAB 0: HOME / FEED
-  Widget _buildHomeFeedTab() {
+  Widget _buildHomeFeedTab(Map<String, String> t) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -510,7 +508,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             onChanged: (val) => setState(() => searchQuery = val),
             style: TextStyle(color: widget.textPrimary, fontSize: 14),
             decoration: InputDecoration(
-              hintText: widget.isKannada ? 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಸ್ಯಾಮ್ಸಂಗ್, ಐಫೋನ್, ಲ್ಯಾಪ್‌ಟಾಪ್, ಸ್ಪೀಕರ್)...' : 'Ask AI what you want (e.g. Samsung, iPhone, Laptop, Speaker)...',
+              hintText: t['searchHint'],
               prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
               filled: true,
               fillColor: widget.cardBg,
@@ -522,7 +520,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           const SizedBox(height: 20),
 
           Text(
-            widget.isKannada ? 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು' : 'Explore Categories (Portals)',
+            t['categoriesTitle']!,
             style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -557,7 +555,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.isKannada ? 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ವಿಭಾಗದ ಫಿಲ್ಟರ್‌ಗಳು' : 'Electronics & Gadgets Sub-Filters',
+                    'Electronics & Gadgets Sub-Filters',
                     style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
@@ -696,7 +694,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   }
 
   // TAB 1: SAVED HUB
-  Widget _buildSavedHubTab() {
+  Widget _buildSavedHubTab(Map<String, String> t) {
     return DefaultTabController(
       length: 4,
       child: Scaffold(
@@ -704,7 +702,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         appBar: AppBar(
           backgroundColor: widget.cardBg,
           elevation: 0,
-          title: Text(widget.isKannada ? 'ಉಳಿಸಲಾದ ಆಫರ್‌ಗಳ ಹಬ್' : 'Saved Hub & Quotations', style: TextStyle(color: widget.textPrimary, fontSize: 16, fontWeight: FontWeight.bold)),
+          title: Text(t['savedHub']!, style: TextStyle(color: widget.textPrimary, fontSize: 16, fontWeight: FontWeight.bold)),
           bottom: TabBar(
             isScrollable: true,
             labelColor: widget.gold,
@@ -787,13 +785,13 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   }
 
   // TAB 2: ENQUIRIES & REPORTS
-  Widget _buildEnquiriesAndReportsTab() {
+  Widget _buildEnquiriesAndReportsTab(Map<String, String> t) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.isKannada ? 'ಎನ್‌ಕ್ವೈರಿ & ದರ ವರದಿಗಳು' : 'Enquiries & Comparison Reports', style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(t['reports']!, style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
@@ -805,12 +803,12 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                   children: [
                     Icon(Icons.assessment, color: widget.gold),
                     const SizedBox(width: 8),
-                    Text(widget.isKannada ? 'ದಾಖಲೆ ವರದಿ ರಫ್ತು' : 'Export Side-by-Side PDF / Excel Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text('Export Side-by-Side PDF / Excel Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  widget.isKannada ? 'ಎಲ್ಲಾ ಶೋರೂಮ್‌ಗಳ ಆನ್-ರೋಡ್ ದರ, ಇನ್ಶೂರೆನ್ಸ್ ವಿವರ ಮತ್ತು ಡೆಲಿವರಿ ಸಮಯದ ವರದಿ ರಫ್ತು ಮಾಡಿ.' : 'Download side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.',
+                  'Download side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
@@ -831,14 +829,14 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   }
 
   // TAB 3: PROFILE
-  Widget _buildProfileTab() {
+  Widget _buildProfileTab(Map<String, String> t) {
     final TextEditingController deleteController = TextEditingController();
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.isKannada ? 'ನನ್ನ ಪ್ರೊಫೈಲ್ & ವಿವರಗಳು' : 'Personal Info & Profile Details', style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(t['profile']!, style: TextStyle(color: widget.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -846,7 +844,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('User: Bengaluru Resident Member', style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
+                Text('User: Member Resident', style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 4),
                 Text('Status: Active Free Membership', style: TextStyle(color: widget.gold, fontSize: 12, fontWeight: FontWeight.bold)),
                 Text('Backend Deletion Logs Saved: ${backendDeletionQueue.length} request(s)', style: TextStyle(color: widget.textSecondary, fontSize: 11)),
@@ -870,9 +868,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  widget.isKannada
-                      ? 'ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಲು ವಿನಂತಿಸಿ. ಈ ವಿನಂತಿಯನ್ನು ಬ್ಯಾಕೆಂಡ್ ಡಾಟಾಬೇಸ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ.'
-                      : 'Request complete deletion of personal profile data. The deletion log is saved in the backend database queue for compliance.',
+                  'Request complete deletion of personal profile data. The deletion log is saved in the backend database queue for compliance.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),

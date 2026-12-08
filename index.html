@@ -19,13 +19,7 @@
               500: '#EAB308',
               600: '#CA8A04',
               700: '#B45309'
-            },
-            darkBg: '#0B0B0C',
-            darkCard: '#151517',
-            darkBorder: '#27272A',
-            lightBg: '#F8F9FA',
-            lightCard: '#FFFFFF',
-            lightBorder: '#E4E4E7'
+            }
           }
         }
       }
@@ -39,12 +33,23 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #EAB30840; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #EAB308; }
+
+    /* Light mode vs Dark mode theme overrides */
+    html.dark body { background-color: #0B0B0C; color: #F4F4F5; }
+    html.dark .app-card { background-color: #151517; border-color: #27272A; color: #F4F4F5; }
+    html.dark .app-header { background-color: rgba(11, 11, 12, 0.9); border-color: #27272A; }
+    html.dark .app-input { background-color: rgba(24, 24, 27, 0.9); color: #FFFFFF; border-color: rgba(234, 179, 8, 0.5); }
+
+    html:not(.dark) body { background-color: #F8F9FA; color: #18181B; }
+    html:not(.dark) .app-card { background-color: #FFFFFF; border-color: #E4E4E7; color: #18181B; }
+    html:not(.dark) .app-header { background-color: rgba(248, 249, 250, 0.95); border-color: #E4E4E7; }
+    html:not(.dark) .app-input { background-color: #FFFFFF; color: #18181B; border-color: #B45309; }
   </style>
 </head>
-<body class="bg-darkBg text-zinc-100 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
   <!-- TOP BAR & CONTROLS -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-darkBg/90 dark:bg-darkBg/90 border-b border-darkBorder dark:border-darkBorder transition-colors">
+  <header class="app-header sticky top-0 z-40 backdrop-blur-md border-b transition-colors">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
       <!-- Logo & Tagline -->
       <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToHome()">
@@ -54,9 +59,9 @@
         <div>
           <h1 class="text-2xl font-black tracking-wider text-gold-500 flex items-center gap-2">
             I WANT
-            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-gold-400">WEB</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-gold-500">WEB</span>
           </h1>
-          <p class="text-[11px] text-zinc-400 font-medium tracking-wide uppercase" id="tagline-text">
+          <p class="text-[11px] opacity-75 font-medium tracking-wide uppercase" id="tagline-text">
             ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.
           </p>
         </div>
@@ -65,19 +70,25 @@
       <!-- Quick Switch Bar (Theme & Language) -->
       <div class="flex items-center space-x-3">
         <!-- Theme Toggle -->
-        <button id="theme-btn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 text-xs font-bold flex items-center space-x-2 transition">
-          <i id="theme-icon" class="fa-solid fa-moon text-gold-400"></i>
+        <button id="theme-btn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-500 hover:bg-gold-500/20 text-xs font-bold flex items-center space-x-2 transition">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
           <span id="theme-label">Black</span>
         </button>
 
-        <!-- Language Toggle -->
-        <button id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-400 hover:bg-gold-500/20 text-xs font-bold flex items-center space-x-2 transition">
-          <i class="fa-solid fa-language"></i>
-          <span id="lang-label">ಕನ್ನಡ</span>
-        </button>
+        <!-- Multi-Language Switcher (EN, KN, HI, TE, TA, ML) -->
+        <div class="relative">
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-500 font-bold text-xs focus:outline-none cursor-pointer">
+            <option value="en" class="bg-zinc-900 text-white">EN • English</option>
+            <option value="kn" class="bg-zinc-900 text-white">KN • ಕನ್ನಡ</option>
+            <option value="hi" class="bg-zinc-900 text-white">HI • हिंदी</option>
+            <option value="te" class="bg-zinc-900 text-white">TE • తెలుగు</option>
+            <option value="ta" class="bg-zinc-900 text-white">TA • தமிழ்</option>
+            <option value="ml" class="bg-zinc-900 text-white">ML • മലയാളം</option>
+          </select>
+        </div>
 
         <!-- Saved Drawer Toggle Button -->
-        <button onclick="openDrawer('saved-drawer')" class="relative px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-xs font-bold flex items-center space-x-2 transition">
+        <button onclick="openDrawer('saved-drawer')" class="relative px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-xs font-bold flex items-center space-x-2 transition">
           <i class="fa-solid fa-bookmark"></i>
           <span id="saved-btn-label">Saved Hub</span>
           <span id="saved-count" class="bg-emerald-500 text-black rounded-full px-1.5 py-0.2 text-[10px] font-black">0</span>
@@ -92,10 +103,10 @@
     <!-- SEARCH & AI PROMPT SECTION -->
     <section class="space-y-4">
       <div class="relative max-w-3xl mx-auto">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-400">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-500">
           <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         </div>
-        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi Earbuds, Honda SP 125)..." class="w-full pl-12 pr-28 py-4 bg-zinc-900/90 border-2 border-gold-500/50 rounded-2xl text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400 transition shadow-lg gold-glow" />
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi Earbuds, Honda SP 125)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
         <button onclick="executeSearchTrigger()" class="absolute right-2 top-2 bottom-2 px-5 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1">
           <span id="search-btn-text">Search</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -104,12 +115,12 @@
 
       <!-- Quick Search Chips -->
       <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
-        <span class="text-zinc-400 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending in Bengaluru:</span>
-        <button onclick="setSearch('Moto g57 5G')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Moto g57 5G</button>
-        <button onclick="setSearch('iPhone 15 Pro Max')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">iPhone 15 Pro Max</button>
-        <button onclick="setSearch('Mivi Earbuds')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Mivi Earbuds</button>
-        <button onclick="setSearch('Automunk LED Fog Light')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Auto LED Fog Lights</button>
-        <button onclick="setSearch('Flipkart vs Amazon')" class="px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-zinc-700">Flipkart vs Amazon</button>
+        <span class="opacity-75 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending:</span>
+        <button onclick="setSearch('Moto g57 5G')" class="px-2.5 py-1 rounded-lg app-card border">Moto g57 5G</button>
+        <button onclick="setSearch('iPhone 15 Pro Max')" class="px-2.5 py-1 rounded-lg app-card border">iPhone 15 Pro Max</button>
+        <button onclick="setSearch('Mivi Earbuds')" class="px-2.5 py-1 rounded-lg app-card border">Mivi Earbuds</button>
+        <button onclick="setSearch('Automunk LED Fog Light')" class="px-2.5 py-1 rounded-lg app-card border">Auto LED Fog Lights</button>
+        <button onclick="setSearch('Flipkart vs Amazon')" class="px-2.5 py-1 rounded-lg app-card border">Flipkart vs Amazon</button>
       </div>
     </section>
 
@@ -120,90 +131,90 @@
           <i class="fa-solid fa-grip-vertical text-gold-500"></i>
           Explore Category Portals
         </h2>
-        <span class="text-xs text-zinc-400 font-medium" id="grid-sub">Dedicated Portals inside One Platform</span>
+        <span class="text-xs opacity-75 font-medium" id="grid-sub">Dedicated Portals inside One Platform</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="categories-grid">
         <!-- 1. Smartphones & Electronics -->
-        <div onclick="selectCategory('electronics')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('electronics')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-mobile-screen-button"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-1-title">Smartphones, Laptops & Electronics</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-1-desc">Flipkart vs. Amazon vs. Nearby Stores Best Value Matrix</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Smartphones, Laptops & Electronics</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Flipkart vs. Amazon vs. Nearby Stores Best Value Matrix</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">AI Best Value Suggestion</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Best Value Suggestion</span>
             </div>
           </div>
         </div>
 
         <!-- 2. Rent, House, Properties & Land -->
-        <div onclick="selectCategory('properties')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('properties')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-building-user"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-2-title">Rent, House, Properties & Land</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-2-desc">2BHK Rate • City/Outskirts • Road, Metro & Bus Stop Proximity</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-2-title">Rent, House, Properties & Land</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-2-desc">2BHK Rate • City/Outskirts • Road, Metro & Bus Stop Proximity</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-amber-400 border border-zinc-700">2BHK Rate • City/Village</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">2BHK Rate • City/Village</span>
             </div>
           </div>
         </div>
 
         <!-- 3. Food Delivery App -->
-        <div onclick="selectCategory('food')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('food')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-utensils"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-3-title">Food Delivery App Portal</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-3-desc">Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Rates</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-3-title">Food Delivery App Portal</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-3-desc">Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Rates</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Best Rate: Direct / Ownly</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Best Rate: Direct / Ownly</span>
             </div>
           </div>
         </div>
 
         <!-- 4. Bikes, Cars & Vehicles -->
-        <div onclick="selectCategory('vehicles')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('vehicles')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-car-side"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-4-title">Bikes, Cars & Vehicles</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-4-desc">Multi-Dealer Showroom On-Road Quotes, RTO, Insurance & EMI</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-4-title">Bikes, Cars & Vehicles</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-4-desc">Multi-Dealer Showroom On-Road Quotes, RTO, Insurance & EMI</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">KA-01 to KA-61 RTO</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">KA-01 to KA-61 RTO</span>
             </div>
           </div>
         </div>
 
         <!-- 5. Water Delivery App -->
-        <div onclick="selectCategory('water')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('water')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-faucet-drip"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-5-title">Water Delivery App</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-5-desc">20L RO Cans, 6,000L / 12,000L Tankers, TDS 65 ppm Check</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-5-title">Water Delivery App</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-5-desc">20L RO Cans, 6,000L / 12,000L Tankers, TDS 65 ppm Check</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Daily Morning 7 AM</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-500 border border-sky-500/20">Daily Morning 7 AM</span>
             </div>
           </div>
         </div>
 
         <!-- 6. Construction Materials -->
-        <div onclick="selectCategory('construction')" class="category-card p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/60 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-400 text-xl group-hover:scale-110 transition">
+        <div onclick="selectCategory('construction')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-trowel-bricks"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm text-white group-hover:text-gold-400 transition" id="cat-6-title">Construction Materials</h3>
-            <p class="text-xs text-zinc-400 mt-1 line-clamp-2" id="cat-6-desc">Cement, Steel (TMT), M-Sand, P-Sand, Bricks & Tiles</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-6-title">Construction Materials</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-6-desc">Cement, Steel (TMT), M-Sand, P-Sand, Bricks & Tiles</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-amber-400 border border-zinc-700">Peenya Yard Direct</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">Peenya Yard Direct</span>
             </div>
           </div>
         </div>
@@ -212,51 +223,46 @@
 
     <!-- ACTIVE FEED & LISTINGS -->
     <section class="space-y-4">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h3 class="text-lg font-bold flex items-center gap-2 text-gold-400" id="feed-heading">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-bold flex items-center gap-2 text-gold-500" id="feed-heading">
           <i class="fa-solid fa-list-check"></i>
           <span id="active-cat-name">All Marketplace Options</span>
         </h3>
-        <span class="text-xs text-zinc-400" id="item-count-text">Showing verified offers</span>
+        <span class="text-xs opacity-75" id="item-count-text">Showing verified offers</span>
       </div>
 
       <!-- Listing Cards Feed Container -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="listings-container">
-        <!-- Rendered dynamically via JS -->
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="listings-container"></div>
     </section>
 
     <!-- REPORTS & BACKEND DELETION FOOTER SECTION -->
-    <section class="mt-12 pt-8 border-t border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Enquiries & Comparison Reports -->
-      <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
-        <h4 class="font-bold text-sm text-gold-400 flex items-center gap-2">
+    <section class="mt-12 pt-8 border-t grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
           <i class="fa-solid fa-file-invoice flex-none"></i> Enquiries & Reports
         </h4>
-        <p class="text-xs text-zinc-400">Export side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.</p>
-        <button onclick="exportReportPDF()" class="text-xs font-bold text-gold-400 hover:underline flex items-center gap-1">
+        <p class="text-xs opacity-75">Export side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.</p>
+        <button onclick="exportReportPDF()" class="text-xs font-bold text-gold-500 hover:underline flex items-center gap-1">
           <span>Export Reports PDF</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
       </div>
 
-      <!-- Ownership Vault Compliance -->
-      <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
-        <h4 class="font-bold text-sm text-gold-400 flex items-center gap-2">
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
           <i class="fa-solid fa-shield-halved"></i> Ownership Vault Compliance
         </h4>
-        <p class="text-xs text-zinc-400">Offline compliance tracker for PUCC expiry, zero-dep insurance renewal, 15-year RC fitness & FASTag status.</p>
-        <button onclick="openDrawer('vault-drawer')" class="text-xs font-bold text-emerald-400 hover:underline flex items-center gap-1">
+        <p class="text-xs opacity-75">Offline compliance tracker for PUCC expiry, zero-dep insurance renewal, 15-year RC fitness & FASTag status.</p>
+        <button onclick="openDrawer('vault-drawer')" class="text-xs font-bold text-emerald-500 hover:underline flex items-center gap-1">
           <span>Open Vault Checklist</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
       </div>
 
-      <!-- Account & Personal Data Deletion Request (Backend Queue Saved) -->
-      <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
-        <h4 class="font-bold text-sm text-rose-400 flex items-center gap-2">
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-rose-500 flex items-center gap-2">
           <i class="fa-solid fa-user-xmark"></i> Personal Info Deletion (Backend Saved)
         </h4>
-        <p class="text-xs text-zinc-400">Request complete personal info deletion. Saved and queued in backend database for Google Play Data Safety compliance.</p>
-        <button onclick="openDrawer('deletion-drawer')" class="text-xs font-bold text-rose-400 hover:underline flex items-center gap-1">
+        <p class="text-xs opacity-75">Request complete personal info deletion. Saved and queued in backend database for Google Play Data Safety compliance.</p>
+        <button onclick="openDrawer('deletion-drawer')" class="text-xs font-bold text-rose-500 hover:underline flex items-center gap-1">
           <span>Delete Personal Info</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
       </div>
@@ -264,76 +270,76 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-12 bg-zinc-950 border-t border-zinc-900 py-6 text-center text-xs text-zinc-500">
+  <footer class="mt-12 border-t py-6 text-center text-xs opacity-75">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <p id="copyright-text">© 2026 I WANT Platform. All rights reserved. Independent Citizen Utility.</p>
-      <p class="text-zinc-600">Disclaimer: I WANT is an independent comparison utility and is not affiliated with Flipkart, Amazon, Parivahan, or MoRTH.</p>
+      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with Flipkart, Amazon, Parivahan, or MoRTH.</p>
     </div>
   </footer>
 
   <!-- MODAL: MULTI-DEALER QUOTE COMPARISON MATRIX -->
   <div id="quote-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-gold-500/50 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+    <div class="app-card border rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-lg text-gold-400 flex items-center gap-2" id="quote-modal-title">
+          <h3 class="font-bold text-lg text-gold-500 flex items-center gap-2" id="quote-modal-title">
             <i class="fa-solid fa-scale-balanced"></i> Quote Comparison Matrix
           </h3>
-          <p class="text-xs text-zinc-400 mt-0.5">Side-by-side platform & vendor prices for exact specification</p>
+          <p class="text-xs opacity-75 mt-0.5">Side-by-side platform & vendor prices for exact specification</p>
         </div>
-        <button onclick="closeModal('quote-modal')" class="text-zinc-400 hover:text-white p-2 text-lg">✕</button>
+        <button onclick="closeModal('quote-modal')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
       </div>
       <div class="p-5 space-y-4 overflow-y-auto flex-1" id="quote-modal-body"></div>
-      <div class="p-4 border-t border-zinc-800 bg-zinc-950 flex justify-end">
-        <button onclick="closeModal('quote-modal')" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Close</button>
+      <div class="p-4 border-t flex justify-end">
+        <button onclick="closeModal('quote-modal')" class="px-5 py-2 rounded-xl gold-gradient text-black font-bold text-xs">Close</button>
       </div>
     </div>
   </div>
 
   <!-- DRAWER: SAVED HUB -->
-  <div id="saved-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-      <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
+  <div id="saved-drawer" class="fixed inset-y-0 right-0 w-full max-w-md app-card border-l z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-bold text-lg text-emerald-500 flex items-center gap-2">
         <i class="fa-solid fa-bookmark"></i> Saved Hub & Quotations
       </h3>
-      <button onclick="closeDrawer('saved-drawer')" class="text-zinc-400 hover:text-white p-2 text-lg">✕</button>
+      <button onclick="closeDrawer('saved-drawer')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
     </div>
 
-    <div class="grid grid-cols-4 border-b border-zinc-800 text-center text-xs font-bold text-zinc-400 bg-zinc-950">
-      <button onclick="switchSavedTab('carts')" id="tab-btn-carts" class="py-3 text-gold-400 border-b-2 border-gold-500">Carts</button>
-      <button onclick="switchSavedTab('items')" id="tab-btn-items" class="py-3 hover:text-white">Saved</button>
-      <button onclick="switchSavedTab('alerts')" id="tab-btn-alerts" class="py-3 hover:text-white">Alerts</button>
-      <button onclick="switchSavedTab('ask')" id="tab-btn-ask" class="py-3 hover:text-white">Ask Quote</button>
+    <div class="grid grid-cols-4 border-b text-center text-xs font-bold opacity-75">
+      <button onclick="switchSavedTab('carts')" id="tab-btn-carts" class="py-3 text-gold-500 border-b-2 border-gold-500">Carts</button>
+      <button onclick="switchSavedTab('items')" id="tab-btn-items" class="py-3 hover:text-gold-500">Saved</button>
+      <button onclick="switchSavedTab('alerts')" id="tab-btn-alerts" class="py-3 hover:text-gold-500">Alerts</button>
+      <button onclick="switchSavedTab('ask')" id="tab-btn-ask" class="py-3 hover:text-gold-500">Ask Quote</button>
     </div>
 
     <div class="p-5 flex-1 overflow-y-auto space-y-3" id="saved-drawer-body"></div>
   </div>
 
   <!-- DRAWER: PERSONAL DATA DELETION -->
-  <div id="deletion-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
-      <h3 class="font-bold text-lg text-rose-400 flex items-center gap-2">
+  <div id="deletion-drawer" class="fixed inset-y-0 right-0 w-full max-w-md app-card border-l z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-bold text-lg text-rose-500 flex items-center gap-2">
         <i class="fa-solid fa-user-xmark"></i> Personal Info Deletion
       </h3>
-      <button onclick="closeDrawer('deletion-drawer')" class="text-zinc-400 hover:text-white p-2 text-lg">✕</button>
+      <button onclick="closeDrawer('deletion-drawer')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
     </div>
     <div class="p-5 flex-1 overflow-y-auto space-y-4">
-      <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
+      <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-500">
         Personal info deletion requests are logged and saved in the backend database queue immediately.
       </div>
       <form onsubmit="submitBackendDeletion(event)" class="space-y-3">
         <div>
-          <label class="text-xs font-bold text-zinc-300">User Phone / Email</label>
-          <input type="text" id="del-user-input" required placeholder="Enter registered phone or email..." class="w-full mt-1 p-3 rounded-xl bg-zinc-800 border border-zinc-700 text-xs text-white focus:outline-none focus:border-rose-400" />
+          <label class="text-xs font-bold">User Phone / Email</label>
+          <input type="text" id="del-user-input" required placeholder="Enter registered phone or email..." class="app-input w-full mt-1 p-3 rounded-xl border text-xs focus:outline-none" />
         </div>
         <button type="submit" class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition">
           Delete & Save Request in Backend
         </button>
       </form>
-      <div class="pt-4 border-t border-zinc-800">
-        <div class="text-xs font-bold text-zinc-400 mb-2">Backend Deletion Log Queue</div>
-        <div id="backend-log-list" class="space-y-2 text-[11px] text-zinc-300 font-mono">
-          <div class="p-2 rounded bg-zinc-800/80">No deletion logs queued yet.</div>
+      <div class="pt-4 border-t">
+        <div class="text-xs font-bold opacity-75 mb-2">Backend Deletion Log Queue</div>
+        <div id="backend-log-list" class="space-y-2 text-[11px] font-mono">
+          <div class="p-2 rounded border app-card">No deletion logs queued yet.</div>
         </div>
       </div>
     </div>
@@ -346,7 +352,7 @@
         tagline: "ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.",
         searchPlaceholder: "Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi Earbuds, Honda SP 125)...",
         searchBtn: "Search",
-        trending: "Trending in Bengaluru:",
+        trending: "Trending:",
         gridTitle: "Explore Category Portals",
         gridSub: "Dedicated Portals inside One Platform",
         saved: "Saved Hub",
@@ -357,12 +363,56 @@
         tagline: "ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.",
         searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೋಟೋ g57, ಐಫೋನ್, ಮಿವಿ ಇಯರ್‌ಬಡ್ಸ್)...",
         searchBtn: "ಹುಡುಕಿ",
-        trending: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಜನಪ್ರಿಯ:",
+        trending: "ಜನಪ್ರಿಯ:",
         gridTitle: "ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
         gridSub: "ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ ವಿವಿಧ ಪೋರ್ಟಲ್‌ಗಳು",
         saved: "ಉಳಿಸಲಾದ ಹಬ್",
         blackTheme: "ಬ್ಲ್ಯಾಕ್",
         whiteTheme: "ವೈಟ್"
+      },
+      hi: {
+        tagline: "एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।",
+        searchPlaceholder: "AI से पूछें कि आपको क्या चाहिए (उदा: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchBtn: "खोजें",
+        trending: "ट्रेंडिंग:",
+        gridTitle: "श्रेणियाँ और पोर्टल",
+        gridSub: "एक ही प्लेटफ़ॉर्म में समर्पित पोर्टल",
+        saved: "सेव किया गया",
+        blackTheme: "ब्लैक",
+        whiteTheme: "व्हाइट"
+      },
+      te: {
+        tagline: "ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.",
+        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchBtn: "శోధించండి",
+        trending: "ట్రెండింగ్:",
+        gridTitle: "వర్గాలు & పోర్టల్‌లు",
+        gridSub: "ఒకే ప్లాట్‌ఫారమ్‌లో ప్రత్యేక పోర్టల్‌లు",
+        saved: "సేవ్ చేసినవి",
+        blackTheme: "బ్లాక్",
+        whiteTheme: "వైట్"
+      },
+      ta: {
+        tagline: "ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.",
+        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchBtn: "தேடு",
+        trending: "பிரபலமானவை:",
+        gridTitle: "பிரிவுகள் மற்றும் போர்ட்டல்கள்",
+        gridSub: "ஒரே தளத்தில் பிரத்யேக போர்ட்டல்கள்",
+        saved: "சேமிக்கப்பட்டவை",
+        blackTheme: "பிளாக்",
+        whiteTheme: "வைட்"
+      },
+      ml: {
+        tagline: "ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.",
+        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchBtn: "തിരയുക",
+        trending: "ട്രെൻഡിംഗ്:",
+        gridTitle: "വിഭാഗങ്ങളും പോർട്ടലുകളും",
+        gridSub: "ഒറ്റ പ്ലാറ്റ്‌ഫോമിൽ പ്രത്യേക പോർട്ടലുകൾ",
+        saved: "സേവ് ചെയ്തവ",
+        blackTheme: "ബ്ലാക്ക്",
+        whiteTheme: "വൈറ്റ്"
       }
     };
 
@@ -484,7 +534,7 @@
     ];
 
     let currentLang = 'en';
-    let currentTheme = 'black';
+    let isDarkTheme = true;
     let savedHub = { carts: [], items: [], alerts: [], asked: [] };
     let backendQueue = [];
     let activeCategory = 'all';
@@ -535,24 +585,24 @@
 
       filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = "p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-gold-500/50 transition flex flex-col justify-between space-y-4 shadow-md";
+        card.className = "app-card p-5 rounded-2xl border transition flex flex-col justify-between space-y-4 shadow-md";
         card.innerHTML = `
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gold-500/10 text-gold-400 border border-gold-500/30">${item.badge}</span>
-              <span class="text-sm font-black text-emerald-400">${item.priceText}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gold-500/10 text-gold-500 border border-gold-500/30">${item.badge}</span>
+              <span class="text-sm font-black text-emerald-500">${item.priceText}</span>
             </div>
-            <h4 class="font-bold text-sm text-white">${item.title}</h4>
-            <p class="text-xs text-zinc-400"><i class="fa-solid fa-location-dot text-zinc-500 mr-1"></i>${item.source}</p>
-            <p class="text-xs text-sky-400 bg-sky-500/10 p-2.5 rounded-xl border border-sky-500/20"><i class="fa-solid fa-circle-info mr-1"></i>${item.analysis}</p>
-            ${item.aiSuggestion ? `<p class="text-xs text-amber-300 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-gold-400"></i>${item.aiSuggestion}</p>` : ''}
+            <h4 class="font-bold text-sm">${item.title}</h4>
+            <p class="text-xs opacity-75"><i class="fa-solid fa-location-dot mr-1"></i>${item.source}</p>
+            <p class="text-xs text-sky-500 bg-sky-500/10 p-2.5 rounded-xl border border-sky-500/20"><i class="fa-solid fa-circle-info mr-1"></i>${item.analysis}</p>
+            ${item.aiSuggestion ? `<p class="text-xs text-amber-500 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-gold-500"></i>${item.aiSuggestion}</p>` : ''}
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-800">
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t">
             <button onclick="openQuoteModal('${item.id}')" class="py-2.5 px-3 rounded-xl gold-gradient hover:brightness-110 text-black font-extrabold text-xs transition flex items-center justify-center space-x-1">
               <i class="fa-solid fa-scale-balanced"></i>
               <span>Compare Quotes</span>
             </button>
-            <button onclick="saveToHub('${item.title}', '${item.priceText}')" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-gold-400 border border-zinc-700 font-bold text-xs transition flex items-center justify-center space-x-1">
+            <button onclick="saveToHub('${item.title}', '${item.priceText}')" class="py-2.5 px-3 rounded-xl border font-bold text-xs transition flex items-center justify-center space-x-1 hover:border-gold-500 text-gold-500">
               <i class="fa-solid fa-bookmark"></i>
               <span>Save Offer</span>
             </button>
@@ -573,15 +623,15 @@
       if (item.quotes && item.quotes.length > 0) {
         item.quotes.forEach(q => {
           const qRow = document.createElement('div');
-          qRow.className = "p-4 rounded-xl bg-zinc-800/80 border border-zinc-700 flex items-center justify-between space-x-4";
+          qRow.className = "p-4 rounded-xl border flex items-center justify-between space-x-4 app-card";
           qRow.innerHTML = `
             <div>
-              <div class="font-bold text-xs text-gold-400">${q.dealer}</div>
-              <div class="text-[11px] text-zinc-300 mt-0.5">${q.note}</div>
-              <div class="text-[10px] text-emerald-400 mt-1">ETA: ${q.eta}</div>
+              <div class="font-bold text-xs text-gold-500">${q.dealer}</div>
+              <div class="text-[11px] opacity-75 mt-0.5">${q.note}</div>
+              <div class="text-[10px] text-emerald-500 mt-1">ETA: ${q.eta}</div>
             </div>
             <div class="text-right">
-              <div class="font-black text-sm text-emerald-400">${q.price}</div>
+              <div class="font-black text-sm text-emerald-500">${q.price}</div>
               <button onclick="lockQuote('${item.title}', '${q.dealer}', '${q.price}')" class="mt-2 px-3 py-1 rounded-lg gold-gradient text-black font-extrabold text-[11px] hover:brightness-110">
                 Lock Quote
               </button>
@@ -614,8 +664,8 @@
     }
 
     function switchSavedTab(tabKey) {
-      document.querySelectorAll('#saved-drawer button').forEach(b => b.classList.remove('text-gold-400', 'border-b-2', 'border-gold-500'));
-      document.getElementById(`tab-btn-${tabKey}`).classList.add('text-gold-400', 'border-b-2', 'border-gold-500');
+      document.querySelectorAll('#saved-drawer button').forEach(b => b.classList.remove('text-gold-500', 'border-b-2', 'border-gold-500'));
+      document.getElementById(`tab-btn-${tabKey}`).classList.add('text-gold-500', 'border-b-2', 'border-gold-500');
       renderSavedTab(tabKey);
     }
 
@@ -624,15 +674,15 @@
       body.innerHTML = '';
 
       if (tabKey === 'carts') {
-        body.innerHTML = `<div class="p-3 rounded-xl bg-zinc-800 border border-zinc-700 text-xs text-zinc-300">Cart 1: 50 Cement Bags + 20L RO Water Cans (Ready for Checkout)</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: 50 Cement Bags + 20L RO Water Cans (Ready for Checkout)</div>`;
       } else if (tabKey === 'items') {
-        if (savedHub.items.length === 0) body.innerHTML = `<p class="text-xs text-zinc-400 italic">No saved items yet.</p>`;
-        else savedHub.items.forEach(i => body.innerHTML += `<div class="p-3 rounded-xl bg-zinc-800 text-xs flex justify-between"><div>${i.title}</div><div class="text-emerald-400 font-bold">${i.price}</div></div>`);
+        if (savedHub.items.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No saved items yet.</p>`;
+        else savedHub.items.forEach(i => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div>${i.title}</div><div class="text-emerald-500 font-bold">${i.price}</div></div>`);
       } else if (tabKey === 'alerts') {
-        body.innerHTML = `<div class="p-3 rounded-xl bg-zinc-800 text-xs text-emerald-400 font-bold">🔔 Price Alert: Moto g57 5G dropped by ₹1,100 on Flipkart</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: Moto g57 5G dropped by ₹1,100 on Flipkart</div>`;
       } else if (tabKey === 'ask') {
-        if (savedHub.asked.length === 0) body.innerHTML = `<p class="text-xs text-zinc-400 italic">No locked quotations yet.</p>`;
-        else savedHub.asked.forEach(q => body.innerHTML += `<div class="p-3 rounded-xl bg-zinc-800 text-xs flex justify-between"><div><div class="font-bold">${q.title}</div><div class="text-zinc-400 text-[10px]">${q.dealer}</div></div><div class="text-emerald-400 font-bold">${q.price}</div></div>`);
+        if (savedHub.asked.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No locked quotations yet.</p>`;
+        else savedHub.asked.forEach(q => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div><div class="font-bold">${q.title}</div><div class="opacity-75 text-[10px]">${q.dealer}</div></div><div class="text-emerald-500 font-bold">${q.price}</div></div>`);
       }
     }
 
@@ -644,7 +694,7 @@
       const logList = document.getElementById('backend-log-list');
       logList.innerHTML = '';
       backendQueue.forEach(q => {
-        logList.innerHTML += `<div class="p-2 rounded bg-zinc-800 border border-rose-500/30">✔ Saved in Backend Queue: ${q.user} (${q.time})</div>`;
+        logList.innerHTML += `<div class="p-2 rounded border app-card">✔ Saved in Backend Queue: ${q.user} (${q.time})</div>`;
       });
 
       document.getElementById('del-user-input').value = '';
@@ -657,26 +707,28 @@
 
     function toggleTheme() {
       const html = document.documentElement;
-      if (currentTheme === 'black') {
-        currentTheme = 'white';
+      if (isDarkTheme) {
+        isDarkTheme = false;
         html.classList.remove('dark');
         document.getElementById('theme-icon').className = "fa-solid fa-sun text-amber-600";
         document.getElementById('theme-label').innerText = "White";
       } else {
-        currentTheme = 'black';
+        isDarkTheme = true;
         html.classList.add('dark');
-        document.getElementById('theme-icon').className = "fa-solid fa-moon text-gold-400";
+        document.getElementById('theme-icon').className = "fa-solid fa-moon text-gold-500";
         document.getElementById('theme-label').innerText = "Black";
       }
     }
 
-    function toggleLanguage() {
-      currentLang = (currentLang === 'en') ? 'kn' : 'en';
-      document.getElementById('lang-label').innerText = (currentLang === 'en') ? 'ಕನ್ನಡ' : 'EN';
-      const t = translations[currentLang];
+    function changeLanguage(langCode) {
+      currentLang = langCode;
+      const t = translations[currentLang] || translations.en;
       document.getElementById('tagline-text').innerText = t.tagline;
       document.getElementById('search-input').placeholder = t.searchPlaceholder;
       document.getElementById('search-btn-text').innerText = t.searchBtn;
+      document.getElementById('trending-label').innerText = t.trending;
+      document.getElementById('grid-title').innerHTML = `<i class="fa-solid fa-grip-vertical text-gold-500"></i> ${t.gridTitle}`;
+      document.getElementById('grid-sub').innerText = t.gridSub;
       document.getElementById('saved-btn-label').innerText = t.saved;
       renderListings();
     }
