@@ -88,7 +88,7 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType; // "bus", "flight", "train", "rental", "biryani", "burger", "phone", "bike", "car"
+  final String subType; // "cab", "bus", "flight", "train", "hotel", "rental", "biryani", "phone", "bike"
   final String title;
   final String priceText;
   final String source;
@@ -98,6 +98,7 @@ class CatalogItem {
   final String aiSuggestion;
   final bool isAiPick;
   final bool isCity;
+  final bool nearBeach;
   final bool nearMetro;
   final bool nearMainRoad;
   final bool nearBusStop;
@@ -116,6 +117,7 @@ class CatalogItem {
     this.aiSuggestion = '',
     this.isAiPick = false,
     this.isCity = true,
+    this.nearBeach = false,
     this.nearMetro = false,
     this.nearMainRoad = false,
     this.nearBusStop = false,
@@ -168,7 +170,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight, Meghana Biryani)...',
+      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber vs Rapido, Beach Resort, Dubai Flight)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -177,7 +179,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಬೆಂಗಳೂರು ಟು ಹೈದರಾಬಾದ್ ಬಸ್, ದುಬೈ ಫ್ಲೈಟ್, ಬಿರಿಯಾನಿ)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್ vs ರಾಪಿಡೋ, ಬೀಚ್ ರೆಸಾರ್ಟ್, ದುಬೈ ಫ್ಲೈಟ್)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -186,7 +188,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Bangalore to Hyderabad Bus, Dubai Flight)...',
+      'searchHint': 'AI से पूछें (उदा: Ola vs Uber vs Rapido, Beach Resort, Dubai Flight)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -195,16 +197,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Bangalore to Hyderabad Bus, Dubai Flight)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber vs Rapido, Beach Resort)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫైల్',
+      'profile': 'ప్రొఫైል',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Bangalore to Hyderabad Bus, Dubai Flight)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber vs Rapido, Beach Resort)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -213,7 +215,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Bangalore to Hyderabad Bus, Dubai Flight)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber vs Rapido, Beach Resort)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -223,7 +225,50 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   };
 
   final List<CatalogItem> catalog = [
-    // 1. Travels & Flights - AC Sleeper Bus
+    // 1. Travels - Ola vs Uber vs Rapido Cabs (City Route)
+    CatalogItem(
+      id: 'tr_cab_1',
+      categoryKey: 'travels',
+      subType: 'cab',
+      title: 'City Ride • Koramangala to Kempegowda International Airport (42 km)',
+      priceText: '₹580',
+      source: 'Ola Cabs vs. Uber vs. Rapido Auto/Cab Direct Comparison',
+      badge: '★ AI PICK: Rapido Cab (₹580)',
+      bestValuePlatform: 'Rapido Cab (Zero Peak Surge Charge - Net ₹580)',
+      aiSuggestion: 'AI PICK SUGGESTION: Rapido Cab is the Best Value to Buy at ₹580 (Zero surge fee). Uber Sedan is ₹690 and Ola Prime AC is ₹740 due to 1.3x airport peak surge.',
+      analysis: 'Sedan AC Cab • Free toll advice • 4 mins driver ETA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Rapido Cab Direct', 'price': '₹580', 'eta': '4 Mins Pickup', 'note': '★ AI PICK & BEST VALUE: Zero surge rate • Fixed fare', 'isBest': 'true'},
+        {'dealer': 'Uber Go / Sedan', 'price': '₹690', 'eta': '3 Mins Pickup', 'note': 'Includes 1.2x surge multiplier', 'isBest': 'false'},
+        {'dealer': 'Ola Cabs Prime AC', 'price': '₹740', 'eta': '5 Mins Pickup', 'note': 'Includes 1.3x peak airport surge', 'isBest': 'false'},
+      ],
+    ),
+
+    // 2. Travels - Beachside & Luxury Stays / Hotels
+    CatalogItem(
+      id: 'tr_hotel_1',
+      categoryKey: 'travels',
+      subType: 'hotel',
+      title: 'Goa Coastal Beachfront Resort • Premium Sea View Suite with Breakfast',
+      priceText: '₹4,850/night',
+      source: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort Booking',
+      badge: '★ AI PICK: Direct Resort (₹4,850)',
+      bestValuePlatform: 'Direct Resort Booking (Save ₹950 + Free Buffet Breakfast)',
+      aiSuggestion: 'AI PICK SUGGESTION: Direct Resort Website is the Best Value to Buy at ₹4,850 (Includes free airport shuttle & buffet breakfast). Agoda is ₹5,400 & Booking.com is ₹5,800.',
+      analysis: 'Direct Beachfront (50m walk) • Infinity Pool • Free Breakfast & Wi-Fi',
+      isAiPick: true,
+      nearBeach: true,
+      nearMainRoad: true,
+      quotes: [
+        {'dealer': 'Direct Resort Official Website', 'price': '₹4,850/night', 'eta': 'Instant Confirmation', 'note': '★ AI PICK & BEST VALUE: Free shuttle + buffet breakfast', 'isBest': 'true'},
+        {'dealer': 'MakeMyTrip Hotels', 'price': '₹5,200/night', 'eta': 'Instant Confirmation', 'note': 'Includes ₹350 platform service charge', 'isBest': 'false'},
+        {'dealer': 'Agoda Stays', 'price': '₹5,400/night', 'eta': 'Instant Confirmation', 'note': 'Room only (Breakfast ₹650 extra)', 'isBest': 'false'},
+        {'dealer': 'Booking.com', 'price': '₹5,800/night', 'eta': 'Instant Confirmation', 'note': 'Standard OTA rate', 'isBest': 'false'},
+      ],
+    ),
+
+    // 3. Travels - AC Sleeper Bus
     CatalogItem(
       id: 'tr_bus_1',
       categoryKey: 'travels',
@@ -240,11 +285,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'AbhiBus Booking App', 'price': '₹1,150', 'eta': 'Departs 10:00 PM', 'note': '★ AI PICK & BEST VALUE: Flat ₹180 discount + zero fee', 'isBest': 'true'},
         {'dealer': 'KSRTC Direct Official', 'price': '₹1,210', 'eta': 'Departs 09:30 PM', 'note': 'Government KSRTC Swift Sleeper', 'isBest': 'false'},
         {'dealer': 'redBus App', 'price': '₹1,320', 'eta': 'Departs 10:15 PM', 'note': 'Includes ₹45 agent convenience charge', 'isBest': 'false'},
-        {'dealer': 'MakeMyTrip Bus', 'price': '₹1,340', 'eta': 'Departs 10:00 PM', 'note': 'Includes ₹65 service fee', 'isBest': 'false'},
       ],
     ),
 
-    // 2. Travels & Flights - International Airplane Flights
+    // 4. Travels - Flights
     CatalogItem(
       id: 'tr_flight_1',
       categoryKey: 'travels',
@@ -261,11 +305,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'IndiGo Direct Official', 'price': '₹12,490', 'eta': '3h 40m Non-stop', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,800 HDFC card cashback', 'isBest': 'true'},
         {'dealer': 'MakeMyTrip Flight', 'price': '₹13,990', 'eta': '3h 40m Non-stop', 'note': 'Includes ₹500 MMT platform fee', 'isBest': 'false'},
         {'dealer': 'Emirates Direct Official', 'price': '₹18,900', 'eta': '3h 35m Non-stop', 'note': 'Full gourmet meal + 35 kg baggage', 'isBest': 'false'},
-        {'dealer': 'Skyscanner Direct Link', 'price': '₹13,200', 'eta': '3h 40m Non-stop', 'note': 'Third-party OTA aggregator link', 'isBest': 'false'},
       ],
     ),
 
-    // 3. Travels & Flights - Train Booking Apps
+    // 5. Travels - Train Booking Apps
     CatalogItem(
       id: 'tr_train_1',
       categoryKey: 'travels',
@@ -281,11 +324,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'IRCTC Rail Connect Official', 'price': '₹1,180', 'eta': 'Departs 06:00 AM', 'note': '★ AI PICK & BEST VALUE: Official Govt rate • Zero agent fee', 'isBest': 'true'},
         {'dealer': 'ConfirmTkt App', 'price': '₹1,280', 'eta': 'Departs 06:00 AM', 'note': 'Includes free cancellation + PNR prediction', 'isBest': 'false'},
-        {'dealer': 'MakeMyTrip Train', 'price': '₹1,295', 'eta': 'Departs 06:00 AM', 'note': 'Includes ₹115 MMT agent service charge', 'isBest': 'false'},
       ],
     ),
 
-    // 4. Food Delivery
+    // 6. Food Delivery
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -301,11 +343,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'Direct Restaurant Takeaway / Ownly App', 'price': '₹340', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free extra salan + zero surge fee', 'isBest': 'true'},
         {'dealer': 'Zomato Delivery', 'price': '₹395', 'eta': '32 Mins', 'note': 'Includes ₹35 packaging + platform fee', 'isBest': 'false'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + rain surge fee', 'isBest': 'false'},
       ],
     ),
 
-    // 5. Electronics & Gadgets
+    // 7. Electronics
     CatalogItem(
       id: 'el_phone_1',
       categoryKey: 'electronics',
@@ -321,11 +362,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'Flipkart Super Deals', 'price': '₹20,899', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,100 bank discount', 'isBest': 'true'},
         {'dealer': 'Amazon India', 'price': '₹21,999', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹3,000', 'isBest': 'false'},
-        {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes free tempered glass + back cover', 'isBest': 'false'},
       ],
     ),
 
-    // 6. Vehicles
+    // 8. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -339,11 +379,10 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       isAiPick: true,
       quotes: [
         {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': '★ AI PICK & BEST VALUE: First year roadside assist included', 'isBest': 'true'},
-        {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover', 'isBest': 'false'},
       ],
     ),
 
-    // 7. Properties
+    // 9. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -377,14 +416,18 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
 
       bool matchesSub = true;
       if (activeCategory == 'travels') {
-        if (activeSubFilter == 'bus') {
+        if (activeSubFilter == 'cab') {
+          matchesSub = item.subType == 'cab';
+        } else if (activeSubFilter == 'hotel') {
+          matchesSub = item.subType == 'hotel';
+        } else if (activeSubFilter == 'bus') {
           matchesSub = item.subType == 'bus';
         } else if (activeSubFilter == 'flight') {
           matchesSub = item.subType == 'flight';
         } else if (activeSubFilter == 'train') {
           matchesSub = item.subType == 'train';
-        } else if (activeSubFilter == 'rental') {
-          matchesSub = item.subType == 'rental';
+        } else if (activeSubFilter == 'beach') {
+          matchesSub = item.nearBeach;
         }
       } else if (activeCategory == 'food') {
         if (activeSubFilter == 'biryani') {
@@ -395,14 +438,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       } else if (activeCategory == 'properties') {
         if (activeSubFilter == '2bhk') {
           matchesSub = item.title.contains('2BHK');
-        } else if (activeSubFilter == 'city') {
-          matchesSub = item.isCity;
-        } else if (activeSubFilter == 'outskirts') {
-          matchesSub = !item.isCity;
-        }
-      } else if (activeCategory == 'electronics') {
-        if (activeSubFilter == 'phone') {
-          matchesSub = item.subType == 'phone';
         }
       }
 
@@ -584,7 +619,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 2.1,
             children: [
-              _buildCategoryTile('Travels, Flights & Stays', 'Buses • Flights • Trains • Rental Houses', Icons.directions_bus, 'travels'),
+              _buildCategoryTile('Travels, Flights & Stays', 'Ola/Uber • Buses • Flights • Beach Hotels', Icons.directions_bus, 'travels'),
               _buildCategoryTile('Food Delivery App Portal', 'Zomato vs Swiggy vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Stores', Icons.devices, 'electronics'),
               _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
@@ -594,7 +629,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           ),
           const SizedBox(height: 16),
 
-          // DYNAMIC TRAVELS SUB-FILTER BAR
+          // DYNAMIC TRAVELS & STAYS SUB-FILTER BAR
           if (activeCategory == 'travels') ...[
             Container(
               padding: const EdgeInsets.all(12),
@@ -607,7 +642,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Travels, Flights & Stays Comparison Filters',
+                    'Travels, Cabs, Flights & Stays Comparison Filters',
                     style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
@@ -617,48 +652,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                       children: [
                         _buildSubFilterChip('All Travels & Stays', 'all'),
                         const SizedBox(width: 6),
+                        _buildSubFilterChip('Ola, Uber & Rapido Cabs', 'cab'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Hotels & Beach Stays', 'hotel'),
+                        const SizedBox(width: 6),
                         _buildSubFilterChip('AC Sleeper Buses', 'bus'),
                         const SizedBox(width: 6),
                         _buildSubFilterChip('Airplane Flights', 'flight'),
                         const SizedBox(width: 6),
                         _buildSubFilterChip('Train Tickets', 'train'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Rental Houses', 'rental'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-
-          // DYNAMIC FOOD SUB-FILTER BAR
-          if (activeCategory == 'food') ...[
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: widget.cardBg,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: widget.gold.withValues(alpha: 0.4)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Food Delivery App Comparison Filters',
-                    style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
-                  ),
-                  const SizedBox(height: 8),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _buildSubFilterChip('All Restaurants & Dishes', 'all'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Biryani & Rice', 'biryani'),
-                        const SizedBox(width: 6),
-                        _buildSubFilterChip('Burgers & Fast Food', 'burger'),
                       ],
                     ),
                   ),
@@ -809,7 +811,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
-                  child: const Text('Cart 1: AbhiBus AC Sleeper Ticket + Meghana Biryani (Ready for Checkout)', style: TextStyle(fontSize: 12)),
+                  child: const Text('Cart 1: Rapido Cab to Airport + Goa Beachfront Resort (Ready for Checkout)', style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -835,7 +837,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withValues(alpha: 0.3))),
-                  child: const Text('🔔 Price Alert: AbhiBus Sleeper Ticket dropped to ₹1,150', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
+                  child: const Text('🔔 Price Alert: Rapido Cab fare dropped to ₹580 for Airport route', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
                 ),
               ],
             ),
@@ -886,18 +888,18 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                   children: [
                     Icon(Icons.assessment, color: widget.gold),
                     const SizedBox(width: 8),
-                    Text('Export Side-by-Side Travel & Flight Price Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text('Export Side-by-Side Travel & Stay Price Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Download side-by-side travel breakdowns (redBus vs AbhiBus vs KSRTC), airline ticket price matrix (IndiGo vs Emirates vs Skyscanner), and train app fee comparisons.',
+                  'Download side-by-side cab breakdowns (Ola vs Uber vs Rapido), hotel price matrix (Booking.com vs Agoda vs Direct), and airline ticket comparisons.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Travel & Flight Comparison Report generated & downloaded.')));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Travel & Stay Price Report generated & downloaded.')));
                   },
                   icon: const Icon(Icons.download, size: 16),
                   label: const Text('Export Travel Price Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),

@@ -106,7 +106,7 @@
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-500">
           <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         </div>
-        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight, Meghana Biryani)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Ola vs Uber vs Rapido, Goa Beach Resort, Dubai Flight)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
         <button onclick="executeSearchTrigger()" class="absolute right-2 top-2 bottom-2 px-5 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1">
           <span id="search-btn-text">Search</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -116,11 +116,11 @@
       <!-- Quick Search Chips -->
       <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
         <span class="opacity-75 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending:</span>
+        <button onclick="setSearch('Ola vs Uber vs Rapido')" class="px-2.5 py-1 rounded-lg app-card border">Ola vs Uber vs Rapido</button>
+        <button onclick="setSearch('Goa Beach Resort')" class="px-2.5 py-1 rounded-lg app-card border">Goa Beachfront Resort</button>
         <button onclick="setSearch('Bangalore to Hyderabad Bus')" class="px-2.5 py-1 rounded-lg app-card border">BLR-HYD Bus</button>
-        <button onclick="setSearch('Bangalore to Dubai Flight')" class="px-2.5 py-1 rounded-lg app-card border">Dubai Flight</button>
-        <button onclick="setSearch('IRCTC Train Ticket')" class="px-2.5 py-1 rounded-lg app-card border">Train IRCTC vs MMT</button>
+        <button onclick="setSearch('Dubai Flight')" class="px-2.5 py-1 rounded-lg app-card border">Dubai Flight</button>
         <button onclick="setSearch('Meghana Biryani')" class="px-2.5 py-1 rounded-lg app-card border">Meghana Biryani</button>
-        <button onclick="setSearch('Moto g57 5G')" class="px-2.5 py-1 rounded-lg app-card border">Moto g57 5G</button>
       </div>
     </section>
 
@@ -138,13 +138,13 @@
         <!-- 1. Travels, Flights & Stays -->
         <div onclick="selectCategory('travels')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
-            <i class="fa-solid fa-bus-simple"></i>
+            <i class="fa-solid fa-plane-departure"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Travels, Flights & Stays</h3>
-            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Buses (redBus/AbhiBus) • Flights (Dubai/IndiGo) • Trains (IRCTC) • 2BHK</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Travels, Cabs, Flights & Stays</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Ola/Uber/Rapido Cabs • Beach Hotels • Buses • Flights • Trains</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Fare & Ticket Comparison</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Fare & Stay Comparison</span>
             </div>
           </div>
         </div>
@@ -241,7 +241,7 @@
         <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
           <i class="fa-solid fa-file-invoice flex-none"></i> Enquiries & Reports
         </h4>
-        <p class="text-xs opacity-75">Export side-by-side travel breakdowns (redBus vs AbhiBus vs KSRTC), flight ticket price matrix (IndiGo vs Emirates vs Skyscanner), and train app fee comparisons.</p>
+        <p class="text-xs opacity-75">Export side-by-side cab breakdowns (Ola vs Uber vs Rapido), beachfront hotel matrix (Booking.com vs Agoda vs Direct), and airline ticket comparisons.</p>
         <button onclick="exportReportPDF()" class="text-xs font-bold text-gold-500 hover:underline flex items-center gap-1">
           <span>Export Reports PDF</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
@@ -273,7 +273,7 @@
   <footer class="mt-12 border-t py-6 text-center text-xs opacity-75">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <p id="copyright-text">© 2026 I WANT Platform. All rights reserved. Independent Citizen Utility.</p>
-      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with redBus, AbhiBus, IRCTC, IndiGo, or Emirates.</p>
+      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with Ola, Uber, Rapido, Booking.com, redBus, or IRCTC.</p>
     </div>
   </footer>
 
@@ -350,7 +350,7 @@
     const translations = {
       en: {
         tagline: "ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.",
-        searchPlaceholder: "Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight)...",
+        searchPlaceholder: "Ask AI what you want (e.g. Ola vs Uber vs Rapido, Beach Resort, Dubai Flight)...",
         searchBtn: "Search",
         trending: "Trending:",
         gridTitle: "Explore Category Portals",
@@ -361,7 +361,7 @@
       },
       kn: {
         tagline: "ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.",
-        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಬೆಂಗಳೂರು ಟು ಹೈದರಾಬಾದ್ ಬಸ್, ದುಬೈ ಫ್ಲೈಟ್)...",
+        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್ vs ರಾಪಿಡೋ, ಬೀಚ್ ರೆಸಾರ್ಟ್)...",
         searchBtn: "ಹುಡುಕಿ",
         trending: "ಜನಪ್ರಿಯ:",
         gridTitle: "ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
@@ -372,7 +372,7 @@
       },
       hi: {
         tagline: "एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।",
-        searchPlaceholder: "AI से पूछें कि आपको क्या चाहिए (उदा: Bangalore to Hyderabad Bus, Dubai Flight)...",
+        searchPlaceholder: "AI से पूछें (उदा: Ola vs Uber vs Rapido, Beach Resort)...",
         searchBtn: "खोजें",
         trending: "ट्रेंडिंग:",
         gridTitle: "श्रेणियाँ और पोर्टल",
@@ -383,7 +383,7 @@
       },
       te: {
         tagline: "ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.",
-        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Bangalore to Hyderabad Bus, Dubai Flight)...",
+        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber vs Rapido)...",
         searchBtn: "శోధించండి",
         trending: "ట్రెండింగ్:",
         gridTitle: "వర్గాలు & పోర్టల్‌లు",
@@ -394,7 +394,7 @@
       },
       ta: {
         tagline: "ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.",
-        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Bangalore to Hyderabad Bus, Dubai Flight)...",
+        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Ola vs Uber vs Rapido)...",
         searchBtn: "தேடு",
         trending: "பிரபலமானவை:",
         gridTitle: "பிரிவுகள் மற்றும் போர்ட்டல்கள்",
@@ -405,7 +405,7 @@
       },
       ml: {
         tagline: "ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.",
-        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Bangalore to Hyderabad Bus, Dubai Flight)...",
+        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber vs Rapido)...",
         searchBtn: "തിരയുക",
         trending: "ട്രെൻഡിംഗ്:",
         gridTitle: "വിഭാഗങ്ങളും പോർട്ടലുകളും",
@@ -418,6 +418,37 @@
 
     const mockCatalog = [
       {
+        id: "tr_cab_1",
+        category: "travels",
+        title: "City Ride • Koramangala to Kempegowda International Airport (42 km)",
+        priceText: "₹580",
+        source: "Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison",
+        badge: "★ AI PICK: Rapido Cab (₹580)",
+        aiSuggestion: "AI PICK SUGGESTION: Rapido Cab is the Best Value to Buy at ₹580 (Zero surge fee). Uber Sedan is ₹690 and Ola Prime AC is ₹740 due to 1.3x airport peak surge.",
+        analysis: "Sedan AC Cab • Free toll advice • 4 mins driver ETA",
+        quotes: [
+          { dealer: "Rapido Cab Direct", price: "₹580", eta: "4 Mins Pickup", note: "BEST VALUE: Zero surge rate • Fixed fare", isBest: true },
+          { dealer: "Uber Go / Sedan", price: "₹690", eta: "3 Mins Pickup", note: "Includes 1.2x surge multiplier", isBest: false },
+          { dealer: "Ola Cabs Prime AC", price: "₹740", eta: "5 Mins Pickup", note: "Includes 1.3x peak airport surge", isBest: false }
+        ]
+      },
+      {
+        id: "tr_hotel_1",
+        category: "travels",
+        title: "Goa Coastal Beachfront Resort • Premium Sea View Suite with Breakfast",
+        priceText: "₹4,850/night",
+        source: "Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort Booking",
+        badge: "★ AI PICK: Direct Resort (₹4,850)",
+        aiSuggestion: "AI PICK SUGGESTION: Direct Resort Website is the Best Value to Buy at ₹4,850 (Includes free airport shuttle & buffet breakfast). Agoda is ₹5,400 & Booking.com is ₹5,800.",
+        analysis: "Direct Beachfront (50m walk) • Infinity Pool • Free Breakfast & Wi-Fi",
+        quotes: [
+          { dealer: "Direct Resort Official Website", price: "₹4,850/night", eta: "Instant Confirmation", note: "BEST VALUE: Free shuttle + buffet breakfast", isBest: true },
+          { dealer: "MakeMyTrip Hotels", price: "₹5,200/night", eta: "Instant Confirmation", note: "Includes ₹350 platform service charge", isBest: false },
+          { dealer: "Agoda Stays", price: "₹5,400/night", eta: "Instant Confirmation", note: "Room only (Breakfast ₹650 extra)", isBest: false },
+          { dealer: "Booking.com", price: "₹5,800/night", eta: "Instant Confirmation", note: "Standard OTA rate", isBest: false }
+        ]
+      },
+      {
         id: "tr_bus_1",
         category: "travels",
         title: "Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper",
@@ -429,8 +460,7 @@
         quotes: [
           { dealer: "AbhiBus Booking App", price: "₹1,150", eta: "Departs 10:00 PM", note: "BEST VALUE: Flat ₹180 discount + zero fee", isBest: true },
           { dealer: "KSRTC Direct Official", price: "₹1,210", eta: "Departs 09:30 PM", note: "Government KSRTC Swift Sleeper", isBest: false },
-          { dealer: "redBus App", price: "₹1,320", eta: "Departs 10:15 PM", note: "Includes ₹45 agent convenience charge", isBest: false },
-          { dealer: "MakeMyTrip Bus", price: "₹1,340", eta: "Departs 10:00 PM", note: "Includes ₹65 service fee", isBest: false }
+          { dealer: "redBus App", price: "₹1,320", eta: "Departs 10:15 PM", note: "Includes ₹45 agent convenience charge", isBest: false }
         ]
       },
       {
@@ -445,8 +475,7 @@
         quotes: [
           { dealer: "IndiGo Direct Official", price: "₹12,490", eta: "3h 40m Non-stop", note: "BEST VALUE: Flat ₹1,800 HDFC card cashback", isBest: true },
           { dealer: "MakeMyTrip Flight", price: "₹13,990", eta: "3h 40m Non-stop", note: "Includes ₹500 MMT platform fee", isBest: false },
-          { dealer: "Emirates Direct Official", price: "₹18,900", eta: "3h 35m Non-stop", note: "Full gourmet meal + 35 kg baggage", isBest: false },
-          { dealer: "Skyscanner Direct Link", price: "₹13,200", eta: "3h 40m Non-stop", note: "Third-party OTA aggregator link", isBest: false }
+          { dealer: "Emirates Direct Official", price: "₹18,900", eta: "3h 35m Non-stop", note: "Full gourmet meal + 35 kg baggage", isBest: false }
         ]
       },
       {
@@ -460,8 +489,7 @@
         analysis: "2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA",
         quotes: [
           { dealer: "IRCTC Rail Connect Official", price: "₹1,180", eta: "Departs 06:00 AM", note: "BEST VALUE: Official Govt rate • Zero agent fee", isBest: true },
-          { dealer: "ConfirmTkt App", price: "₹1,280", eta: "Departs 06:00 AM", note: "Includes free cancellation + PNR prediction", isBest: false },
-          { dealer: "MakeMyTrip Train", price: "₹1,295", eta: "Departs 06:00 AM", note: "Includes ₹115 MMT agent service charge", isBest: false }
+          { dealer: "ConfirmTkt App", price: "₹1,280", eta: "Departs 06:00 AM", note: "Includes free cancellation + PNR prediction", isBest: false }
         ]
       },
       {
@@ -489,8 +517,7 @@
         analysis: "7000mAh battery • 50MP Sony OIS camera • 1-yr Motorola brand warranty",
         quotes: [
           { dealer: "Flipkart Super Deals", price: "₹20,899", eta: "Tomorrow", note: "BEST VALUE: Flat ₹1,100 bank discount", isBest: true },
-          { dealer: "Amazon India", price: "₹21,999", eta: "2 Days", note: "Exchange bonus up to ₹3,000", isBest: false },
-          { dealer: "Nearby Brand Store (Koramangala)", price: "₹21,499", eta: "Instant Pickup", note: "Includes tempered glass + back cover", isBest: false }
+          { dealer: "Amazon India", price: "₹21,999", eta: "2 Days", note: "Exchange bonus up to ₹3,000", isBest: false }
         ]
       },
       {
@@ -503,8 +530,7 @@
         aiSuggestion: "AI PICK SUGGESTION: Ananda Honda is the Best Value to Buy (₹1,03,800 + Immediate Delivery + First Year Roadside Assist).",
         analysis: "Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty",
         quotes: [
-          { dealer: "Ananda Honda (Indiranagar)", price: "₹1,03,800", eta: "Immediate", note: "First year roadside assist included", isBest: true },
-          { dealer: "Surakshaa Motors (HSR)", price: "₹1,04,500", eta: "2 Days", note: "Free helmet + seat cover", isBest: false }
+          { dealer: "Ananda Honda (Indiranagar)", price: "₹1,03,800", eta: "Immediate", note: "First year roadside assist included", isBest: true }
         ]
       },
       {
@@ -679,12 +705,12 @@
       body.innerHTML = '';
 
       if (tabKey === 'carts') {
-        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: AbhiBus AC Sleeper Ticket + Meghana Biryani (Ready for Checkout)</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: Rapido Cab to Airport + Goa Beachfront Resort (Ready for Checkout)</div>`;
       } else if (tabKey === 'items') {
         if (savedHub.items.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No saved items yet.</p>`;
         else savedHub.items.forEach(i => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div>${i.title}</div><div class="text-emerald-500 font-bold">${i.price}</div></div>`);
       } else if (tabKey === 'alerts') {
-        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: AbhiBus Sleeper Ticket dropped to ₹1,150</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: Rapido Cab fare dropped to ₹580 for Airport route</div>`;
       } else if (tabKey === 'ask') {
         if (savedHub.asked.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No locked quotations yet.</p>`;
         else savedHub.asked.forEach(q => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div><div class="font-bold">${q.title}</div><div class="opacity-75 text-[10px]">${q.dealer}</div></div><div class="text-emerald-500 font-bold">${q.price}</div></div>`);
@@ -707,7 +733,7 @@
     }
 
     function exportReportPDF() {
-      alert("Downloading Enquiries & Multi-Platform Travel & Flight Quote Report PDF...");
+      alert("Downloading Enquiries & Multi-Platform Travel & Stay Quote Report PDF...");
     }
 
     function toggleTheme() {
