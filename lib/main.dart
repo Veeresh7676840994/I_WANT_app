@@ -88,7 +88,7 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType;
+  final String subType; // "bus", "flight", "train", "rental", "biryani", "burger", "phone", "bike", "car"
   final String title;
   final String priceText;
   final String source;
@@ -168,7 +168,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Meghana Biryani, Empire Kabab, Moto g57, 2BHK)...',
+      'searchHint': 'Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight, Meghana Biryani)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -177,7 +177,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಎಂಪೈರ್ ಕಬಾಬ್, 2BHK)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಬೆಂಗಳೂರು ಟು ಹೈದರಾಬಾದ್ ಬಸ್, ದುಬೈ ಫ್ಲೈಟ್, ಬಿರಿಯಾನಿ)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -186,7 +186,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Biryani, Empire, iPhone)...',
+      'searchHint': 'AI से पूछें कि आपको क्या चाहिए (उदा: Bangalore to Hyderabad Bus, Dubai Flight)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -195,16 +195,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Biryani, Empire, iPhone)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Bangalore to Hyderabad Bus, Dubai Flight)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫైಲ್',
+      'profile': 'ప్రొఫైల్',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Biryani, Empire, iPhone)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Bangalore to Hyderabad Bus, Dubai Flight)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -213,7 +213,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Biryani, Empire, iPhone)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Bangalore to Hyderabad Bus, Dubai Flight)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -223,7 +223,69 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   };
 
   final List<CatalogItem> catalog = [
-    // 1. Food Delivery - Biryani & Rice
+    // 1. Travels & Flights - AC Sleeper Bus
+    CatalogItem(
+      id: 'tr_bus_1',
+      categoryKey: 'travels',
+      subType: 'bus',
+      title: 'Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper',
+      priceText: '₹1,150',
+      source: 'redBus vs. AbhiBus vs. MakeMyTrip vs. KSRTC / KAC Direct',
+      badge: '★ AI PICK: AbhiBus (₹1,150)',
+      bestValuePlatform: 'AbhiBus (Flat ₹180 Instant Code + Zero Convenience Fee)',
+      aiSuggestion: 'AI PICK SUGGESTION: AbhiBus is the Best Value to Buy at ₹1,150 (Save ₹180 using code "ABHIBUS180" & zero service fee). redBus & MakeMyTrip charge ₹1,330 after convenience fees.',
+      analysis: 'Live GPS Tracking • Pillow & Blanket • Overnight 9-hr Journey SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'AbhiBus Booking App', 'price': '₹1,150', 'eta': 'Departs 10:00 PM', 'note': '★ AI PICK & BEST VALUE: Flat ₹180 discount + zero fee', 'isBest': 'true'},
+        {'dealer': 'KSRTC Direct Official', 'price': '₹1,210', 'eta': 'Departs 09:30 PM', 'note': 'Government KSRTC Swift Sleeper', 'isBest': 'false'},
+        {'dealer': 'redBus App', 'price': '₹1,320', 'eta': 'Departs 10:15 PM', 'note': 'Includes ₹45 agent convenience charge', 'isBest': 'false'},
+        {'dealer': 'MakeMyTrip Bus', 'price': '₹1,340', 'eta': 'Departs 10:00 PM', 'note': 'Includes ₹65 service fee', 'isBest': 'false'},
+      ],
+    ),
+
+    // 2. Travels & Flights - International Airplane Flights
+    CatalogItem(
+      id: 'tr_flight_1',
+      categoryKey: 'travels',
+      subType: 'flight',
+      title: 'Bengaluru (BLR) to Dubai (DXB) • Direct Flight (Non-Stop)',
+      priceText: '₹12,490',
+      source: 'IndiGo vs. Emirates vs. Skyscanner vs. MakeMyTrip Direct',
+      badge: '★ AI PICK: IndiGo Direct',
+      bestValuePlatform: 'IndiGo Direct App (Flat ₹1,800 HDFC Card Cashback)',
+      aiSuggestion: 'AI PICK SUGGESTION: IndiGo Direct App is the Best Value to Buy at ₹12,490 (Save ₹1,800 via HDFC card & 30 kg baggage included). Emirates Direct is ₹18,900 with full meal service.',
+      analysis: '3h 40m direct duration • 30 kg check-in baggage • Free seat selection',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'IndiGo Direct Official', 'price': '₹12,490', 'eta': '3h 40m Non-stop', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,800 HDFC card cashback', 'isBest': 'true'},
+        {'dealer': 'MakeMyTrip Flight', 'price': '₹13,990', 'eta': '3h 40m Non-stop', 'note': 'Includes ₹500 MMT platform fee', 'isBest': 'false'},
+        {'dealer': 'Emirates Direct Official', 'price': '₹18,900', 'eta': '3h 35m Non-stop', 'note': 'Full gourmet meal + 35 kg baggage', 'isBest': 'false'},
+        {'dealer': 'Skyscanner Direct Link', 'price': '₹13,200', 'eta': '3h 40m Non-stop', 'note': 'Third-party OTA aggregator link', 'isBest': 'false'},
+      ],
+    ),
+
+    // 3. Travels & Flights - Train Booking Apps
+    CatalogItem(
+      id: 'tr_train_1',
+      categoryKey: 'travels',
+      subType: 'train',
+      title: 'Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train',
+      priceText: '₹1,180',
+      source: 'IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip',
+      badge: '★ AI PICK: IRCTC Direct',
+      bestValuePlatform: 'IRCTC Official App (Zero Agent Fee - Direct Railway Ticket)',
+      aiSuggestion: 'AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.',
+      analysis: '2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'IRCTC Rail Connect Official', 'price': '₹1,180', 'eta': 'Departs 06:00 AM', 'note': '★ AI PICK & BEST VALUE: Official Govt rate • Zero agent fee', 'isBest': 'true'},
+        {'dealer': 'ConfirmTkt App', 'price': '₹1,280', 'eta': 'Departs 06:00 AM', 'note': 'Includes free cancellation + PNR prediction', 'isBest': 'false'},
+        {'dealer': 'MakeMyTrip Train', 'price': '₹1,295', 'eta': 'Departs 06:00 AM', 'note': 'Includes ₹115 MMT agent service charge', 'isBest': 'false'},
+      ],
+    ),
+
+    // 4. Food Delivery
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -231,7 +293,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       title: 'Meghana Foods • Special Chicken Biryani (Family Pack)',
       priceText: '₹340',
       source: 'Zomato vs. Swiggy vs. Ownly App vs. Direct Restaurant Takeaway',
-      badge: '★ AI PICK: Direct Restaurant (₹340)',
+      badge: '★ AI PICK: Direct Restaurant',
       bestValuePlatform: 'Direct Takeaway / Ownly (Save ₹65 vs. Swiggy/Zomato)',
       aiSuggestion: 'AI PICK SUGGESTION: Direct Restaurant / Ownly App is the Best Value to Buy at ₹340 (Zero platform fee & zero surge charge). Swiggy & Zomato charge ₹405 total due to ₹45 delivery + packing fees.',
       analysis: 'Hot thermal packing • Fresh spices • 35 min delivery SLA',
@@ -242,64 +304,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + rain surge fee', 'isBest': 'false'},
       ],
     ),
-    CatalogItem(
-      id: 'fd_2',
-      categoryKey: 'food',
-      subType: 'biryani',
-      title: 'Empire Restaurant - Since 1966 • Special Chicken Grill & Biryani Combo',
-      priceText: '₹350',
-      source: 'Zomato vs. Swiggy vs. Empire Direct App',
-      badge: '★ AI PICK: Empire Direct',
-      bestValuePlatform: 'Empire Direct App (Flat ₹50 Off + Free Delivery)',
-      aiSuggestion: 'AI PICK SUGGESTION: Empire Direct App is the Best Value to Buy at ₹350 with flat ₹50 direct coupon. Zomato & Swiggy charge ₹420+ after surge fees.',
-      analysis: 'Signature Empire Grill • Includes Mint Chutney & Salan • Late Night 2 AM Delivery',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Empire Direct Delivery', 'price': '₹350', 'eta': '35 Mins', 'note': '★ AI PICK & BEST VALUE: Flat ₹50 direct discount', 'isBest': 'true'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹420', 'eta': '40 Mins', 'note': 'Includes delivery + distance fee', 'isBest': 'false'},
-        {'dealer': 'Zomato Delivery', 'price': '₹415', 'eta': '38 Mins', 'note': 'Standard packaging fee applied', 'isBest': 'false'},
-      ],
-    ),
 
-    // 2. Food Delivery - Burgers & Fast Food
-    CatalogItem(
-      id: 'fd_3',
-      categoryKey: 'food',
-      subType: 'burger',
-      title: 'Burger King • Veg Whopper Meal + Crispy Fries & Drink',
-      priceText: '₹200',
-      source: 'Zomato vs. Swiggy vs. BK Direct Delivery',
-      badge: '★ AI PICK: Zomato Pro',
-      bestValuePlatform: 'Zomato (50% Off Coupon - Net ₹200 for One)',
-      aiSuggestion: 'AI PICK SUGGESTION: Zomato offers the Best Value to Buy at ₹200 using 50% Off code "WELCOME50". Swiggy is ₹240.',
-      analysis: 'Flame grilled patty • Free Coke refill in-store • 30 min SLA',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'Zomato Deals', 'price': '₹200', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 50% Off coupon applied', 'isBest': 'true'},
-        {'dealer': 'BK Direct App', 'price': '₹220', 'eta': '25 Mins', 'note': 'Free Crown + Crown points', 'isBest': 'false'},
-        {'dealer': 'Swiggy Super', 'price': '₹240', 'eta': '32 Mins', 'note': 'Includes ₹40 delivery fee', 'isBest': 'false'},
-      ],
-    ),
-    CatalogItem(
-      id: 'fd_4',
-      categoryKey: 'food',
-      subType: 'burger',
-      title: 'KFC • Hot & Crispy 4-Piece Bucket + Dip',
-      priceText: '₹399',
-      source: 'Zomato vs. Swiggy vs. KFC App',
-      badge: '★ AI PICK: KFC App',
-      bestValuePlatform: 'KFC Direct App (Free 2-pc Wings Addon)',
-      aiSuggestion: 'AI PICK SUGGESTION: KFC App gives the Best Value to Buy (₹399 + Free 2-piece Hot Wings addon worth ₹110).',
-      analysis: '100% Original Secret Recipe • Fresh hot thermal bag',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'KFC Direct App', 'price': '₹399', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free 2-pc wings addon', 'isBest': 'true'},
-        {'dealer': 'Zomato Deals', 'price': '₹449', 'eta': '35 Mins', 'note': 'Includes packing charge', 'isBest': 'false'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹459', 'eta': '35 Mins', 'note': 'Standard delivery fee', 'isBest': 'false'},
-      ],
-    ),
-
-    // 3. Electronics & Gadgets
+    // 5. Electronics & Gadgets
     CatalogItem(
       id: 'el_phone_1',
       categoryKey: 'electronics',
@@ -319,7 +325,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 4. Vehicles
+    // 6. Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -337,7 +343,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 5. Properties
+    // 7. Properties
     CatalogItem(
       id: 'prop_1',
       categoryKey: 'properties',
@@ -370,7 +376,17 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           item.bestValuePlatform.toLowerCase().contains(q);
 
       bool matchesSub = true;
-      if (activeCategory == 'food') {
+      if (activeCategory == 'travels') {
+        if (activeSubFilter == 'bus') {
+          matchesSub = item.subType == 'bus';
+        } else if (activeSubFilter == 'flight') {
+          matchesSub = item.subType == 'flight';
+        } else if (activeSubFilter == 'train') {
+          matchesSub = item.subType == 'train';
+        } else if (activeSubFilter == 'rental') {
+          matchesSub = item.subType == 'rental';
+        }
+      } else if (activeCategory == 'food') {
         if (activeSubFilter == 'biryani') {
           matchesSub = item.subType == 'biryani';
         } else if (activeSubFilter == 'burger') {
@@ -568,15 +584,54 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 2.1,
             children: [
+              _buildCategoryTile('Travels, Flights & Stays', 'Buses • Flights • Trains • Rental Houses', Icons.directions_bus, 'travels'),
               _buildCategoryTile('Food Delivery App Portal', 'Zomato vs Swiggy vs Ownly vs Direct', Icons.fastfood, 'food'),
               _buildCategoryTile('Smartphones & Electronics', 'Flipkart vs Amazon vs Nearby Stores', Icons.devices, 'electronics'),
-              _buildCategoryTile('Rent, House & Land', 'City/Outskirts • 2BHK • Metro/Bus', Icons.location_city, 'properties'),
               _buildCategoryTile('Bikes, Cars & Vehicles', 'Showroom Quotes • Insurance & EMI', Icons.directions_car, 'vehicles'),
               _buildCategoryTile('Water Delivery App', '20L RO Cans & 6k/12k Tankers', Icons.water_drop, 'water'),
               _buildCategoryTile('Construction Materials', 'Cement, Steel TMT, Sand & Bricks', Icons.construction, 'construction'),
             ],
           ),
           const SizedBox(height: 16),
+
+          // DYNAMIC TRAVELS SUB-FILTER BAR
+          if (activeCategory == 'travels') ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: widget.cardBg,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: widget.gold.withValues(alpha: 0.4)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Travels, Flights & Stays Comparison Filters',
+                    style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                  const SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildSubFilterChip('All Travels & Stays', 'all'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('AC Sleeper Buses', 'bus'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Airplane Flights', 'flight'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Train Tickets', 'train'),
+                        const SizedBox(width: 6),
+                        _buildSubFilterChip('Rental Houses', 'rental'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
 
           // DYNAMIC FOOD SUB-FILTER BAR
           if (activeCategory == 'food') ...[
@@ -754,7 +809,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: widget.borderColor)),
-                  child: const Text('Cart 1: Meghana Biryani + 20L RO Water Cans (Ready for Checkout)', style: TextStyle(fontSize: 12)),
+                  child: const Text('Cart 1: AbhiBus AC Sleeper Ticket + Meghana Biryani (Ready for Checkout)', style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -780,7 +835,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(color: widget.cardBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.green.withValues(alpha: 0.3))),
-                  child: const Text('🔔 Price Alert: Empire Biryani Combo dropped to ₹350 on Direct App', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
+                  child: const Text('🔔 Price Alert: AbhiBus Sleeper Ticket dropped to ₹1,150', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green)),
                 ),
               ],
             ),
@@ -831,21 +886,21 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                   children: [
                     Icon(Icons.assessment, color: widget.gold),
                     const SizedBox(width: 8),
-                    Text('Export Side-by-Side Food App Price Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text('Export Side-by-Side Travel & Flight Price Report', style: TextStyle(color: widget.gold, fontWeight: FontWeight.bold, fontSize: 14)),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Download side-by-side food delivery app price breakdowns (Zomato vs Swiggy vs Ownly vs Direct Restaurant), platform fee comparisons, and vehicle quotes.',
+                  'Download side-by-side travel breakdowns (redBus vs AbhiBus vs KSRTC), airline ticket price matrix (IndiGo vs Emirates vs Skyscanner), and train app fee comparisons.',
                   style: TextStyle(color: widget.textSecondary, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Food Comparison Report generated & downloaded.')));
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Travel & Flight Comparison Report generated & downloaded.')));
                   },
                   icon: const Icon(Icons.download, size: 16),
-                  label: const Text('Export Food Price Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                  label: const Text('Export Travel Price Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                   style: ElevatedButton.styleFrom(backgroundColor: widget.gold, foregroundColor: Colors.black),
                 )
               ],

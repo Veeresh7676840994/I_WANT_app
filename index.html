@@ -106,7 +106,7 @@
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-500">
           <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         </div>
-        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi Earbuds, Honda SP 125)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
         <button onclick="executeSearchTrigger()" class="absolute right-2 top-2 bottom-2 px-5 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1">
           <span id="search-btn-text">Search</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -116,11 +116,11 @@
       <!-- Quick Search Chips -->
       <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
         <span class="opacity-75 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending:</span>
+        <button onclick="setSearch('Bangalore to Hyderabad Bus')" class="px-2.5 py-1 rounded-lg app-card border">BLR-HYD Bus</button>
+        <button onclick="setSearch('Bangalore to Dubai Flight')" class="px-2.5 py-1 rounded-lg app-card border">Dubai Flight</button>
+        <button onclick="setSearch('IRCTC Train Ticket')" class="px-2.5 py-1 rounded-lg app-card border">Train IRCTC vs MMT</button>
+        <button onclick="setSearch('Meghana Biryani')" class="px-2.5 py-1 rounded-lg app-card border">Meghana Biryani</button>
         <button onclick="setSearch('Moto g57 5G')" class="px-2.5 py-1 rounded-lg app-card border">Moto g57 5G</button>
-        <button onclick="setSearch('iPhone 15 Pro Max')" class="px-2.5 py-1 rounded-lg app-card border">iPhone 15 Pro Max</button>
-        <button onclick="setSearch('Mivi Earbuds')" class="px-2.5 py-1 rounded-lg app-card border">Mivi Earbuds</button>
-        <button onclick="setSearch('Automunk LED Fog Light')" class="px-2.5 py-1 rounded-lg app-card border">Auto LED Fog Lights</button>
-        <button onclick="setSearch('Flipkart vs Amazon')" class="px-2.5 py-1 rounded-lg app-card border">Flipkart vs Amazon</button>
       </div>
     </section>
 
@@ -135,44 +135,44 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="categories-grid">
-        <!-- 1. Smartphones & Electronics -->
-        <div onclick="selectCategory('electronics')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+        <!-- 1. Travels, Flights & Stays -->
+        <div onclick="selectCategory('travels')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
-            <i class="fa-solid fa-mobile-screen-button"></i>
+            <i class="fa-solid fa-bus-simple"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Smartphones, Laptops & Electronics</h3>
-            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Flipkart vs. Amazon vs. Nearby Stores Best Value Matrix</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Travels, Flights & Stays</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Buses (redBus/AbhiBus) • Flights (Dubai/IndiGo) • Trains (IRCTC) • 2BHK</p>
             <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Best Value Suggestion</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Fare & Ticket Comparison</span>
             </div>
           </div>
         </div>
 
-        <!-- 2. Rent, House, Properties & Land -->
-        <div onclick="selectCategory('properties')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
-            <i class="fa-solid fa-building-user"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-2-title">Rent, House, Properties & Land</h3>
-            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-2-desc">2BHK Rate • City/Outskirts • Road, Metro & Bus Stop Proximity</p>
-            <div class="mt-2 flex flex-wrap gap-1">
-              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">2BHK Rate • City/Village</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Food Delivery App -->
+        <!-- 2. Food Delivery App -->
         <div onclick="selectCategory('food')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
             <i class="fa-solid fa-utensils"></i>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-3-title">Food Delivery App Portal</h3>
-            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-3-desc">Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Rates</p>
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-2-title">Food Delivery App Portal</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-2-desc">Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Rates</p>
             <div class="mt-2 flex flex-wrap gap-1">
               <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Best Rate: Direct / Ownly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Smartphones & Electronics -->
+        <div onclick="selectCategory('electronics')" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-3-title">Smartphones, Laptops & Electronics</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-3-desc">Flipkart vs. Amazon vs. Nearby Stores Best Value Matrix</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Best Value Suggestion</span>
             </div>
           </div>
         </div>
@@ -241,7 +241,7 @@
         <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
           <i class="fa-solid fa-file-invoice flex-none"></i> Enquiries & Reports
         </h4>
-        <p class="text-xs opacity-75">Export side-by-side platform quotes (Flipkart vs Amazon vs Nearby Stores), food app delivery fee breakdowns, and 2BHK rental rate reports.</p>
+        <p class="text-xs opacity-75">Export side-by-side travel breakdowns (redBus vs AbhiBus vs KSRTC), flight ticket price matrix (IndiGo vs Emirates vs Skyscanner), and train app fee comparisons.</p>
         <button onclick="exportReportPDF()" class="text-xs font-bold text-gold-500 hover:underline flex items-center gap-1">
           <span>Export Reports PDF</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </button>
@@ -273,7 +273,7 @@
   <footer class="mt-12 border-t py-6 text-center text-xs opacity-75">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <p id="copyright-text">© 2026 I WANT Platform. All rights reserved. Independent Citizen Utility.</p>
-      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with Flipkart, Amazon, Parivahan, or MoRTH.</p>
+      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with redBus, AbhiBus, IRCTC, IndiGo, or Emirates.</p>
     </div>
   </footer>
 
@@ -350,7 +350,7 @@
     const translations = {
       en: {
         tagline: "ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.",
-        searchPlaceholder: "Ask AI what you want (e.g. Moto g57, iPhone 15, Mivi Earbuds, Honda SP 125)...",
+        searchPlaceholder: "Ask AI what you want (e.g. Bangalore to Hyderabad Bus, Dubai Flight)...",
         searchBtn: "Search",
         trending: "Trending:",
         gridTitle: "Explore Category Portals",
@@ -361,7 +361,7 @@
       },
       kn: {
         tagline: "ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.",
-        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಮೋಟೋ g57, ಐಫೋನ್, ಮಿವಿ ಇಯರ್‌ಬಡ್ಸ್)...",
+        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಬೆಂಗಳೂರು ಟು ಹೈದರಾಬಾದ್ ಬಸ್, ದುಬೈ ಫ್ಲೈಟ್)...",
         searchBtn: "ಹುಡುಕಿ",
         trending: "ಜನಪ್ರಿಯ:",
         gridTitle: "ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
@@ -372,7 +372,7 @@
       },
       hi: {
         tagline: "एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।",
-        searchPlaceholder: "AI से पूछें कि आपको क्या चाहिए (उदा: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchPlaceholder: "AI से पूछें कि आपको क्या चाहिए (उदा: Bangalore to Hyderabad Bus, Dubai Flight)...",
         searchBtn: "खोजें",
         trending: "ट्रेंडिंग:",
         gridTitle: "श्रेणियाँ और पोर्टल",
@@ -383,7 +383,7 @@
       },
       te: {
         tagline: "ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.",
-        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Bangalore to Hyderabad Bus, Dubai Flight)...",
         searchBtn: "శోధించండి",
         trending: "ట్రెండింగ్:",
         gridTitle: "వర్గాలు & పోర్టల్‌లు",
@@ -394,7 +394,7 @@
       },
       ta: {
         tagline: "ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.",
-        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Bangalore to Hyderabad Bus, Dubai Flight)...",
         searchBtn: "தேடு",
         trending: "பிரபலமானவை:",
         gridTitle: "பிரிவுகள் மற்றும் போர்ட்டல்கள்",
@@ -405,7 +405,7 @@
       },
       ml: {
         tagline: "ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.",
-        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Moto g57, iPhone 15, Mivi Earbuds)...",
+        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Bangalore to Hyderabad Bus, Dubai Flight)...",
         searchBtn: "തിരയുക",
         trending: "ട്രെൻഡിംഗ്:",
         gridTitle: "വിഭാഗങ്ങളും പോർട്ടലുകളും",
@@ -417,6 +417,67 @@
     };
 
     const mockCatalog = [
+      {
+        id: "tr_bus_1",
+        category: "travels",
+        title: "Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper",
+        priceText: "₹1,150",
+        source: "redBus vs. AbhiBus vs. MakeMyTrip vs. KSRTC / KAC Direct",
+        badge: "★ AI PICK: AbhiBus (₹1,150)",
+        aiSuggestion: "AI PICK SUGGESTION: AbhiBus is the Best Value to Buy at ₹1,150 (Save ₹180 using code 'ABHIBUS180' & zero service fee). redBus & MakeMyTrip charge ₹1,330 after convenience fees.",
+        analysis: "Live GPS Tracking • Pillow & Blanket • Overnight 9-hr Journey SLA",
+        quotes: [
+          { dealer: "AbhiBus Booking App", price: "₹1,150", eta: "Departs 10:00 PM", note: "BEST VALUE: Flat ₹180 discount + zero fee", isBest: true },
+          { dealer: "KSRTC Direct Official", price: "₹1,210", eta: "Departs 09:30 PM", note: "Government KSRTC Swift Sleeper", isBest: false },
+          { dealer: "redBus App", price: "₹1,320", eta: "Departs 10:15 PM", note: "Includes ₹45 agent convenience charge", isBest: false },
+          { dealer: "MakeMyTrip Bus", price: "₹1,340", eta: "Departs 10:00 PM", note: "Includes ₹65 service fee", isBest: false }
+        ]
+      },
+      {
+        id: "tr_flight_1",
+        category: "travels",
+        title: "Bengaluru (BLR) to Dubai (DXB) • Direct Flight (Non-Stop)",
+        priceText: "₹12,490",
+        source: "IndiGo vs. Emirates vs. Skyscanner vs. MakeMyTrip Direct",
+        badge: "★ AI PICK: IndiGo Direct",
+        aiSuggestion: "AI PICK SUGGESTION: IndiGo Direct App is the Best Value to Buy at ₹12,490 (Save ₹1,800 via HDFC card & 30 kg baggage included). Emirates Direct is ₹18,900 with full meal service.",
+        analysis: "3h 40m direct duration • 30 kg check-in baggage • Free seat selection",
+        quotes: [
+          { dealer: "IndiGo Direct Official", price: "₹12,490", eta: "3h 40m Non-stop", note: "BEST VALUE: Flat ₹1,800 HDFC card cashback", isBest: true },
+          { dealer: "MakeMyTrip Flight", price: "₹13,990", eta: "3h 40m Non-stop", note: "Includes ₹500 MMT platform fee", isBest: false },
+          { dealer: "Emirates Direct Official", price: "₹18,900", eta: "3h 35m Non-stop", note: "Full gourmet meal + 35 kg baggage", isBest: false },
+          { dealer: "Skyscanner Direct Link", price: "₹13,200", eta: "3h 40m Non-stop", note: "Third-party OTA aggregator link", isBest: false }
+        ]
+      },
+      {
+        id: "tr_train_1",
+        category: "travels",
+        title: "Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train",
+        priceText: "₹1,180",
+        source: "IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip",
+        badge: "★ AI PICK: IRCTC Direct",
+        aiSuggestion: "AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.",
+        analysis: "2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA",
+        quotes: [
+          { dealer: "IRCTC Rail Connect Official", price: "₹1,180", eta: "Departs 06:00 AM", note: "BEST VALUE: Official Govt rate • Zero agent fee", isBest: true },
+          { dealer: "ConfirmTkt App", price: "₹1,280", eta: "Departs 06:00 AM", note: "Includes free cancellation + PNR prediction", isBest: false },
+          { dealer: "MakeMyTrip Train", price: "₹1,295", eta: "Departs 06:00 AM", note: "Includes ₹115 MMT agent service charge", isBest: false }
+        ]
+      },
+      {
+        id: "fd_1",
+        category: "food",
+        title: "Meghana Foods Special Chicken Biryani (Family Pack)",
+        priceText: "₹340",
+        source: "Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant",
+        badge: "★ AI PICK: Direct Restaurant",
+        aiSuggestion: "AI PICK SUGGESTION: Ordering direct or via Ownly saves ₹65 in platform surge and delivery fees.",
+        analysis: "No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins",
+        quotes: [
+          { dealer: "Direct Restaurant Takeaway/Delivery", price: "₹340", eta: "30 Mins", note: "BEST VALUE: Free extra salan", isBest: true },
+          { dealer: "Swiggy Delivery", price: "₹405", eta: "35 Mins", note: "Includes ₹45 delivery + surge", isBest: false }
+        ]
+      },
       {
         id: "el_phone_1",
         category: "electronics",
@@ -430,64 +491,6 @@
           { dealer: "Flipkart Super Deals", price: "₹20,899", eta: "Tomorrow", note: "BEST VALUE: Flat ₹1,100 bank discount", isBest: true },
           { dealer: "Amazon India", price: "₹21,999", eta: "2 Days", note: "Exchange bonus up to ₹3,000", isBest: false },
           { dealer: "Nearby Brand Store (Koramangala)", price: "₹21,499", eta: "Instant Pickup", note: "Includes tempered glass + back cover", isBest: false }
-        ]
-      },
-      {
-        id: "el_phone_2",
-        category: "electronics",
-        title: "Samsung Galaxy S24 Ultra 5G (256GB)",
-        priceText: "₹1,19,999",
-        source: "Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar",
-        badge: "★ AI PICK: Nearby Store",
-        aiSuggestion: "AI PICK SUGGESTION: Nearby Brand Store is the Best Value to Buy (Instant ₹8,000 Cashback + Free Armor Case + Instant Handover).",
-        analysis: "Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup",
-        quotes: [
-          { dealer: "Indiranagar Brand Store", price: "₹1,19,999", eta: "Instant Pickup", note: "BEST VALUE: Free case + ₹8k cashback", isBest: true },
-          { dealer: "Amazon India Deals", price: "₹1,20,999", eta: "Tomorrow", note: "No-cost EMI 12 months", isBest: false },
-          { dealer: "Flipkart Deals", price: "₹1,21,500", eta: "2 Days", note: "Standard exchange offer", isBest: false }
-        ]
-      },
-      {
-        id: "el_phone_3",
-        category: "electronics",
-        title: "Apple iPhone 15 Pro Max (256GB - Natural Titanium)",
-        priceText: "₹1,34,900",
-        source: "Flipkart vs. Amazon India vs. Imagine Apple Store",
-        badge: "★ AI PICK: Flipkart",
-        aiSuggestion: "AI PICK SUGGESTION: Flipkart has highest bank discount. Imagine Store recommended for immediate AppleCare+ setup.",
-        analysis: "Apple Care+ eligible • Authorized Apple Service 1.2 km away",
-        quotes: [
-          { dealer: "Flipkart Super Deals", price: "₹1,34,900", eta: "Tomorrow", note: "BEST VALUE: ₹9k HDFC discount", isBest: true },
-          { dealer: "Amazon India", price: "₹1,36,500", eta: "2 Days", note: "Exchange bonus up to ₹15,000", isBest: false },
-          { dealer: "Imagine Apple Store (Indiranagar)", price: "₹1,39,900", eta: "Instant Pickup", note: "Includes original 20W charger", isBest: false }
-        ]
-      },
-      {
-        id: "el_headphone_1",
-        category: "electronics",
-        title: "Mivi One 5G TWS Earbuds / Noise Cancelling Earbuds",
-        priceText: "₹1,399",
-        source: "Flipkart vs. Amazon India vs. Nearby Electronics Hub",
-        badge: "★ AI PICK: Flipkart",
-        aiSuggestion: "AI PICK SUGGESTION: Flipkart is the Best Value to Buy at launch rate ₹1,399 (Save ₹200 vs Amazon).",
-        analysis: "50-hour playback • Low latency gaming mode • 1-year Mivi warranty",
-        quotes: [
-          { dealer: "Flipkart Special Deal", price: "₹1,399", eta: "Tomorrow", note: "BEST VALUE: Flat 55% Off deal", isBest: true },
-          { dealer: "Amazon India", price: "₹1,599", eta: "2 Days", note: "Standard delivery", isBest: false }
-        ]
-      },
-      {
-        id: "el_acc_1",
-        category: "electronics",
-        title: "Automunk LED Fog Lights for Universal Motorcycles/Cars",
-        priceText: "₹277",
-        source: "Flipkart vs. Amazon India vs. JC Road Accessories Market",
-        badge: "★ AI PICK: Flipkart",
-        aiSuggestion: "AI PICK SUGGESTION: Flipkart is ₹110 cheaper than JC Road retail markets.",
-        analysis: "5 Beam modes • Waterproof IP68 casing • Universal mounting bracket",
-        quotes: [
-          { dealer: "Flipkart Saver Deal", price: "₹277", eta: "2 Days", note: "BEST VALUE: 68% Off", isBest: true },
-          { dealer: "JC Road Auto Market", price: "₹380", eta: "Instant Pickup", note: "Fitting labor ₹100 extra", isBest: false }
         ]
       },
       {
@@ -515,20 +518,6 @@
         analysis: "2BHK Rate ₹28/sq.ft • Cauvery Water + Borewell • No Brokerage",
         quotes: [
           { dealer: "Direct Owner Listing", price: "₹18,500/mo", eta: "Immediate Move-In", note: "Deposit 3 months • 24x7 Water", isBest: true }
-        ]
-      },
-      {
-        id: "fd_1",
-        category: "food",
-        title: "Meghana Foods Special Chicken Biryani (Family Pack)",
-        priceText: "₹340",
-        source: "Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant",
-        badge: "★ AI PICK: Direct Restaurant",
-        aiSuggestion: "AI PICK SUGGESTION: Ordering direct or via Ownly saves ₹65 in platform surge and delivery fees.",
-        analysis: "No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins",
-        quotes: [
-          { dealer: "Direct Restaurant Takeaway/Delivery", price: "₹340", eta: "30 Mins", note: "BEST VALUE: Free extra salan", isBest: true },
-          { dealer: "Swiggy Delivery", price: "₹405", eta: "35 Mins", note: "Includes ₹45 delivery + surge", isBest: false }
         ]
       }
     ];
@@ -600,7 +589,7 @@
           <div class="grid grid-cols-2 gap-2 pt-2 border-t">
             <button onclick="openQuoteModal('${item.id}')" class="py-2.5 px-3 rounded-xl gold-gradient hover:brightness-110 text-black font-extrabold text-xs transition flex items-center justify-center space-x-1">
               <i class="fa-solid fa-scale-balanced"></i>
-              <span>Compare Quotes</span>
+              <span>Compare App Prices</span>
             </button>
             <button onclick="saveToHub('${item.title}', '${item.priceText}')" class="py-2.5 px-3 rounded-xl border font-bold text-xs transition flex items-center justify-center space-x-1 hover:border-gold-500 text-gold-500">
               <i class="fa-solid fa-bookmark"></i>
@@ -620,7 +609,6 @@
       const body = document.getElementById('quote-modal-body');
       body.innerHTML = '';
 
-      // Prominent AI Pick & Best Value Banner at Top of Modal
       if (item.aiSuggestion) {
         body.innerHTML += `
           <div class="p-4 rounded-xl bg-amber-500/15 border-2 border-amber-500/50 text-xs font-bold text-amber-400 flex items-start space-x-3 shadow-lg">
@@ -691,12 +679,12 @@
       body.innerHTML = '';
 
       if (tabKey === 'carts') {
-        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: 50 Cement Bags + 20L RO Water Cans (Ready for Checkout)</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: AbhiBus AC Sleeper Ticket + Meghana Biryani (Ready for Checkout)</div>`;
       } else if (tabKey === 'items') {
         if (savedHub.items.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No saved items yet.</p>`;
         else savedHub.items.forEach(i => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div>${i.title}</div><div class="text-emerald-500 font-bold">${i.price}</div></div>`);
       } else if (tabKey === 'alerts') {
-        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: Moto g57 5G dropped by ₹1,100 on Flipkart</div>`;
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: AbhiBus Sleeper Ticket dropped to ₹1,150</div>`;
       } else if (tabKey === 'ask') {
         if (savedHub.asked.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No locked quotations yet.</p>`;
         else savedHub.asked.forEach(q => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div><div class="font-bold">${q.title}</div><div class="opacity-75 text-[10px]">${q.dealer}</div></div><div class="text-emerald-500 font-bold">${q.price}</div></div>`);
@@ -719,7 +707,7 @@
     }
 
     function exportReportPDF() {
-      alert("Downloading Enquiries & Multi-Platform Quote Report PDF...");
+      alert("Downloading Enquiries & Multi-Platform Travel & Flight Quote Report PDF...");
     }
 
     function toggleTheme() {
