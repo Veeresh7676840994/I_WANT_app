@@ -170,7 +170,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber, Meghana Biryani, Empire, Moto g57, Honda SP 125)...',
+      'searchHint': 'Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57, TVS Raider, AquaPure)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -179,7 +179,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್, ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಎಂಪೈರ್, ಮೋಟೋ g57)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ರಾಮೇಶ್ವರಂ ಕೆಫೆ, ಮೋಟೋ g57, ಟಿವಿಎಸ್ ರೈಡರ್)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -188,7 +188,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें (उदा: Ola vs Uber, Meghana Biryani, Empire, Moto g57)...',
+      'searchHint': 'AI से पूछें (उदा: Rameshwaram Cafe, Moto g57, TVS Raider)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -197,16 +197,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber, Meghana Biryani)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Rameshwaram Cafe, Moto g57)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫైల్',
+      'profile': 'ప్రొఫೈల్',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber, Meghana Biryani)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Rameshwaram Cafe, Moto g57)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -215,7 +215,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber, Meghana Biryani)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Rameshwaram Cafe, Moto g57)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -225,7 +225,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   };
 
   final List<CatalogItem> catalog = [
-    // 1. Travels, Cabs, Flights & Stays
+    // --- 1. TRAVELS, CABS, FLIGHTS & STAYS ---
     CatalogItem(
       id: 'tr_cab_1',
       categoryKey: 'travels',
@@ -262,7 +262,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Direct Resort Official Website', 'price': '₹4,850/night', 'eta': 'Instant Confirmation', 'note': '★ AI PICK & BEST VALUE: Free shuttle + buffet breakfast', 'isBest': 'true'},
         {'dealer': 'MakeMyTrip Hotels', 'price': '₹5,200/night', 'eta': 'Instant Confirmation', 'note': 'Includes ₹350 platform service charge', 'isBest': 'false'},
         {'dealer': 'Agoda Stays', 'price': '₹5,400/night', 'eta': 'Instant Confirmation', 'note': 'Room only (Breakfast ₹650 extra)', 'isBest': 'false'},
-        {'dealer': 'Booking.com', 'price': '₹5,800/night', 'eta': 'Instant Confirmation', 'note': 'Standard OTA rate', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
@@ -301,32 +300,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Emirates Direct Official', 'price': '₹18,900', 'eta': '3h 35m Non-stop', 'note': 'Full gourmet meal + 35 kg baggage', 'isBest': 'false'},
       ],
     ),
-    CatalogItem(
-      id: 'tr_train_1',
-      categoryKey: 'travels',
-      subType: 'train',
-      title: 'Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train',
-      priceText: '₹1,180',
-      source: 'IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip',
-      badge: '★ AI PICK: IRCTC Direct',
-      bestValuePlatform: 'IRCTC Official App (Zero Agent Fee - Direct Railway Ticket)',
-      aiSuggestion: 'AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.',
-      analysis: '2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'IRCTC Rail Connect Official', 'price': '₹1,180', 'eta': 'Departs 06:00 AM', 'note': '★ AI PICK & BEST VALUE: Official Govt rate • Zero agent fee', 'isBest': 'true'},
-        {'dealer': 'ConfirmTkt App', 'price': '₹1,280', 'eta': 'Departs 06:00 AM', 'note': 'Includes free cancellation + PNR prediction', 'isBest': 'false'},
-      ],
-    ),
 
-    // 2. Food Delivery App Portal
+    // --- 2. FOOD DELIVERY APP PORTAL ---
     CatalogItem(
-      id: 'fd_1',
+      id: 'food_1',
       categoryKey: 'food',
       subType: 'biryani',
       title: 'Meghana Foods • Special Chicken Biryani (Family Pack)',
       priceText: '₹340',
-      source: 'Zomato vs. Swiggy vs. Ownly App vs. Direct Restaurant Takeaway',
+      source: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Takeaway',
       badge: '★ AI PICK: Direct Restaurant',
       bestValuePlatform: 'Direct Takeaway / Ownly (Save ₹65 vs. Swiggy/Zomato)',
       aiSuggestion: 'AI PICK SUGGESTION: Direct Restaurant / Ownly App is the Best Value to Buy at ₹340 (Zero platform fee & zero surge charge). Swiggy & Zomato charge ₹405 total due to ₹45 delivery + packing fees.',
@@ -339,63 +321,63 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
     CatalogItem(
-      id: 'fd_2',
+      id: 'food_2',
+      categoryKey: 'food',
+      subType: 'south_indian',
+      title: 'The Rameshwaram Cafe • Ghee Podi Idli & Filter Coffee Combo',
+      priceText: '₹165',
+      source: 'Swiggy vs. Zomato vs. Ownly vs. Direct Counter',
+      badge: '★ AI PICK: Direct Tiffin / Ownly',
+      bestValuePlatform: 'Ownly / Direct Counter (Save ₹58 vs. Swiggy/Zomato Surge)',
+      aiSuggestion: 'AI PICK SUGGESTION: Ordering via Ownly or Direct Counter saves ₹58 compared to Swiggy/Zomato surge pricing.',
+      analysis: 'Fresh ghee roast • Zero packaging markup • 20 mins pickup',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Direct / Ownly Rate', 'price': '₹165', 'eta': '20 Mins', 'note': '★ AI PICK & BEST VALUE: Zero platform & packing fee', 'isBest': 'true'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹218', 'eta': '25 Mins', 'note': 'Includes ₹35 delivery + ₹18 packing', 'isBest': 'false'},
+        {'dealer': 'Zomato Delivery', 'price': '₹223', 'eta': '28 Mins', 'note': 'Includes platform & rain surge fee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'food_3',
       categoryKey: 'food',
       subType: 'biryani',
-      title: 'Empire Restaurant - Since 1966 • Special Chicken Grill & Biryani Combo',
-      priceText: '₹350',
-      source: 'Zomato vs. Swiggy vs. Empire Direct App',
-      badge: '★ AI PICK: Empire Direct',
-      bestValuePlatform: 'Empire Direct App (Flat ₹50 Off + Free Delivery)',
-      aiSuggestion: 'AI PICK SUGGESTION: Empire Direct App is the Best Value to Buy at ₹350 with flat ₹50 direct coupon. Zomato & Swiggy charge ₹420+ after surge fees.',
-      analysis: 'Signature Empire Grill • Includes Mint Chutney & Salan • Late Night 2 AM Delivery',
+      title: 'Hotel Empire • Shawarma Roll & Grilled Chicken Combo',
+      priceText: '₹289',
+      source: 'Swiggy vs. Zomato vs. Empire Direct Delivery',
+      badge: '★ AI PICK: Empire Direct App',
+      bestValuePlatform: 'Empire Direct (15% Direct Loyalty Discount)',
+      aiSuggestion: 'AI PICK SUGGESTION: Empire Direct App gives 15% flat off + free delivery at ₹289.',
+      analysis: 'Late-night delivery till 2 AM • Hot foil pack • Free mint chutney',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Empire Direct Delivery', 'price': '₹350', 'eta': '35 Mins', 'note': '★ AI PICK & BEST VALUE: Flat ₹50 direct discount', 'isBest': 'true'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹420', 'eta': '40 Mins', 'note': 'Includes delivery + distance fee', 'isBest': 'false'},
-        {'dealer': 'Zomato Delivery', 'price': '₹415', 'eta': '38 Mins', 'note': 'Standard packaging fee applied', 'isBest': 'false'},
+        {'dealer': 'Empire Direct Delivery', 'price': '₹289', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 15% direct loyalty discount', 'isBest': 'true'},
+        {'dealer': 'Zomato Delivery', 'price': '₹345', 'eta': '35 Mins', 'note': 'Standard menu + taxes', 'isBest': 'false'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹352', 'eta': '38 Mins', 'note': 'Higher late-night delivery fee', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
-      id: 'fd_3',
+      id: 'food_4',
       categoryKey: 'food',
       subType: 'burger',
-      title: 'Burger King • Veg Whopper Meal + Crispy Fries & Drink',
-      priceText: '₹200',
-      source: 'Zomato vs. Swiggy vs. BK Direct Delivery',
-      badge: '★ AI PICK: Zomato Pro',
-      bestValuePlatform: 'Zomato (50% Off Coupon - Net ₹200 for One)',
-      aiSuggestion: 'AI PICK SUGGESTION: Zomato offers the Best Value to Buy at ₹200 using 50% Off code "WELCOME50". Swiggy is ₹240.',
-      analysis: 'Flame grilled patty • Free Coke refill in-store • 30 min SLA',
+      title: 'Truffles • All-American Cheese Burger + Fries',
+      priceText: '₹275',
+      source: 'Swiggy vs. Zomato vs. Ownly vs. Dine-In',
+      badge: '★ AI PICK: Ownly',
+      bestValuePlatform: 'Ownly (Transparent Kitchen Price - Net ₹275)',
+      aiSuggestion: 'AI PICK SUGGESTION: Ownly beats aggregator prices by ₹72 on combo meals.',
+      analysis: 'Koramangala / Indiranagar • Fresh patty • Crispy peri-peri fries',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Zomato Deals', 'price': '₹200', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 50% Off coupon applied', 'isBest': 'true'},
-        {'dealer': 'BK Direct App', 'price': '₹220', 'eta': '25 Mins', 'note': 'Free Crown + Crown points', 'isBest': 'false'},
-        {'dealer': 'Swiggy Super', 'price': '₹240', 'eta': '32 Mins', 'note': 'Includes ₹40 delivery fee', 'isBest': 'false'},
-      ],
-    ),
-    CatalogItem(
-      id: 'fd_4',
-      categoryKey: 'food',
-      subType: 'burger',
-      title: 'KFC • Hot & Crispy 4-Piece Bucket + Dip',
-      priceText: '₹399',
-      source: 'Zomato vs. Swiggy vs. KFC Direct App',
-      badge: '★ AI PICK: KFC Direct App',
-      bestValuePlatform: 'KFC Direct App (Free 2-pc Hot Wings Addon)',
-      aiSuggestion: 'AI PICK SUGGESTION: KFC App gives the Best Value to Buy (₹399 + Free 2-piece Hot Wings addon worth ₹110).',
-      analysis: '100% Original Secret Recipe • Fresh hot thermal bag',
-      isAiPick: true,
-      quotes: [
-        {'dealer': 'KFC Direct App', 'price': '₹399', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free 2-pc wings addon', 'isBest': 'true'},
-        {'dealer': 'Zomato Deals', 'price': '₹449', 'eta': '35 Mins', 'note': 'Includes packing charge', 'isBest': 'false'},
-        {'dealer': 'Swiggy Delivery', 'price': '₹459', 'eta': '35 Mins', 'note': 'Standard delivery fee', 'isBest': 'false'},
+        {'dealer': 'Ownly App', 'price': '₹275', 'eta': '25 Mins', 'note': '★ AI PICK & BEST VALUE: Transparent kitchen price', 'isBest': 'true'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹347', 'eta': '30 Mins', 'note': 'Inflated item price + GST', 'isBest': 'false'},
+        {'dealer': 'Zomato Delivery', 'price': '₹355', 'eta': '32 Mins', 'note': 'Platform fee + distance surcharge', 'isBest': 'false'},
       ],
     ),
 
-    // 3. Smartphones & Electronics
+    // --- 3. SMARTPHONES, LAPTOPS & ELECTRONICS ---
     CatalogItem(
-      id: 'el_phone_1',
+      id: 'elec_1',
       categoryKey: 'electronics',
       subType: 'phone',
       title: 'Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)',
@@ -413,25 +395,61 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
     CatalogItem(
-      id: 'el_phone_2',
+      id: 'elec_2',
       categoryKey: 'electronics',
-      subType: 'phone',
-      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
-      priceText: '₹1,19,999',
-      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar',
-      badge: '★ AI PICK: Nearby Store',
-      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
-      aiSuggestion: 'AI PICK SUGGESTION: Nearby Brand Store is the Best Value to Buy (Instant ₹8,000 Cashback + Free Armor Case + Instant Handover).',
-      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
+      subType: 'laptop',
+      title: 'Lenovo LOQ / Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
+      priceText: '₹64,990',
+      source: 'Flipkart vs. Amazon India vs. SP Road & Brand Store',
+      badge: '★ AI PICK: Bengaluru Brand Store',
+      bestValuePlatform: 'Bengaluru Brand Store (Student + Instant Card Discount)',
+      aiSuggestion: 'AI PICK SUGGESTION: Brand Store student + bank offer drops net price to ₹64,990 with free backpack.',
+      analysis: 'Student ID discount • Instant HDFC cashback • 1-yr onsite warranty',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': '★ AI PICK & BEST VALUE: Free case + ₹8k cashback', 'isBest': 'true'},
-        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months', 'isBest': 'false'},
-        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer', 'isBest': 'false'},
+        {'dealer': 'Bengaluru Brand Store', 'price': '₹64,990', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Student + instant card discount', 'isBest': 'true'},
+        {'dealer': 'Amazon India', 'price': '₹66,490', 'eta': 'Tomorrow', 'note': '2-day Prime delivery', 'isBest': 'false'},
+        {'dealer': 'Flipkart Deals', 'price': '₹66,999', 'eta': '2 Days', 'note': 'Exchange bonus available', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'elec_3',
+      categoryKey: 'electronics',
+      subType: 'headphone',
+      title: 'Sony WH-1000XM5 / Nothing Ear (ANC Wireless Audio)',
+      priceText: '₹7,999',
+      source: 'Flipkart vs. Amazon India vs. Croma / Reliance Digital',
+      badge: '★ AI PICK: Amazon India',
+      bestValuePlatform: 'Amazon India (Instant SBI/ICICI Card Discount)',
+      aiSuggestion: 'AI PICK SUGGESTION: Amazon India bank offer gives lowest effective price at ₹7,999.',
+      analysis: 'Industry-leading ANC • 30-hr battery • Multipoint Bluetooth',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Amazon India Deals', 'price': '₹7,999', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Instant SBI/ICICI card discount', 'isBest': 'true'},
+        {'dealer': 'Croma Nearby Store', 'price': '₹8,299', 'eta': 'Instant Pickup', 'note': 'Same-day store pickup', 'isBest': 'false'},
+        {'dealer': 'Flipkart Deals', 'price': '₹8,499', 'eta': '2 Days', 'note': 'Standard listing price', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'elec_4',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Samsung Galaxy S24 FE 5G (8GB / 256GB)',
+      priceText: '₹39,999',
+      source: 'Flipkart vs. Amazon vs. Samsung SmartCafe Bengaluru',
+      badge: '★ AI PICK: Nearby Store',
+      bestValuePlatform: 'Samsung SmartCafe (Free 25W Charger + Upgrade Bonus)',
+      aiSuggestion: 'AI PICK SUGGESTION: Nearby Samsung SmartCafe includes free 25W adapter + ₹3,000 upgrade bonus.',
+      analysis: 'Galaxy AI • 50MP OIS triple camera • 7 yrs OS updates',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Samsung SmartCafe Bengaluru', 'price': '₹39,999', 'eta': 'Instant Pickup', 'note': '★ AI PICK & BEST VALUE: Free 25W charger + upgrade bonus', 'isBest': 'true'},
+        {'dealer': 'Flipkart Deals', 'price': '₹40,999', 'eta': 'Tomorrow', 'note': 'Online bank discount', 'isBest': 'false'},
+        {'dealer': 'Amazon India', 'price': '₹41,499', 'eta': '2 Days', 'note': 'Standard seller warranty', 'isBest': 'false'},
       ],
     ),
 
-    // 4. Bikes, Cars & Vehicles
+    // --- 4. BIKES, CARS & VEHICLES ---
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -452,90 +470,179 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'veh_2',
       categoryKey: 'vehicles',
-      subType: 'car',
-      title: 'Maruti Suzuki Swift ZXi',
-      priceText: '₹8,95,000',
-      source: 'Kalyani Nexa / Arena • Indiranagar, Bengaluru',
-      badge: '★ AI PICK: Kalyani Nexa',
-      bestValuePlatform: 'Kalyani Nexa (Zero-Dep + RTI Insurance Included)',
-      aiSuggestion: 'AI PICK SUGGESTION: Kalyani Nexa is the Best Value to Buy (₹8,95,000 including Zero-Dep Insurance + Return to Invoice).',
-      analysis: '1st 3 free services • ₹4,200/yr maintenance reserve • KA RTO tax + EMI',
+      subType: 'bike',
+      title: 'TVS Raider 125 • Split Seat / SmartXonnect',
+      priceText: '₹1,11,400',
+      source: 'Verified Showroom • KA-01 to KA-61 RTO • Zero-Dep Insurance',
+      badge: '★ AI PICK: Sri Sai TVS Yelahanka',
+      bestValuePlatform: 'Sri Sai TVS Yelahanka (Zero Handling Charge + Free Accessories)',
+      aiSuggestion: 'AI PICK SUGGESTION: Sri Sai TVS Yelahanka waives ₹2,200 handling fee + includes free helmet & body cover.',
+      analysis: 'Avg service ₹880/interval • 62 kmpl • Digital TFT console',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Kalyani Nexa (Indiranagar)', 'price': '₹8,95,000', 'eta': '3 Days', 'note': '★ AI PICK & BEST VALUE: Zero-dep + RTI insurance included', 'isBest': 'true'},
-        {'dealer': 'Pratham Motors (Whitefield)', 'price': '₹8,98,000', 'eta': '5 Days', 'note': 'Includes rain visor & mud flaps', 'isBest': 'false'},
+        {'dealer': 'Sri Sai TVS Yelahanka', 'price': '₹1,11,400', 'eta': 'Immediate', 'note': '★ AI PICK & BEST VALUE: Zero handling charge + free accessories', 'isBest': 'true'},
+        {'dealer': 'Indiranagar TVS Hub', 'price': '₹1,13,600', 'eta': '2 Days', 'note': 'Includes Zero-Dep + RTI cover', 'isBest': 'false'},
+        {'dealer': 'Electronic City Motors', 'price': '₹1,14,200', 'eta': '3 Days', 'note': 'Low EMI @ 7.99% p.a.', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'veh_3',
+      categoryKey: 'vehicles',
+      subType: 'bike',
+      title: 'Hero Splendor+ XTEC / HF Deluxe (High-Mileage Commuter)',
+      priceText: '₹91,800',
+      source: 'Verified Showroom • Bengaluru On-Road • Low Maintenance',
+      badge: '★ AI PICK: Popular Hero Rajajinagar',
+      bestValuePlatform: 'Popular Hero Rajajinagar (Lowest KA-02 On-Road Quote)',
+      aiSuggestion: 'AI PICK SUGGESTION: Best daily city & commercial commuter pick at ₹91,800 on-road with 5-yr warranty.',
+      analysis: 'Avg service ₹650/interval • 70+ kmpl • i3S start-stop tech',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Popular Hero Rajajinagar', 'price': '₹91,800', 'eta': 'Immediate', 'note': '★ AI PICK & BEST VALUE: Lowest KA-02 on-road quote', 'isBest': 'true'},
+        {'dealer': 'HSR Hero Motors', 'price': '₹93,100', 'eta': '2 Days', 'note': 'Same-day RTO registration', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'veh_4',
+      categoryKey: 'vehicles',
+      subType: 'car',
+      title: 'Maruti Suzuki Brezza / Tata Nexon Compact SUV',
+      priceText: '₹9,85,000',
+      source: 'Multi-Dealer On-Road Matrix • KA-01 to KA-61 RTO • EMI',
+      badge: '★ AI PICK: Pratham Motors Bellandur',
+      bestValuePlatform: 'Pratham Motors Bellandur (₹25K Bonus + Free Basic Kit)',
+      aiSuggestion: 'AI PICK SUGGESTION: Pratham Motors offers ₹25,000 corporate + exchange bonus with 0% processing fee.',
+      analysis: '5-Star safety • 360° camera • Corporate & exchange bonus',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Pratham Motors Bellandur', 'price': '₹9,85,000', 'eta': '3 Days', 'note': '★ AI PICK & BEST VALUE: ₹25K bonus + free basic kit', 'isBest': 'true'},
+        {'dealer': 'Kropex Auto Koramangala', 'price': '₹9,98,500', 'eta': '5 Days', 'note': 'Includes 3-yr extended warranty', 'isBest': 'false'},
       ],
     ),
 
-    // 5. Water Delivery App
+    // --- 5. WATER DELIVERY APP ---
     CatalogItem(
-      id: 'wt_1',
+      id: 'water_1',
       categoryKey: 'water',
       subType: '20l_can',
-      title: '20L RO Mineral Water Can Subscription (30 Cans)',
-      priceText: '₹1,050 / mo',
-      source: 'ISI Certified RO Plant • HSR Layout / BTM / Indiranagar',
-      badge: '★ AI PICK: HSR Aqua Pure',
-      bestValuePlatform: 'HSR Aqua Pure Agency (Free Dispenser Sanitization)',
-      aiSuggestion: 'AI PICK SUGGESTION: HSR Aqua Pure is the Best Value to Buy (₹1,050/mo including daily 7 AM delivery + monthly sanitization).',
-      analysis: 'TDS 65 ppm tested • Free dispenser sanitization • Daily 7 AM doorstep delivery',
+      title: '20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)',
+      priceText: '₹35 / can',
+      source: 'AquaPure Plant vs. Bisleri 20L vs. Local Distributor',
+      badge: '★ AI PICK: AquaPure Plant Direct',
+      bestValuePlatform: 'AquaPure Plant Direct (TDS 65 ppm • 30-min Doorstep Drop)',
+      aiSuggestion: 'AI PICK SUGGESTION: AquaPure Plant Direct saves ₹40/can with zero deposit for monthly subscribers.',
+      analysis: 'TDS 65 ppm verified • Daily 7 AM slot • Free lift delivery',
       isAiPick: true,
       quotes: [
-        {'dealer': 'HSR Aqua Pure Agency', 'price': '₹1,050', 'eta': 'Daily 7:00 AM', 'note': '★ AI PICK & BEST VALUE: Includes dispenser sanitization', 'isBest': 'true'},
-        {'dealer': 'Koramangala Water Hub', 'price': '₹1,020', 'eta': 'Morning Slot', 'note': 'Refill exchange guarantee', 'isBest': 'false'},
+        {'dealer': 'AquaPure Plant Direct', 'price': '₹35 / can', 'eta': 'Daily 7:00 AM', 'note': '★ AI PICK & BEST VALUE: TDS 65 ppm • 30-min doorstep drop', 'isBest': 'true'},
+        {'dealer': 'Local Authorized Depot', 'price': '₹45 / can', 'eta': 'Same Day Morning', 'note': 'Same-day morning delivery', 'isBest': 'false'},
+        {'dealer': 'Bisleri 20L Sealed Jar', 'price': '₹75 / can', 'eta': 'Scheduled Slot', 'note': 'Tamper-proof seal • Scheduled slot', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
-      id: 'wt_2',
+      id: 'water_2',
       categoryKey: 'water',
       subType: 'tanker',
-      title: '6,000 Litres RO Mineral Water Tanker',
-      priceText: '₹1,200',
-      source: 'Verified Commercial Tanker • Electronic City / Sarjapur',
-      badge: '★ AI PICK: Cauvery Water Express',
-      bestValuePlatform: 'Cauvery Water Express (60 Mins Delivery SLA)',
-      aiSuggestion: 'AI PICK SUGGESTION: Cauvery Water Express offers the Best Value (₹1,200 with guaranteed 60-min delivery).',
-      analysis: 'TDS tested < 120 ppm • Stainless steel food-grade tanker',
+      title: '6,000 Litres Clean Water Tanker (Apartment & Home Sump)',
+      priceText: '₹850 / load',
+      source: 'Verified Borewell / RO Tanker • 100 ft Hose Pipe Included',
+      badge: '★ AI PICK: Direct Tanker Hub',
+      bestValuePlatform: 'Direct Tanker Hub (Includes 100 ft Pipe + TDS Check)',
+      aiSuggestion: 'AI PICK SUGGESTION: Direct Tanker Hub charges ₹850 flat with zero broker commission.',
+      analysis: '60-min express dispatch • Digital TDS meter check at gate',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Cauvery Water Express', 'price': '₹1,200', 'eta': '60 Mins', 'note': '★ AI PICK & BEST VALUE: Guaranteed 60-min delivery', 'isBest': 'true'},
-        {'dealer': 'Hydro Pure Tankers', 'price': '₹1,350', 'eta': '90 Mins', 'note': 'Standard delivery rate', 'isBest': 'false'},
+        {'dealer': 'Direct Tanker Hub', 'price': '₹850 / load', 'eta': '60 Mins', 'note': '★ AI PICK & BEST VALUE: Includes 100 ft pipe + TDS check', 'isBest': 'true'},
+        {'dealer': 'Whitefield Water Supply', 'price': '₹950 / load', 'eta': '90 Mins', 'note': '24x7 night emergency dispatch', 'isBest': 'false'},
+        {'dealer': 'Broker Aggregator', 'price': '₹1,100 / load', 'eta': '120 Mins', 'note': 'Includes ₹150 agent commission', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'water_3',
+      categoryKey: 'water',
+      subType: 'tanker',
+      title: '12,000 Litres Commercial / Apartment Mega Tanker',
+      priceText: '₹1,450 / load',
+      source: 'Gated Communities • Hostels • Construction Curing',
+      badge: '★ AI PICK: Peenya Fleet',
+      bestValuePlatform: 'Peenya / Yelahanka Fleet (High-Pressure Pump Unload)',
+      aiSuggestion: 'AI PICK SUGGESTION: Best per-litre rate at ₹1,450 for 12,000L bulk sump refill.',
+      analysis: 'High-pressure motor pump • Monthly GST billing',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Peenya / Yelahanka Fleet', 'price': '₹1,450 / load', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: High-pressure pump unload', 'isBest': 'true'},
+        {'dealer': 'Electronic City Fleet', 'price': '₹1,550 / load', 'eta': 'Scheduled Slot', 'note': 'Scheduled twice-weekly slot', 'isBest': 'false'},
       ],
     ),
 
-    // 6. Construction Materials
+    // --- 6. CONSTRUCTION MATERIALS ---
     CatalogItem(
-      id: 'cm_1',
+      id: 'const_1',
       categoryKey: 'construction',
       subType: 'cement',
-      title: 'UltraTech OPC 53 Grade Cement (50 Bags)',
-      priceText: '₹18,250',
-      source: 'Wholesale Yard Depot • Peenya Industrial Area',
-      badge: '★ AI PICK: Peenya Depot',
-      bestValuePlatform: 'Peenya Wholesale Depot (Free Unloading within 15 km)',
-      aiSuggestion: 'AI PICK SUGGESTION: Peenya Wholesale Depot is the Best Value to Buy (₹18,250 with free unloading & weighbridge slip).',
-      analysis: 'Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip',
+      title: 'UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)',
+      priceText: '₹365 / bag',
+      source: 'Peenya Yard Direct vs. Yelahanka Depot vs. Local Hardware',
+      badge: '★ AI PICK: Peenya Wholesale Yard',
+      bestValuePlatform: 'Peenya Wholesale Yard (Free Unloading within 15 km)',
+      aiSuggestion: 'AI PICK SUGGESTION: Peenya Wholesale Yard offers ₹365/bag for 50+ bags with free site unloading.',
+      analysis: 'Fresh batch (<15 days) • Free tipper unloading • GST invoice',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Peenya Wholesale Depot', 'price': '₹18,250', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Free unloading within 15 km', 'isBest': 'true'},
-        {'dealer': 'City Building Hub', 'price': '₹18,900', 'eta': 'Tomorrow', 'note': 'Unloading charges ₹350 extra', 'isBest': 'false'},
+        {'dealer': 'Peenya Wholesale Yard', 'price': '₹365 / bag', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Free unloading within 15 km', 'isBest': 'true'},
+        {'dealer': 'Yelahanka Builders Hub', 'price': '₹378 / bag', 'eta': 'Tomorrow', 'note': 'Same-day dispatch + GST bill', 'isBest': 'false'},
+        {'dealer': 'Local Retail Hardware', 'price': '₹395 / bag', 'eta': 'Instant Pickup', 'note': 'Extra ₹15/bag auto transport', 'isBest': 'false'},
       ],
     ),
     CatalogItem(
-      id: 'cm_2',
+      id: 'const_2',
       categoryKey: 'construction',
       subType: 'steel',
-      title: 'Indus TMT Steel Bars Fe-550D (12mm - 1 Ton)',
-      priceText: '₹56,500',
-      source: 'Peenya Steel Yard Direct • Bengaluru',
-      badge: '★ AI PICK: Peenya Yard',
-      bestValuePlatform: 'Peenya Steel Yard Direct (BIS Standard Certified)',
-      aiSuggestion: 'AI PICK SUGGESTION: Peenya Steel Yard Direct is the Best Value to Buy (₹56,500/ton with free crane unloading).',
-      analysis: 'Fe-550D High Ductility • BIS Certified • Direct Mill Batch',
+      title: 'Fe-550D TMT Steel Bars (8mm to 20mm • Per Ton)',
+      priceText: '₹56,500 / ton',
+      source: 'Peenya Steel Yard vs. Jigani Depot vs. Retail Dealer',
+      badge: '★ AI PICK: Peenya Steel Yard',
+      bestValuePlatform: 'Peenya Steel Yard Direct (Weighbridge Slip + Crane Drop)',
+      aiSuggestion: 'AI PICK SUGGESTION: Direct yard rate at ₹56,500/ton saves ₹2,400/ton on house slab orders.',
+      analysis: 'ISI certified • Electronic weighbridge slip • Bend-test report',
       isAiPick: true,
       quotes: [
-        {'dealer': 'Peenya Steel Yard Direct', 'price': '₹56,500', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Free crane unloading', 'isBest': 'true'},
-        {'dealer': 'National TMT Depot', 'price': '₹58,200', 'eta': 'Tomorrow', 'note': 'Transportation extra ₹800', 'isBest': 'false'},
+        {'dealer': 'Peenya Steel Yard Direct', 'price': '₹56,500 / ton', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Weighbridge slip + crane drop', 'isBest': 'true'},
+        {'dealer': 'Jigani Steel Hub', 'price': '₹57,400 / ton', 'eta': 'Tomorrow', 'note': 'Cut-and-bend service available', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'const_3',
+      categoryKey: 'construction',
+      subType: 'sand',
+      title: 'Double-Washed M-Sand & Plastering P-Sand (10-Wheel Load)',
+      priceText: '₹980 / ton',
+      source: 'Quarry Direct Tipper vs. Local Material Supplier',
+      badge: '★ AI PICK: Bidadi Quarry Direct',
+      bestValuePlatform: 'Bidadi Quarry Direct (Verified Weighbridge Slip)',
+      aiSuggestion: 'AI PICK SUGGESTION: Bidadi Quarry Direct saves ₹140/ton with digital weighbridge receipt.',
+      analysis: 'Zero silt content • Concrete & plaster grade • Verified tonnage',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Bidadi Quarry Direct', 'price': '₹980 / ton', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Verified weighbridge slip', 'isBest': 'true'},
+        {'dealer': 'Kanakapura Road Depot', 'price': '₹1,060 / ton', 'eta': 'Tomorrow', 'note': 'Same-day tipper delivery', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'const_4',
+      categoryKey: 'construction',
+      subType: 'blocks',
+      title: '6-Inch Solid Concrete Blocks & Kajaria Vitrified Tiles',
+      priceText: '₹42 / block',
+      source: 'Factory Direct Pallet vs. Showroom Retail',
+      badge: '★ AI PICK: Factory Direct Yard',
+      bestValuePlatform: 'Factory Direct Yard (Direct Lorry Unload at Site)',
+      aiSuggestion: 'AI PICK SUGGESTION: Factory direct rate at ₹42/block saves 18% on compound & wall masonry.',
+      analysis: 'High compressive strength • Breakage-free pallet delivery',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Factory Direct Yard', 'price': '₹42 / block', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Direct lorry unload at site', 'isBest': 'true'},
+        {'dealer': 'Local Building Store', 'price': '₹51 / block', 'eta': 'Instant Pickup', 'note': 'Retail per-piece rate', 'isBest': 'false'},
       ],
     ),
   ];
@@ -562,18 +669,36 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           matchesSub = item.subType == 'flight';
         } else if (activeSubFilter == 'train') {
           matchesSub = item.subType == 'train';
-        } else if (activeSubFilter == 'beach') {
-          matchesSub = item.nearBeach;
         }
       } else if (activeCategory == 'food') {
         if (activeSubFilter == 'biryani') {
           matchesSub = item.subType == 'biryani';
         } else if (activeSubFilter == 'burger') {
           matchesSub = item.subType == 'burger';
+        } else if (activeSubFilter == 'south_indian') {
+          matchesSub = item.subType == 'south_indian';
         }
-      } else if (activeCategory == 'properties') {
-        if (activeSubFilter == '2bhk') {
-          matchesSub = item.title.contains('2BHK');
+      } else if (activeCategory == 'electronics') {
+        if (activeSubFilter == 'phone') {
+          matchesSub = item.subType == 'phone';
+        } else if (activeSubFilter == 'laptop') {
+          matchesSub = item.subType == 'laptop';
+        } else if (activeSubFilter == 'headphone') {
+          matchesSub = item.subType == 'headphone';
+        }
+      } else if (activeCategory == 'water') {
+        if (activeSubFilter == '20l_can') {
+          matchesSub = item.subType == '20l_can';
+        } else if (activeSubFilter == 'tanker') {
+          matchesSub = item.subType == 'tanker';
+        }
+      } else if (activeCategory == 'construction') {
+        if (activeSubFilter == 'cement') {
+          matchesSub = item.subType == 'cement';
+        } else if (activeSubFilter == 'steel') {
+          matchesSub = item.subType == 'steel';
+        } else if (activeSubFilter == 'sand') {
+          matchesSub = item.subType == 'sand';
         }
       }
 
