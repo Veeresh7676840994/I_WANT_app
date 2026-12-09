@@ -143,14 +143,14 @@
       </div>
     </section>
 
-    <!-- SYMMETRICAL EXPLORE CATEGORIES GRID -->
+    <!-- SYMMETRICAL 3x3 EXPLORE CATEGORIES GRID (9 PORTALS) -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold tracking-wide flex items-center gap-2" id="grid-title">
           <i class="fa-solid fa-grip-vertical text-gold-500"></i>
           Explore Category Portals
         </h2>
-        <span class="text-xs opacity-75 font-medium" id="grid-sub">Dedicated Portals inside One Platform</span>
+        <span class="text-xs opacity-75 font-medium" id="grid-sub">9 Dedicated Portals inside One Platform</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="categories-grid">
@@ -234,6 +234,48 @@
             <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-6-desc">Cement, Steel (TMT), M-Sand, P-Sand, Bricks & Tiles</p>
             <div class="mt-2 flex flex-wrap gap-1">
               <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">Peenya Yard Direct</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Home Services & Repairs -->
+        <div onclick="selectCategory('home_services')" id="portal-card-home_services" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-7-title">Home Services & Repairs</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-7-desc">Urban Company vs. NoBroker vs. Verified Local Technician Rates</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">30-Day Rework Warranty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Rental Houses, PGs & Packers -->
+        <div onclick="selectCategory('rentals_pg')" id="portal-card-rentals_pg" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-house-chimney-user"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-8-title">Rental Houses, PGs & Packers</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-8-desc">Direct Owner 1BHK/2BHK, Student PGs & Zero-Brokerage Shifting</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">Zero Brokerage Direct</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Groceries & Quick Commerce -->
+        <div onclick="selectCategory('groceries')" id="portal-card-groceries" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-9-title">Groceries & Quick Commerce</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-9-desc">Zepto vs. Blinkit vs. Instamart vs. BigBasket Basket Matrix</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-500 border border-sky-500/20">Zero Small Cart Fee</span>
             </div>
           </div>
         </div>
@@ -378,7 +420,7 @@
         searchBtn: "Search",
         trending: "Trending:",
         gridTitle: "Explore Category Portals",
-        gridSub: "Dedicated Portals inside One Platform",
+        gridSub: "9 Dedicated Portals inside One Platform",
         saved: "Saved Hub",
         blackTheme: "Black",
         whiteTheme: "White"
@@ -389,7 +431,7 @@
         searchBtn: "ಹುಡುಕಿ",
         trending: "ಜನಪ್ರಿಯ:",
         gridTitle: "ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
-        gridSub: "ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ ವಿವಿಧ ಪೋರ್ಟಲ್‌ಗಳು",
+        gridSub: "ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ ೯ ಪ್ರತ್ಯೇಕ ಪೋರ್ಟಲ್‌ಗಳು",
         saved: "ಉಳಿಸಲಾದ ಹಬ್",
         blackTheme: "ಬ್ಲ್ಯಾಕ್",
         whiteTheme: "ವೈಟ್"
@@ -400,7 +442,7 @@
         searchBtn: "खोजें",
         trending: "ट्रेंडिंग:",
         gridTitle: "श्रेणियाँ और पोर्टल",
-        gridSub: "एक ही प्लेटफ़ॉर्म में समर्पित पोर्टल",
+        gridSub: "एक ही प्लेटफ़ॉर्म में 9 समर्पित पोर्टल",
         saved: "सेव किया गया",
         blackTheme: "ब्लैक",
         whiteTheme: "व्हाइट"
@@ -410,11 +452,11 @@
         searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Rameshwaram Cafe, Moto g57)...",
         searchBtn: "శోధించండి",
         trending: "ట్రెండింగ్:",
-        gridTitle: "వర్గాలు & పోర్టల్‌లు",
-        gridSub: "ఒకే ప్లాట్‌ఫారమ్‌లో ప్రత్యేక పోర్టల్‌లు",
+        gridTitle: "ವರ್ಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
+        gridSub: "ಒకే ಪ್ಲಾಟ್‌ಫಾರಮ್‌ನಲ್ಲಿ ೯ ಪೋರ್ಟಲ್‌ಗಳು",
         saved: "సేవ్ చేసినవి",
-        blackTheme: "బ్లాక్",
-        whiteTheme: "వైట్"
+        blackTheme: "ಬ್ಲಾಕ್",
+        whiteTheme: "ವೈಟ್"
       },
       ta: {
         tagline: "ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.",
@@ -422,7 +464,7 @@
         searchBtn: "தேடு",
         trending: "பிரபலமானவை:",
         gridTitle: "பிரிவுகள் மற்றும் போர்ட்டல்கள்",
-        gridSub: "ஒரே தளத்தில் பிரத்யேக போர்ட்டல்கள்",
+        gridSub: "ஒரே தளத்தில் 9 பிரத்யேக போர்ட்டல்கள்",
         saved: "சேமிக்கப்பட்டவை",
         blackTheme: "பிளாக்",
         whiteTheme: "வைட்"
@@ -433,7 +475,7 @@
         searchBtn: "തിരയുക",
         trending: "ട്രെൻഡിംഗ്:",
         gridTitle: "വിഭാഗങ്ങളും പോർട്ടലുകളും",
-        gridSub: "ഒറ്റ പ്ലാറ്റ്‌ഫോമിൽ പ്രത്യേക പോർട്ടലുകൾ",
+        gridSub: "ഒറ്റ പ്ലാറ്റ്‌ഫോമിൽ 9 പ്രത്യേക പോർട്ടലുകൾ",
         saved: "സേവ് ചെയ്തവ",
         blackTheme: "ബ്ലാക്ക്",
         whiteTheme: "വൈറ്റ്"
@@ -477,6 +519,24 @@
         { id: "steel", en: "🏗️ TMT Steel", kn: "🏗️ TMT ಸ್ಟೀಲ್" },
         { id: "sand", en: "⏳ M-Sand & P-Sand", kn: "⏳ ಎಂ-ಸ್ಯಾಂಡ್" },
         { id: "blocks", en: "🧱 Bricks & Blocks", kn: "🧱 ಇಷ್ಟಿಕೆಗಳು" }
+      ],
+      home_services: [
+        { id: "all", en: "All Services", kn: "ಎಲ್ಲಾ ಸೇವೆಗಳು" },
+        { id: "electrician", en: "⚡ Electrician & Plumber", kn: "⚡ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್" },
+        { id: "appliances", en: "❄️ AC, RO & Appliances", kn: "❄️ AC, RO & ಉಪಕರಣ ರಿಪೇರಿ" },
+        { id: "cleaning", en: "🧹 Deep Cleaning & Painting", kn: "🧹 ಡೀಪ್ ಕ್ಲೀನಿಂಗ್" }
+      ],
+      rentals_pg: [
+        { id: "all", en: "All Rentals & Shifting", kn: "ಎಲ್ಲಾ ಬಾಡಿಗೆ ಆಯ್ಕೆಗಳು" },
+        { id: "houses", en: "🏠 1BHK / 2BHK Houses", kn: "🏠 1BHK / 2BHK ಮನೆಗಳು" },
+        { id: "pg", en: "🛏️ Student & Executive PGs", kn: "🛏️ ವಿದ್ಯಾರ್ಥಿ & ಉದ್ಯೋಗಿ PG" },
+        { id: "packers", en: "🚚 Packers & Movers", kn: "🚚 ಪ್ಯಾಕರ್ಸ್ & ಮೂವರ್ಸ್" }
+      ],
+      groceries: [
+        { id: "all", en: "All Groceries", kn: "ಎಲ್ಲಾ ದಿನಸಿ" },
+        { id: "produce", en: "🥦 Fruits & Vegetables", kn: "🥦 ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ" },
+        { id: "dairy", en: "🥛 Milk & Daily Essentials", kn: "🥛 ಹಾಲು & ದಿನನಿತ್ಯದ ವಸ್ತುಗಳು" },
+        { id: "staples", en: "🌾 Monthly Rice & Staples", kn: "🌾 ಮಾಸಿಕ ಅಕ್ಕಿ & ದಿನಸಿ" }
       ]
     };
 
@@ -708,22 +768,6 @@
           { dealer: "Flipkart Deals", price: "₹8,499", eta: "2 Days", note: "Standard listing price", isBest: false }
         ]
       },
-      {
-        id: "elec_4",
-        category: "electronics",
-        subType: "smartphones",
-        title: "Samsung Galaxy S24 FE 5G (8GB / 256GB)",
-        priceText: "₹39,999",
-        source: "Flipkart vs. Amazon vs. Samsung SmartCafe Bengaluru",
-        badge: "★ AI PICK: Nearby Store",
-        aiSuggestion: "AI PICK SUGGESTION: Nearby Samsung SmartCafe includes free 25W adapter + ₹3,000 upgrade bonus.",
-        analysis: "Galaxy AI • 50MP OIS triple camera • 7 yrs OS updates",
-        quotes: [
-          { dealer: "Samsung SmartCafe Bengaluru", price: "₹39,999", eta: "Instant Pickup", note: "BEST VALUE: Free 25W charger + upgrade bonus", isBest: true },
-          { dealer: "Flipkart Deals", price: "₹40,999", eta: "Tomorrow", note: "Online bank discount", isBest: false },
-          { dealer: "Amazon India", price: "₹41,499", eta: "2 Days", note: "Standard seller warranty", isBest: false }
-        ]
-      },
 
       // --- 4. BIKES, CARS & VEHICLES ---
       {
@@ -753,23 +797,7 @@
         analysis: "Avg service ₹880/interval • 62 kmpl • Digital TFT console",
         quotes: [
           { dealer: "Sri Sai TVS Yelahanka", price: "₹1,11,400", eta: "Immediate", note: "BEST VALUE: Zero handling charge + free accessories", isBest: true },
-          { dealer: "Indiranagar TVS Hub", price: "₹1,13,600", eta: "2 Days", note: "Includes Zero-Dep + RTI cover", isBest: false },
-          { dealer: "Electronic City Motors", price: "₹1,14,200", eta: "3 Days", note: "Low EMI @ 7.99% p.a.", isBest: false }
-        ]
-      },
-      {
-        id: "veh_3",
-        category: "vehicles",
-        subType: "bikes",
-        title: "Hero Splendor+ XTEC / HF Deluxe (High-Mileage Commuter)",
-        priceText: "₹91,800",
-        source: "Verified Showroom • Bengaluru On-Road • Low Maintenance",
-        badge: "★ AI PICK: Popular Hero Rajajinagar",
-        aiSuggestion: "AI PICK SUGGESTION: Best daily city & commercial commuter pick at ₹91,800 on-road with 5-yr warranty.",
-        analysis: "Avg service ₹650/interval • 70+ kmpl • i3S start-stop tech",
-        quotes: [
-          { dealer: "Popular Hero Rajajinagar", price: "₹91,800", eta: "Immediate", note: "BEST VALUE: Lowest KA-02 on-road quote", isBest: true },
-          { dealer: "HSR Hero Motors", price: "₹93,100", eta: "2 Days", note: "Same-day RTO registration", isBest: false }
+          { dealer: "Indiranagar TVS Hub", price: "₹1,13,600", eta: "2 Days", note: "Includes Zero-Dep + RTI cover", isBest: false }
         ]
       },
       {
@@ -817,23 +845,7 @@
         analysis: "60-min express dispatch • Digital TDS meter check at gate",
         quotes: [
           { dealer: "Direct Tanker Hub", price: "₹850 / load", eta: "60 Mins", note: "BEST VALUE: Includes 100 ft pipe + TDS check", isBest: true },
-          { dealer: "Whitefield Water Supply", price: "₹950 / load", eta: "90 Mins", note: "24x7 night emergency dispatch", isBest: false },
-          { dealer: "Broker Aggregator", price: "₹1,100 / load", eta: "120 Mins", note: "Includes ₹150 agent commission", isBest: false }
-        ]
-      },
-      {
-        id: "water_3",
-        category: "water",
-        subType: "tankers",
-        title: "12,000 Litres Commercial / Apartment Mega Tanker",
-        priceText: "₹1,450 / load",
-        source: "Gated Communities • Hostels • Construction Curing",
-        badge: "★ AI PICK: Peenya Fleet",
-        aiSuggestion: "AI PICK SUGGESTION: Best per-litre rate at ₹1,450 for 12,000L bulk sump refill.",
-        analysis: "High-pressure motor pump • Monthly GST billing",
-        quotes: [
-          { dealer: "Peenya / Yelahanka Fleet", price: "₹1,450 / load", eta: "Same Day", note: "BEST VALUE: High-pressure pump unload", isBest: true },
-          { dealer: "Electronic City Fleet", price: "₹1,550 / load", eta: "Scheduled Slot", note: "Scheduled twice-weekly slot", isBest: false }
+          { dealer: "Whitefield Water Supply", price: "₹950 / load", eta: "90 Mins", note: "24x7 night emergency dispatch", isBest: false }
         ]
       },
 
@@ -850,8 +862,7 @@
         analysis: "Fresh batch (<15 days) • Free tipper unloading • GST invoice",
         quotes: [
           { dealer: "Peenya Wholesale Yard", price: "₹365 / bag", eta: "Same Day", note: "BEST VALUE: Free unloading within 15 km", isBest: true },
-          { dealer: "Yelahanka Builders Hub", price: "₹378 / bag", eta: "Tomorrow", note: "Same-day dispatch + GST bill", isBest: false },
-          { dealer: "Local Retail Hardware", price: "₹395 / bag", eta: "Instant Pickup", note: "Extra ₹15/bag auto transport", isBest: false }
+          { dealer: "Yelahanka Builders Hub", price: "₹378 / bag", eta: "Tomorrow", note: "Same-day dispatch + GST bill", isBest: false }
         ]
       },
       {
@@ -869,44 +880,106 @@
           { dealer: "Jigani Steel Hub", price: "₹57,400 / ton", eta: "Tomorrow", note: "Cut-and-bend service available", isBest: false }
         ]
       },
+
+      // --- 7. HOME SERVICES & REPAIRS ---
       {
-        id: "const_3",
-        category: "construction",
-        subType: "sand",
-        title: "Double-Washed M-Sand & Plastering P-Sand (10-Wheel Load)",
-        priceText: "₹980 / ton",
-        source: "Quarry Direct Tipper vs. Local Material Supplier",
-        badge: "★ AI PICK: Bidadi Quarry Direct",
-        aiSuggestion: "AI PICK SUGGESTION: Bidadi Quarry Direct saves ₹140/ton with digital weighbridge receipt.",
-        analysis: "Zero silt content • Concrete & plaster grade • Verified tonnage",
+        id: "hs_1",
+        category: "home_services",
+        subType: "appliances",
+        title: "Split / Window AC Foam-Jet Service & Gas Pressure Check",
+        priceText: "₹499",
+        source: "Urban Company vs. NoBroker vs. Verified Local Technician",
+        badge: "★ AI PICK: Verified Local Pro",
+        aiSuggestion: "AI PICK SUGGESTION: Includes fixed spare-part rate card + 30-day rework warranty at ₹499.",
+        analysis: "Eco foam-jet cleaning • 30-day rework warranty • Verified ID tech",
         quotes: [
-          { dealer: "Bidadi Quarry Direct", price: "₹980 / ton", eta: "Same Day", note: "BEST VALUE: Verified weighbridge slip", isBest: true },
-          { dealer: "Kanakapura Road Depot", price: "₹1,060 / ton", eta: "Tomorrow", note: "Same-day tipper delivery", isBest: false }
+          { dealer: "Verified Local Pro (30-Day Warranty)", price: "₹499", eta: "Same Day Slot", note: "BEST VALUE: Fixed rate card + 30-day rework guarantee", isBest: "true"},
+          { dealer: "NoBroker Home Services", price: "₹649", eta: "Scheduled Slot", note: "Includes inspection charge", isBest: "false"},
+          { dealer: "Urban Company", price: "₹799", eta: "Standard Slot", note: "Base service fee + spares extra", isBest: "false"}
         ]
       },
       {
-        id: "const_4",
-        category: "construction",
-        subType: "blocks",
-        title: "6-Inch Solid Concrete Blocks & Kajaria Vitrified Tiles",
-        priceText: "₹42 / block",
-        source: "Factory Direct Pallet vs. Showroom Retail",
-        badge: "★ AI PICK: Factory Direct Yard",
-        aiSuggestion: "AI PICK SUGGESTION: Factory direct rate at ₹42/block saves 18% on compound & wall masonry.",
-        analysis: "High compressive strength • Breakage-free pallet delivery",
+        id: "hs_2",
+        category: "home_services",
+        subType: "electrician",
+        title: "Electrician, Plumber & Inverter / UPS Setup (Doorstep Visit)",
+        priceText: "₹199",
+        source: "Transparent Labor + Part Breakdown • Zero Hidden Visit Fee",
+        badge: "★ AI PICK: 60-Min Doorstep Visit",
+        aiSuggestion: "AI PICK SUGGESTION: Flat ₹199 inspection fee waived if major work is booked.",
+        analysis: "60-min SLA dispatch • Uniformed technician • Safety certified",
         quotes: [
-          { dealer: "Factory Direct Yard", price: "₹42 / block", eta: "Same Day", note: "BEST VALUE: Direct lorry unload at site", isBest: true },
-          { dealer: "Local Building Store", price: "₹51 / block", eta: "Instant Pickup", note: "Retail per-piece rate", isBest: false }
+          { dealer: "I WANT Verified Technician", price: "₹199", eta: "60 Mins", note: "BEST VALUE: Visit fee waived if work booked", isBest: "true"},
+          { dealer: "Urban Company", price: "₹299", eta: "Scheduled Slot", note: "Standard visitation charge", isBest: "false"}
+        ]
+      },
+
+      // --- 8. RENTAL HOUSES, PGS & PACKERS ---
+      {
+        id: "rp_1",
+        category: "rentals_pg",
+        subType: "houses",
+        title: "2BHK Semi-Furnished Independent Floor (Yelahanka / HSR Layout)",
+        priceText: "₹18,500/mo",
+        source: "Direct Owner vs. NoBroker vs. Local Broker (Zero Brokerage)",
+        badge: "★ AI PICK: Direct Owner (0 Brokerage)",
+        aiSuggestion: "AI PICK SUGGESTION: Direct owner contact saves 1 month rent (₹18,500) in broker commission.",
+        analysis: "Zero Brokerage • Cauvery Water + Borewell • Deposit 3 Months",
+        quotes: [
+          { dealer: "Direct Owner Listing", price: "₹18,500/mo", eta: "Immediate Move-In", note: "BEST VALUE: Zero brokerage fee", isBest: "true"},
+          { dealer: "NoBroker Paid Plan", price: "₹18,500/mo", eta: "Instant Contact", note: "Includes ₹999 plan fee", isBest: "false"},
+          { dealer: "Local Real Estate Broker", price: "₹18,500/mo", eta: "On-Site Visit", note: "Requires 1 month rent commission (₹18,500)", isBest: "false"}
+        ]
+      },
+      {
+        id: "rp_3",
+        category: "rentals_pg",
+        subType: "packers",
+        title: "Within-City 1BHK / 2BHK House Shifting (Tata Ace + 2 Helpers)",
+        priceText: "₹2,850",
+        source: "Porter vs. NoBroker Packers vs. Local Tempo",
+        badge: "★ AI PICK: Porter / Direct Mini-Truck",
+        aiSuggestion: "AI PICK SUGGESTION: Porter + 2 helpers gives lowest all-inclusive shifting quote at ₹2,850.",
+        analysis: "GPS tracked vehicle • Includes loading & unloading • Bubble wrap optional",
+        quotes: [
+          { dealer: "Porter Mini-Truck + 2 Helpers", price: "₹2,850", eta: "Same Day Slot", note: "BEST VALUE: All-inclusive city shifting rate", isBest: "true"},
+          { dealer: "NoBroker Packers & Movers", price: "₹3,690", eta: "Scheduled Slot", note: "Includes premium packing", isBest: "false"}
+        ]
+      },
+
+      // --- 9. GROCERIES & QUICK COMMERCE ---
+      {
+        id: "gr_1",
+        category: "groceries",
+        subType: "staples",
+        title: "25 kg Sona Masoori Steam Rice + 5L Sunflower Oil + Dal Combo",
+        priceText: "₹2,180",
+        source: "BigBasket vs. Blinkit vs. Zepto vs. Swiggy Instamart",
+        badge: "★ AI PICK: BigBasket / Wholesale",
+        aiSuggestion: "AI PICK SUGGESTION: BigBasket bulk staple slot saves ₹245 over 10-minute quick apps.",
+        analysis: "Free delivery on bulk cart • Verified quality grain • Doorstep drop",
+        quotes: [
+          { dealer: "BigBasket / Local Kirana", price: "₹2,180", eta: "Tomorrow Morning", note: "BEST VALUE: Zero small-cart fee & bulk price", isBest: "true"},
+          { dealer: "Zepto SuperSaver", price: "₹2,340", eta: "10 Mins", note: "Includes ₹15 handling fee", isBest: "false"},
+          { dealer: "Swiggy Instamart", price: "₹2,425", eta: "12 Mins", note: "Includes surge & small cart fee", isBest: "false"}
+        ]
+      },
+      {
+        id: "gr_2",
+        category: "groceries",
+        subType: "dairy",
+        title: "Daily Morning Nandini Milk, Curd, Bread & Eggs Basket",
+        priceText: "₹195",
+        source: "Zero Handling Fee Comparison • 7 AM Morning Delivery",
+        badge: "★ AI PICK: Zepto / Subscription",
+        aiSuggestion: "AI PICK SUGGESTION: Zero delivery & handling fee at ₹195 total basket.",
+        analysis: "Fresh daily batch • Guaranteed 7 AM doorstep delivery",
+        quotes: [
+          { dealer: "Morning Subscription / Kirana", price: "₹195", eta: "7:00 AM Daily", note: "BEST VALUE: Zero small-cart fee", isBest: "true"},
+          { dealer: "Zepto Quick", price: "₹214", eta: "10 Mins", note: "Includes surge & handling", isBest: "false"}
         ]
       }
     ];
-
-    let currentLang = 'en';
-    let isDarkTheme = true;
-    let savedHub = { carts: [], items: [], alerts: [], asked: [] };
-    let backendQueue = [];
-    let activeCategory = 'travels';
-    let activeSubTab = 'all';
 
     document.addEventListener('DOMContentLoaded', () => {
       renderPortals();
@@ -981,7 +1054,7 @@
     }
 
     function renderPortals() {
-      const keys = ['travels', 'food', 'electronics', 'vehicles', 'water', 'construction'];
+      const keys = ['travels', 'food', 'electronics', 'vehicles', 'water', 'construction', 'home_services', 'rentals_pg', 'groceries'];
       keys.forEach(k => {
         const el = document.getElementById(`portal-card-${k}`);
         if (!el) return;
