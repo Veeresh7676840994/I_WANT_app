@@ -1,378 +1,1213 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>I WANT • ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+              700: '#B45309'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #0b0b0c;
-      --surface: #141416;
-      --elevated: #1c1c20;
-      --border: #2a2a30;
-      --text: #f5f5f7;
-      --muted: #9ca3af;
-      --gold: #eab308;
-      --gold-fg: #0b0b0c;
-      --green: #22c55e;
-    }
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --elevated: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --gold: #b45309;
-      --gold-fg: #ffffff;
-      --green: #15803d;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); transition: 0.2s; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .gold-glow { box-shadow: 0 0 15px rgba(234, 179, 8, 0.25); }
+    .gold-gradient { background: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #EAB30840; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #EAB308; }
 
-    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; }
-    .logo-badge { background: var(--gold); color: var(--gold-fg); font-weight: 800; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; }
-    .logo h1 { color: var(--gold); font-size: 1.55rem; }
-    .sub-tag { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    /* Light mode vs Dark mode theme overrides */
+    html.dark body { background-color: #0B0B0C; color: #F4F4F5; }
+    html.dark .app-card { background-color: #151517; border-color: #27272A; color: #F4F4F5; }
+    html.dark .app-header { background-color: rgba(11, 11, 12, 0.9); border-color: #27272A; }
+    html.dark .app-input { background-color: rgba(24, 24, 27, 0.9); color: #FFFFFF; border-color: rgba(234, 179, 8, 0.5); }
 
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .pill.active, .pill:hover { border-color: var(--gold); }
-    .pill.active { background: var(--gold); color: var(--gold-fg); }
-
-    /* Search Box with Mic & Camera */
-    .search-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 22px; }
-    .search-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input { flex: 1; min-width: 210px; background: var(--elevated); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; outline: none; }
-    .search-input:focus { border-color: var(--gold); }
-    .media-btn { background: var(--elevated); color: var(--gold); border: 1px solid var(--border); border-radius: 12px; width: 44px; height: 44px; font-size: 1.15rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .media-btn:hover { border-color: var(--gold); }
-    .btn-gold { background: var(--gold); color: var(--gold-fg); border: none; border-radius: 12px; padding: 12px 20px; font-weight: 800; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
-    #mediaStatus { color: var(--gold); font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
-
-    /* 6 Explore Portals */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .sec-head h2 { font-size: 1.08rem; color: var(--gold); }
-    .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .portal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: 0.15s; }
-    .portal-card:hover, .portal-card.selected { border-color: var(--gold); background: var(--elevated); }
-    .portal-icon { font-size: 1.5rem; background: rgba(234,179,8,0.14); padding: 8px; border-radius: 10px; }
-    .portal-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
-    .portal-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
-
-    /* Separate Sub-Category Tabs */
-    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .sub-tab { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .sub-tab.active { background: var(--gold); color: var(--gold-fg); border-color: var(--gold); }
-
-    /* Offer Cards */
-    .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
-    .offer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .offer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .ai-badge { background: rgba(234,179,8,0.15); color: var(--gold); font-size: 0.74rem; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
-    .price { color: var(--green); font-weight: 800; font-size: 1rem; white-space: nowrap; }
-    .offer-title { font-weight: 800; font-size: 1rem; margin-top: 4px; }
-    .offer-sub { color: var(--muted); font-size: 0.82rem; }
-    .ai-tip { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.3); color: var(--gold); border-radius: 10px; padding: 9px 11px; font-size: 0.79rem; line-height: 1.38; }
-    .card-btns { display: flex; gap: 8px; margin-top: 4px; }
-    .card-btns button { flex: 1; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .btn-save { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-save.saved { border-color: var(--green); color: var(--green); }
-
-    /* Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
-    .modal-bg.open { display: flex; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 600px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
-    .comp-row { background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .comp-row.best { border-color: var(--gold); }
+    html:not(.dark) body { background-color: #F8F9FA; color: #18181B; }
+    html:not(.dark) .app-card { background-color: #FFFFFF; border-color: #E4E4E7; color: #18181B; }
+    html:not(.dark) .app-header { background-color: rgba(248, 249, 250, 0.95); border-color: #E4E4E7; }
+    html:not(.dark) .app-input { background-color: #FFFFFF; color: #18181B; border-color: #B45309; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <div class="logo">
-          <h1>I WANT</h1>
-          <span class="logo-badge">WEB</span>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BAR & CONTROLS -->
+  <header class="app-header sticky top-0 z-40 backdrop-blur-md border-b transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo & Tagline -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToHome()">
+        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-black font-extrabold text-xl shadow-md">
+          <i class="fa-solid fa-magnifying-glass"></i>
         </div>
-        <div class="sub-tag" id="tagline">ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.</div>
+        <div>
+          <h1 class="text-2xl font-black tracking-wider text-gold-500 flex items-center gap-2">
+            I WANT
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-gold-500">WEB</span>
+          </h1>
+          <p class="text-[11px] opacity-75 font-medium tracking-wide uppercase" id="tagline-text">
+            ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.
+          </p>
+        </div>
       </div>
-      <div class="controls">
-        <button class="pill" id="themeBtn" onclick="toggleTheme()">☀️ White & Gold</button>
-        <button class="pill active" id="enBtn" onclick="setLang('en')">EN • English</button>
-        <button class="pill" id="knBtn" onclick="setLang('kn')">ಕನ್ನಡ</button>
-        <button class="pill" id="savedPill" onclick="openSavedModal()">🔖 Saved (0)</button>
+
+      <!-- Quick Switch Bar (Theme & Language) -->
+      <div class="flex items-center space-x-3">
+        <!-- Theme Toggle -->
+        <button id="theme-btn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-500 hover:bg-gold-500/20 text-xs font-bold flex items-center space-x-2 transition">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+          <span id="theme-label">Black</span>
+        </button>
+
+        <!-- Multi-Language Switcher -->
+        <div class="relative">
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-500 font-bold text-xs focus:outline-none cursor-pointer">
+            <option value="en" class="bg-zinc-900 text-white">EN • English</option>
+            <option value="kn" class="bg-zinc-900 text-white">KN • ಕನ್ನಡ</option>
+            <option value="hi" class="bg-zinc-900 text-white">HI • हिंदी</option>
+            <option value="te" class="bg-zinc-900 text-white">TE • తెలుగు</option>
+            <option value="ta" class="bg-zinc-900 text-white">TA • தமிழ்</option>
+            <option value="ml" class="bg-zinc-900 text-white">ML • മലയാളം</option>
+          </select>
+        </div>
+
+        <!-- Saved Drawer Toggle Button -->
+        <button onclick="openDrawer('saved-drawer')" class="relative px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-xs font-bold flex items-center space-x-2 transition">
+          <i class="fa-solid fa-bookmark"></i>
+          <span id="saved-btn-label">Saved Hub</span>
+          <span id="saved-count" class="bg-emerald-500 text-black rounded-full px-1.5 py-0.2 text-[10px] font-black">0</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- Search Bar with Mic & Camera -->
-    <div class="search-card">
-      <div class="search-row">
-        <input id="searchInput" class="search-input" type="text"
-          placeholder="Ask AI what you want (e.g. Ola vs Uber, Goa Resort, Cement, SP 125)..."
-          oninput="renderOffers()" />
-        <button type="button" class="media-btn" title="Voice Search" onclick="startVoiceSearch()">🎤</button>
-        <button type="button" class="media-btn" title="Camera / Photo Search" onclick="document.getElementById('camInput').click()">📷</button>
-        <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamSearch(event)" />
-        <button type="button" class="btn-gold" onclick="renderOffers()">Search →</button>
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+    <!-- SEARCH & AI PROMPT SECTION (WITH VOICE 🎤 & CAMERA 📷 BUTTONS) -->
+    <section class="space-y-4">
+      <div class="relative max-w-3xl mx-auto">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-500">
+          <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        </div>
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57, TVS Raider, AquaPure)..." class="app-input w-full pl-12 pr-44 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
+
+        <!-- Action Control Buttons Inside Search Bar -->
+        <div class="absolute right-2 top-2 bottom-2 flex items-center space-x-1.5">
+          <!-- 🎤 Voice Search Button -->
+          <button type="button" id="mic-btn" onclick="startVoiceSearch()" title="Voice Search" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-gold-500 hover:bg-amber-500/30 flex items-center justify-center text-sm transition font-bold">
+            🎤
+          </button>
+
+          <!-- 📷 Camera Search Button -->
+          <button type="button" id="cam-btn" onclick="document.getElementById('cameraInput').click()" title="Search by Photo" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-gold-500 hover:bg-amber-500/30 flex items-center justify-center text-sm transition font-bold">
+            📷
+          </button>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleCameraSearch(event)" />
+
+          <!-- Search Button -->
+          <button onclick="executeSearchTrigger()" class="px-4 py-2 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1 h-9">
+            <span id="search-btn-text">Search</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
-      <div id="mediaStatus"></div>
+
+      <!-- Media Search Status Toast -->
+      <div id="media-search-status" class="text-center text-xs font-bold text-gold-500 min-h-[18px]"></div>
+
+      <!-- Quick Search Chips -->
+      <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
+        <span class="opacity-75 font-bold uppercase text-[10px] tracking-wider" id="trending-label">Trending:</span>
+        <button onclick="setSearch('Rameshwaram Cafe')" class="px-2.5 py-1 rounded-lg app-card border hover:border-gold-500 transition">Rameshwaram Cafe</button>
+        <button onclick="setSearch('Moto g57 5G')" class="px-2.5 py-1 rounded-lg app-card border hover:border-gold-500 transition">Moto g57 5G</button>
+        <button onclick="setSearch('TVS Raider 125')" class="px-2.5 py-1 rounded-lg app-card border hover:border-gold-500 transition">TVS Raider 125</button>
+        <button onclick="setSearch('AquaPure 20L')" class="px-2.5 py-1 rounded-lg app-card border hover:border-gold-500 transition">AquaPure 20L Water</button>
+        <button onclick="setSearch('UltraTech Cement')" class="px-2.5 py-1 rounded-lg app-card border hover:border-gold-500 transition">UltraTech Cement</button>
+      </div>
+    </section>
+
+    <!-- SYMMETRICAL EXPLORE CATEGORIES GRID -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold tracking-wide flex items-center gap-2" id="grid-title">
+          <i class="fa-solid fa-grip-vertical text-gold-500"></i>
+          Explore Category Portals
+        </h2>
+        <span class="text-xs opacity-75 font-medium" id="grid-sub">Dedicated Portals inside One Platform</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="categories-grid">
+        <!-- 1. Travels, Flights & Stays -->
+        <div onclick="selectCategory('travels')" id="portal-card-travels" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-1-title">Travels, Cabs, Flights & Stays</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-1-desc">Ola/Uber/Rapido Cabs • Beach Hotels • Buses • Flights • Trains</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Fare & Stay Comparison</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Food Delivery App Portal -->
+        <div onclick="selectCategory('food')" id="portal-card-food" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-2-title">Food Delivery App Portal</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-2-desc">Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant Rates</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Best Rate: Direct / Ownly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Smartphones & Electronics -->
+        <div onclick="selectCategory('electronics')" id="portal-card-electronics" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-3-title">Smartphones, Laptops & Electronics</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-3-desc">Flipkart vs. Amazon vs. Nearby Stores Best Value Matrix</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">AI Best Value Suggestion</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Bikes, Cars & Vehicles -->
+        <div onclick="selectCategory('vehicles')" id="portal-card-vehicles" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-4-title">Bikes, Cars & Vehicles</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-4-desc">Multi-Dealer Showroom On-Road Quotes, RTO, Insurance & EMI</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">KA-01 to KA-61 RTO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Water Delivery App -->
+        <div onclick="selectCategory('water')" id="portal-card-water" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-faucet-drip"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-5-title">Water Delivery App</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-5-desc">20L RO Cans, 6,000L / 12,000L Tankers, TDS 65 ppm Check</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-500 border border-sky-500/20">Daily Morning 7 AM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Construction Materials -->
+        <div onclick="selectCategory('construction')" id="portal-card-construction" class="category-card app-card p-5 rounded-2xl border hover:border-gold-500 transition cursor-pointer flex items-start space-x-4 shadow-md group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-gold-500 text-xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-trowel-bricks"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm group-hover:text-gold-500 transition" id="cat-6-title">Construction Materials</h3>
+            <p class="text-xs opacity-75 mt-1 line-clamp-2" id="cat-6-desc">Cement, Steel (TMT), M-Sand, P-Sand, Bricks & Tiles</p>
+            <div class="mt-2 flex flex-wrap gap-1">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/20">Peenya Yard Direct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PORTAL SUB-TAB BAR CONTAINER -->
+    <section id="subtabs-section" class="space-y-2">
+      <div class="app-card p-3 rounded-2xl border flex items-center space-x-2 overflow-x-auto shadow-md" id="subtabs-container"></div>
+    </section>
+
+    <!-- ACTIVE FEED & LISTINGS -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-bold flex items-center gap-2 text-gold-500" id="feed-heading">
+          <i class="fa-solid fa-list-check"></i>
+          <span id="active-cat-name">All Marketplace Options</span>
+        </h3>
+        <span class="text-xs opacity-75" id="item-count-text">Showing verified offers</span>
+      </div>
+
+      <!-- Listing Cards Feed Container -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="listings-container"></div>
+    </section>
+
+    <!-- REPORTS & BACKEND DELETION FOOTER SECTION -->
+    <section class="mt-12 pt-8 border-t grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
+          <i class="fa-solid fa-file-invoice flex-none"></i> Enquiries & Reports
+        </h4>
+        <p class="text-xs opacity-75">Export side-by-side cab breakdowns (Ola vs Uber vs Rapido), beachfront hotel matrix (Booking.com vs Agoda vs Direct), and airline ticket comparisons.</p>
+        <button onclick="exportReportPDF()" class="text-xs font-bold text-gold-500 hover:underline flex items-center gap-1">
+          <span>Export Reports PDF</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-gold-500 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved"></i> Ownership Vault Compliance
+        </h4>
+        <p class="text-xs opacity-75">Offline compliance tracker for PUCC expiry, zero-dep insurance renewal, 15-year RC fitness & FASTag status.</p>
+        <button onclick="openDrawer('vault-drawer')" class="text-xs font-bold text-emerald-500 hover:underline flex items-center gap-1">
+          <span>Open Vault Checklist</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <div class="app-card p-5 rounded-2xl border space-y-3">
+        <h4 class="font-bold text-sm text-rose-500 flex items-center gap-2">
+          <i class="fa-solid fa-user-xmark"></i> Personal Info Deletion (Backend Saved)
+        </h4>
+        <p class="text-xs opacity-75">Request complete personal info deletion. Saved and queued in backend database for Google Play Data Safety compliance.</p>
+        <button onclick="openDrawer('deletion-drawer')" class="text-xs font-bold text-rose-500 hover:underline flex items-center gap-1">
+          <span>Delete Personal Info</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 border-t py-6 text-center text-xs opacity-75">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p id="copyright-text">© 2026 I WANT Platform. All rights reserved. Independent Citizen Utility.</p>
+      <p class="opacity-60">Disclaimer: I WANT is an independent comparison utility and is not affiliated with Ola, Uber, Rapido, Booking.com, redBus, or IRCTC.</p>
     </div>
+  </footer>
 
-    <!-- 6 Category Portals -->
-    <div class="sec-head">
-      <h2 id="portalHeading">Explore Category Portals</h2>
-      <span style="color:var(--muted); font-size:0.8rem;" id="countLabel"></span>
+  <!-- MODAL: MULTI-DEALER QUOTE COMPARISON MATRIX -->
+  <div id="quote-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="app-card border rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-gold-500 flex items-center gap-2" id="quote-modal-title">
+            <i class="fa-solid fa-scale-balanced"></i> Quote Comparison Matrix
+          </h3>
+          <p class="text-xs opacity-75 mt-0.5">Side-by-side platform & vendor prices for exact specification</p>
+        </div>
+        <button onclick="closeModal('quote-modal')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto flex-1" id="quote-modal-body"></div>
+      <div class="p-4 border-t flex justify-end">
+        <button onclick="closeModal('quote-modal')" class="px-5 py-2 rounded-xl gold-gradient text-black font-bold text-xs">Close</button>
+      </div>
     </div>
-    <div class="portal-grid" id="portalGrid"></div>
-
-    <!-- Separate Sub-Tabs inside selected category -->
-    <div class="sub-tabs" id="subTabs"></div>
-
-    <!-- Filtered Offers -->
-    <div class="offers-grid" id="offersGrid"></div>
   </div>
 
-  <!-- Comparison Modal -->
-  <div class="modal-bg" id="compModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="modalTitle">Compare Prices</h3>
-        <button class="pill" onclick="document.getElementById('compModal').classList.remove('open')">✕</button>
+  <!-- DRAWER: SAVED HUB -->
+  <div id="saved-drawer" class="fixed inset-y-0 right-0 w-full max-w-md app-card border-l z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-bold text-lg text-emerald-500 flex items-center gap-2">
+        <i class="fa-solid fa-bookmark"></i> Saved Hub & Quotations
+      </h3>
+      <button onclick="closeDrawer('saved-drawer')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
+    </div>
+
+    <div class="grid grid-cols-4 border-b text-center text-xs font-bold opacity-75">
+      <button onclick="switchSavedTab('carts')" id="tab-btn-carts" class="py-3 text-gold-500 border-b-2 border-gold-500">Carts</button>
+      <button onclick="switchSavedTab('items')" id="tab-btn-items" class="py-3 hover:text-gold-500">Saved</button>
+      <button onclick="switchSavedTab('alerts')" id="tab-btn-alerts" class="py-3 hover:text-gold-500">Alerts</button>
+      <button onclick="switchSavedTab('ask')" id="tab-btn-ask" class="py-3 hover:text-gold-500">Ask Quote</button>
+    </div>
+
+    <div class="p-5 flex-1 overflow-y-auto space-y-3" id="saved-drawer-body"></div>
+  </div>
+
+  <!-- DRAWER: PERSONAL DATA DELETION -->
+  <div id="deletion-drawer" class="fixed inset-y-0 right-0 w-full max-w-md app-card border-l z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-bold text-lg text-rose-500 flex items-center gap-2">
+        <i class="fa-solid fa-user-xmark"></i> Personal Info Deletion
+      </h3>
+      <button onclick="closeDrawer('deletion-drawer')" class="opacity-75 hover:opacity-100 p-2 text-lg">✕</button>
+    </div>
+    <div class="p-5 flex-1 overflow-y-auto space-y-4">
+      <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-500">
+        Personal info deletion requests are logged and saved in the backend database queue immediately.
       </div>
-      <div id="modalBody"></div>
+      <form onsubmit="submitBackendDeletion(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-bold">User Phone / Email</label>
+          <input type="text" id="del-user-input" required placeholder="Enter registered phone or email..." class="app-input w-full mt-1 p-3 rounded-xl border text-xs focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition">
+          Delete & Save Request in Backend
+        </button>
+      </form>
+      <div class="pt-4 border-t">
+        <div class="text-xs font-bold opacity-75 mb-2">Backend Deletion Log Queue</div>
+        <div id="backend-log-list" class="space-y-2 text-[11px] font-mono">
+          <div class="p-2 rounded border app-card">No deletion logs queued yet.</div>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
-    let lang = 'en';
-    let activePortal = 'travels';
-    let activeSub = 'all';
-    let savedIds = new Set();
-
-    const PORTALS = [
-      { id: 'travels', icon: '✈️', en: 'Travels, Cabs, Flights & Stays', kn: 'ಟ್ರಾವೆಲ್ಸ್, ಕ್ಯಾಬ್, ಫ್ಲೈಟ್ & ಸ್ಟೇಗಳು', descEn: 'Separate tabs for Cabs, Stays, Flights, Buses & Trains', descKn: 'ಕ್ಯಾಬ್, ಸ್ಟೇ, ಫ್ಲೈಟ್, ಬಸ್ & ರೈಲು ಪ್ರತ್ಯೇಕ ಆಯ್ಕೆಗಳು' },
-      { id: 'food', icon: '🍴', en: 'Food Delivery App Portal', kn: 'ಫುಡ್ ಡೆಲಿವರಿ ಪೋರ್ಟಲ್', descEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant', descKn: 'ಸ್ವಿಗ್ಗಿ vs ಜೊಮ್ಯಾಟೊ vs ನೇರ ರೆಸ್ಟೋರೆಂಟ್ ದರ' },
-      { id: 'electronics', icon: '📱', en: 'Smartphones, Laptops & Electronics', kn: 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್, ಲ್ಯಾಪ್‌ಟಾಪ್ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್', descEn: 'Flipkart vs. Amazon vs. Nearby Stores Matrix', descKn: 'ಫ್ಲಿಪ್‌ಕಾರ್ಟ್ vs ಅಮೆಜಾನ್ vs ಹತ್ತಿರದ ಸ್ಟೋರ್ ದರ' },
-      { id: 'vehicles', icon: '🏍️', en: 'Bikes, Cars & Vehicles', kn: 'ಬೈಕ್, ಕಾರ್ & ವಾಹನಗಳು', descEn: 'Multi-Dealer On-Road Quotes, KA-01–KA-61 RTO & EMI', descKn: 'ಶೋರೂಮ್ ಆನ್-ರೋಡ್ ದರ, RTO & EMI ಹೋಲಿಕೆ' },
-      { id: 'water', icon: '💧', en: 'Water Delivery App', kn: 'ವಾಟರ್ ಡೆಲಿವರಿ ಆಪ್', descEn: '20L RO Cans & 6,000L / 12,000L Water Tankers', descKn: '20L RO ಕ್ಯಾನ್ ಮತ್ತು 6,000L / 12,000L ಟ್ಯಾಂಕರ್' },
-      { id: 'construction', icon: '🏗️', en: 'Construction Materials', kn: 'ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು', descEn: 'Cement, TMT Steel, M-Sand, P-Sand & Bricks', descKn: 'ಸಿಮೆಂಟ್, TMT ಸ್ಟೀಲ್, ಎಂ-ಸ್ಯಾಂಡ್ & ಇಟ್ಟಿಗೆ' }
-    ];
+    const translations = {
+      en: {
+        tagline: "ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.",
+        searchPlaceholder: "Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57, TVS Raider, AquaPure)...",
+        searchBtn: "Search",
+        trending: "Trending:",
+        gridTitle: "Explore Category Portals",
+        gridSub: "Dedicated Portals inside One Platform",
+        saved: "Saved Hub",
+        blackTheme: "Black",
+        whiteTheme: "White"
+      },
+      kn: {
+        tagline: "ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.",
+        searchPlaceholder: "ನಿಮಗೆ ಬೇಕಾದ್ದನ್ನು AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ರಾಮೇಶ್ವರಂ ಕೆಫೆ, ಮೋಟೋ g57, ಟಿವಿಎಸ್ ರೈಡರ್)...",
+        searchBtn: "ಹುಡುಕಿ",
+        trending: "ಜನಪ್ರಿಯ:",
+        gridTitle: "ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು",
+        gridSub: "ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ ವಿವಿಧ ಪೋರ್ಟಲ್‌ಗಳು",
+        saved: "ಉಳಿಸಲಾದ ಹಬ್",
+        blackTheme: "ಬ್ಲ್ಯಾಕ್",
+        whiteTheme: "ವೈಟ್"
+      },
+      hi: {
+        tagline: "एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।",
+        searchPlaceholder: "AI से पूछें (उदा: Rameshwaram Cafe, Moto g57, TVS Raider)...",
+        searchBtn: "खोजें",
+        trending: "ट्रेंडिंग:",
+        gridTitle: "श्रेणियाँ और पोर्टल",
+        gridSub: "एक ही प्लेटफ़ॉर्म में समर्पित पोर्टल",
+        saved: "सेव किया गया",
+        blackTheme: "ब्लैक",
+        whiteTheme: "व्हाइट"
+      },
+      te: {
+        tagline: "ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.",
+        searchPlaceholder: "మీకు కావలసినది AI ని అడగండి (ఉదా: Rameshwaram Cafe, Moto g57)...",
+        searchBtn: "శోధించండి",
+        trending: "ట్రెండింగ్:",
+        gridTitle: "వర్గాలు & పోర్టల్‌లు",
+        gridSub: "ఒకే ప్లాట్‌ఫారమ్‌లో ప్రత్యేక పోర్టల్‌లు",
+        saved: "సేవ్ చేసినవి",
+        blackTheme: "బ్లాక్",
+        whiteTheme: "వైట్"
+      },
+      ta: {
+        tagline: "ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.",
+        searchPlaceholder: "AI இடம் கேட்கவும் (எ.கா. Rameshwaram Cafe, Moto g57)...",
+        searchBtn: "தேடு",
+        trending: "பிரபலமானவை:",
+        gridTitle: "பிரிவுகள் மற்றும் போர்ட்டல்கள்",
+        gridSub: "ஒரே தளத்தில் பிரத்யேக போர்ட்டல்கள்",
+        saved: "சேமிக்கப்பட்டவை",
+        blackTheme: "பிளாக்",
+        whiteTheme: "வைட்"
+      },
+      ml: {
+        tagline: "ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.",
+        searchPlaceholder: "AI-യോട് ചോദിക്കുക (ഉദാ: Rameshwaram Cafe, Moto g57)...",
+        searchBtn: "തിരയുക",
+        trending: "ട്രെൻഡിംഗ്:",
+        gridTitle: "വിഭാഗങ്ങളും പോർട്ടലുകളും",
+        gridSub: "ഒറ്റ പ്ലാറ്റ്‌ഫോമിൽ പ്രത്യേക പോർട്ടലുകൾ",
+        saved: "സേവ് ചെയ്തവ",
+        blackTheme: "ബ്ലാക്ക്",
+        whiteTheme: "വൈറ്റ്"
+      }
+    };
 
     const SUB_TABS = {
       travels: [
-        { id: 'all', en: 'All Travel', kn: 'ಎಲ್ಲಾ ಪ್ರಯಾಣ' },
-        { id: 'cabs', en: '🚕 Cabs', kn: '🚕 ಕ್ಯಾಬ್‌ಗಳು' },
-        { id: 'stays', en: '🏨 Stays & Hotels', kn: '🏨 ಸ್ಟೇಗಳು' },
-        { id: 'flights', en: '✈️ Flights', kn: '✈️ ಫ್ಲೈಟ್‌ಗಳು' },
-        { id: 'buses', en: '🚌 Buses', kn: '🚌 ಬಸ್‌ಗಳು' },
-        { id: 'trains', en: '🚆 Trains', kn: '🚆 ರೈಲುಗಳು' }
+        { id: "all", en: "All Travel", kn: "ಎಲ್ಲಾ ಪ್ರಯಾಣ" },
+        { id: "cabs", en: "🚕 Cabs", kn: "🚕 ಕ್ಯಾಬ್‌ಗಳು" },
+        { id: "stays", en: "🏨 Stays & Hotels", kn: "🏨 ಸ್ಟೇಗಳು" },
+        { id: "flights", en: "✈️ Flights", kn: "✈️ ಫ್ಲೈಟ್‌ಗಳು" },
+        { id: "buses", en: "🚌 Buses", kn: "🚌 ಬಸ್‌ಗಳು" },
+        { id: "trains", en: "🚆 Trains", kn: "🚆 ರೈಲುಗಳು" }
       ],
       food: [
-        { id: 'all', en: 'All Food', kn: 'ಎಲ್ಲಾ ಆಹಾರ' },
-        { id: 'biryani', en: '🍛 Biryani & Meals', kn: '🍛 ಬಿರಿಯಾನಿ & ಊಟ' },
-        { id: 'tiffin', en: '🥞 South Indian Tiffin', kn: '🥞 ತಿಂಡಿ & ಕಾಫಿ' },
-        { id: 'fastfood', en: '🍔 Burgers & Shawarma', kn: '🍔 ಬರ್ಗರ್ & ಶವರ್ಮಾ' }
+        { id: "all", en: "All Food", kn: "ಎಲ್ಲಾ ಆಹಾರ" },
+        { id: "biryani", en: "🍛 Biryani & Meals", kn: "🍛 ಬಿರಿಯಾನಿ & ಊಟ" },
+        { id: "tiffin", en: "🥞 South Indian Tiffin", kn: "🥞 ತಿಂಡಿ & ಕಾಫಿ" },
+        { id: "fastfood", en: "🍔 Burgers & Fast Food", kn: "🍔 ಬರ್ಗರ್ & ಶವರ್ಮಾ" }
       ],
       electronics: [
-        { id: 'all', en: 'All Gadgets', kn: 'ಎಲ್ಲಾ ಗ್ಯಾಜೆಟ್ಸ್' },
-        { id: 'phones', en: '📱 Smartphones', kn: '📱 ಸ್ಮಾರ್ಟ್‌ಫೋನ್' },
-        { id: 'laptops', en: '💻 Laptops', kn: '💻 ಲ್ಯಾಪ್‌ಟಾಪ್' },
-        { id: 'audio', en: '🎧 Headphones & Audio', kn: '🎧 ಹೆಡ್‌ಫೋನ್' }
+        { id: "all", en: "All Gadgets", kn: "ಎಲ್ಲಾ ಗ್ಯಾಜೆಟ್ಸ್" },
+        { id: "smartphones", en: "📱 Smartphones", kn: "📱 ಸ್ಮಾರ್ಟ್‌ಫೋನ್" },
+        { id: "laptops", en: "💻 Laptops", kn: "💻 ಲ್ಯಾಪ್‌ಟಾಪ್" },
+        { id: "audio", en: "🎧 Headphones & Audio", kn: "🎧 ಹೆಡ್‌ಫೋನ್" }
       ],
       vehicles: [
-        { id: 'all', en: 'All Vehicles', kn: 'ಎಲ್ಲಾ ವಾಹನಗಳು' },
-        { id: 'bikes', en: '🏍️ Bikes & Scooters', kn: '🏍️ ಬೈಕ್ & ಸ್ಕೂಟರ್' },
-        { id: 'cars', en: '🚗 Cars & SUVs', kn: '🚗 ಕಾರ್ & SUV' }
+        { id: "all", en: "All Vehicles", kn: "ಎಲ್ಲಾ ವಾಹನಗಳು" },
+        { id: "bikes", en: "🏍️ Bikes & Scooters", kn: "🏍️ ಬೈಕ್ & ಸ್ಕೂಟರ್" },
+        { id: "cars", en: "🚗 Cars & SUVs", kn: "🚗 ಕಾರ್ & SUV" }
       ],
       water: [
-        { id: 'all', en: 'All Water', kn: 'ಎಲ್ಲಾ ನೀರು' },
-        { id: 'cans', en: '💧 20L RO Cans', kn: '💧 20L RO ಕ್ಯಾನ್' },
-        { id: 'tankers', en: '🚛 Water Tankers', kn: '🚛 ವಾಟರ್ ಟ್ಯಾಂಕರ್' }
+        { id: "all", en: "All Water", kn: "ಎಲ್ಲಾ ನೀರು" },
+        { id: "cans", en: "💧 20L RO Cans", kn: "💧 20L RO ಕ್ಯಾನ್" },
+        { id: "tankers", en: "🚛 Water Tankers", kn: "🚛 ವಾಟರ್ ಟ್ಯಾಂಕರ್" }
       ],
       construction: [
-        { id: 'all', en: 'All Materials', kn: 'ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು' },
-        { id: 'cement', en: '🧱 Cement', kn: '🧱 ಸಿಮೆಂಟ್' },
-        { id: 'steel', en: '🏗️ TMT Steel', kn: '🏗️ TMT ಸ್ಟೀಲ್' },
-        { id: 'sand', en: '⏳ M-Sand & Bricks', kn: '⏳ ಎಂ-ಸ್ಯಾಂಡ್ & ಇಟ್ಟಿಗೆ' }
+        { id: "all", en: "All Materials", kn: "ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು" },
+        { id: "cement", en: "🧱 Cement", kn: "🧱 ಸಿಮೆಂಟ್" },
+        { id: "steel", en: "🏗️ TMT Steel", kn: "🏗️ TMT ಸ್ಟೀಲ್" },
+        { id: "sand", en: "⏳ M-Sand & P-Sand", kn: "⏳ ಎಂ-ಸ್ಯಾಂಡ್" },
+        { id: "blocks", en: "🧱 Bricks & Blocks", kn: "🧱 ಇಷ್ಟಿಕೆಗಳು" }
       ]
     };
 
-    const OFFERS = [
-      // TRAVELS -> CABS, STAYS, FLIGHTS, BUSES, TRAINS
-      { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: 'Koramangala → Kempegowda Airport (42 km)', titleKn: 'ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab', '₹580', true], ['Ola Mini', '₹740', false], ['Uber Go', '₹770', false]] },
-      { id: 't2', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Savaari / Uber Intercity', titleEn: 'Bengaluru → Mysuru Outstation Sedan (Round Trip)', titleKn: 'ಬೆಂಗಳೂರು → ಮೈಸೂರು ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್', subEn: 'Ola Outstation vs. Uber Intercity vs. Local Cab', tip: 'Fixed ₹2,499 all-inclusive toll & driver allowance.', price: '₹2,499', rows: [['Direct Outstation Cab', '₹2,499', true], ['Uber Intercity', '₹2,890', false], ['Ola Outstation', '₹2,950', false]] },
-      { id: 't3', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Direct Resort', titleEn: 'Goa Beachfront Resort • Sea View Room + Breakfast', titleKn: 'ಗೋವಾ ಬೀಚ್ ರೆಸಾರ್ಟ್ • ಸೀ ವ್ಯೂ ರೂಮ್', subEn: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct', tip: 'Direct resort booking saves ₹950 + free early check-in.', price: '₹4,850/night', rows: [['Direct Resort Rate', '₹4,850', true], ['Agoda', '₹5,420', false], ['MakeMyTrip', '₹5,800', false]] },
-      { id: 't4', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Kudle Beach Stay', titleEn: 'Gokarna Om & Kudle Beach Cottage (Under 200m to Shore)', titleKn: 'ಗೋಕರ್ಣ ಕುಡ್ಲೆ ಬೀಚ್ ಕಾಟೇಜ್', subEn: 'Beach-Near Stays • Free Bike Parking', tip: 'Best budget beach-near stay at ₹1,850/night.', price: '₹1,850/night', rows: [['Direct Cottage Booking', '₹1,850', true], ['Goibibo', '₹2,290', false]] },
-      { id: 't5', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo Direct', titleEn: 'Bengaluru (BLR) → Dubai (DXB) Non-Stop Flight', titleKn: 'ಬೆಂಗಳೂರು → ದುಬೈ ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Emirates vs. Skyscanner', tip: 'Save ₹1,800 with HDFC card + 30 kg check-in baggage.', price: '₹12,490', rows: [['IndiGo Direct', '₹12,490', true], ['Skyscanner Partner', '₹13,950', false], ['Emirates', '₹18,900', false]] },
-      { id: 't6', portal: 'travels', sub: 'buses', badge: '★ AI PICK: AbhiBus', titleEn: 'Bengaluru → Hyderabad Volvo Multi-Axle AC Sleeper', titleKn: 'ಬೆಂಗಳೂರು → ಹೈದರಾಬಾದ್ AC ಸ್ಲೀಪರ್ ಬಸ್', subEn: 'AbhiBus vs. redBus vs. KSRTC Airavat', tip: 'Zero service fee on AbhiBus saves ₹180.', price: '₹1,150', rows: [['AbhiBus', '₹1,150', true], ['KSRTC Direct', '₹1,240', false], ['redBus', '₹1,320', false]] },
-      { id: 't7', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: 'Bengaluru → Chennai / Hyderabad Express 2A / 3A Train', titleKn: 'ಬೆಂಗಳೂರು → ಚೆನ್ನೈ / ಹೈದರಾಬಾದ್ ರೈಲು ಟಿಕೆಟ್', subEn: 'IRCTC Direct vs. ConfirmTkt vs. MakeMyTrip', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹1,180', rows: [['IRCTC Official App', '₹1,180', true], ['ConfirmTkt', '₹1,290', false]] },
+    const mockCatalog = [
+      // --- 1. TRAVELS -> CABS, STAYS, FLIGHTS, BUSES, TRAINS ---
+      {
+        id: "tr_cab_1",
+        category: "travels",
+        subType: "cabs",
+        title: "City Ride • Koramangala to Kempegowda International Airport (42 km)",
+        priceText: "₹580",
+        source: "Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison",
+        badge: "★ AI PICK: Rapido Cab (₹580)",
+        aiSuggestion: "AI PICK SUGGESTION: Rapido Cab is the Best Value to Buy at ₹580 (Zero surge fee). Uber Sedan is ₹690 and Ola Prime AC is ₹740 due to 1.3x airport peak surge.",
+        analysis: "Sedan AC Cab • Free toll advice • 4 mins driver ETA",
+        quotes: [
+          { dealer: "Rapido Cab Direct", price: "₹580", eta: "4 Mins Pickup", note: "BEST VALUE: Zero surge rate • Fixed fare", isBest: true },
+          { dealer: "Uber Go / Sedan", price: "₹690", eta: "3 Mins Pickup", note: "Includes 1.2x surge multiplier", isBest: false },
+          { dealer: "Ola Cabs Prime AC", price: "₹740", eta: "5 Mins Pickup", note: "Includes 1.3x peak airport surge", isBest: false }
+        ]
+      },
+      {
+        id: "tr_cab_2",
+        category: "travels",
+        subType: "cabs",
+        title: "Outstation Ride • Bengaluru to Mysuru Sedan (Round Trip)",
+        priceText: "₹2,499",
+        source: "Savaari vs. Uber Intercity vs. Ola Outstation",
+        badge: "★ AI PICK: Savaari / Direct Sedan",
+        aiSuggestion: "AI PICK SUGGESTION: Direct Sedan / Savaari flat rate is ₹2,499 all-inclusive toll & driver allowance.",
+        analysis: "Spacious AC Sedan • Toll & driver allowance included",
+        quotes: [
+          { dealer: "Direct Outstation Cab", price: "₹2,499", eta: "Pickup at Choice", note: "BEST VALUE: All-inclusive toll & driver allowance", isBest: true },
+          { dealer: "Uber Intercity", price: "₹2,890", eta: "15 Mins Pickup", note: "Tolls billed extra", isBest: false },
+          { dealer: "Ola Outstation", price: "₹2,950", eta: "20 Mins Pickup", note: "Base rate + GST", isBest: false }
+        ]
+      },
+      {
+        id: "tr_hotel_1",
+        category: "travels",
+        subType: "stays",
+        title: "Goa Coastal Beachfront Resort • Premium Sea View Suite with Breakfast",
+        priceText: "₹4,850/night",
+        source: "Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort Booking",
+        badge: "★ AI PICK: Direct Resort (₹4,850)",
+        aiSuggestion: "AI PICK SUGGESTION: Direct Resort Website is the Best Value to Buy at ₹4,850 (Includes free airport shuttle & buffet breakfast). Agoda is ₹5,400 & Booking.com is ₹5,800.",
+        analysis: "Direct Beachfront (50m walk) • Infinity Pool • Free Breakfast & Wi-Fi",
+        quotes: [
+          { dealer: "Direct Resort Official Website", price: "₹4,850/night", eta: "Instant Confirmation", note: "BEST VALUE: Free shuttle + buffet breakfast", isBest: true },
+          { dealer: "MakeMyTrip Hotels", price: "₹5,200/night", eta: "Instant Confirmation", note: "Includes ₹350 platform service charge", isBest: false },
+          { dealer: "Agoda Stays", price: "₹5,400/night", eta: "Instant Confirmation", note: "Room only (Breakfast ₹650 extra)", isBest: false }
+        ]
+      },
+      {
+        id: "tr_hotel_2",
+        category: "travels",
+        subType: "stays",
+        title: "Gokarna Om & Kudle Beach Cottage (Under 200m to Shore)",
+        priceText: "₹1,850/night",
+        source: "Direct Cottage vs. Goibibo vs. MakeMyTrip",
+        badge: "★ AI PICK: Direct Cottage",
+        aiSuggestion: "AI PICK SUGGESTION: Direct Cottage booking saves ₹440 with free bike parking.",
+        analysis: "Beach-near stay • AC room • Free parking & Wi-Fi",
+        quotes: [
+          { dealer: "Direct Cottage Booking", price: "₹1,850/night", eta: "Instant Call", note: "BEST VALUE: Direct rate with zero commission", isBest: true },
+          { dealer: "Goibibo Stays", price: "₹2,290/night", eta: "Instant Confirmation", note: "Standard OTA listing rate", isBest: false }
+        ]
+      },
+      {
+        id: "tr_flight_1",
+        category: "travels",
+        subType: "flights",
+        title: "Bengaluru (BLR) to Dubai (DXB) • Direct Flight (Non-Stop)",
+        priceText: "₹12,490",
+        source: "IndiGo vs. Emirates vs. Skyscanner vs. MakeMyTrip Direct",
+        badge: "★ AI PICK: IndiGo Direct",
+        aiSuggestion: "AI PICK SUGGESTION: IndiGo Direct App is the Best Value to Buy at ₹12,490 (Save ₹1,800 via HDFC card & 30 kg baggage included). Emirates Direct is ₹18,900 with full meal service.",
+        analysis: "3h 40m direct duration • 30 kg check-in baggage • Free seat selection",
+        quotes: [
+          { dealer: "IndiGo Direct Official", price: "₹12,490", eta: "3h 40m Non-stop", note: "BEST VALUE: Flat ₹1,800 HDFC card cashback", isBest: true },
+          { dealer: "MakeMyTrip Flight", price: "₹13,990", eta: "3h 40m Non-stop", note: "Includes ₹500 MMT platform fee", isBest: false },
+          { dealer: "Emirates Direct Official", price: "₹18,900", eta: "3h 35m Non-stop", note: "Full gourmet meal + 35 kg baggage", isBest: false }
+        ]
+      },
+      {
+        id: "tr_bus_1",
+        category: "travels",
+        subType: "buses",
+        title: "Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper",
+        priceText: "₹1,150",
+        source: "redBus vs. AbhiBus vs. MakeMyTrip vs. KSRTC / KAC Direct",
+        badge: "★ AI PICK: AbhiBus (₹1,150)",
+        aiSuggestion: "AI PICK SUGGESTION: AbhiBus is the Best Value to Buy at ₹1,150 (Save ₹180 using code 'ABHIBUS180' & zero service fee). redBus & MakeMyTrip charge ₹1,330 after convenience fees.",
+        analysis: "Live GPS Tracking • Pillow & Blanket • Overnight 9-hr Journey SLA",
+        quotes: [
+          { dealer: "AbhiBus Booking App", price: "₹1,150", eta: "Departs 10:00 PM", note: "BEST VALUE: Flat ₹180 discount + zero fee", isBest: true },
+          { dealer: "KSRTC Direct Official", price: "₹1,210", eta: "Departs 09:30 PM", note: "Government KSRTC Swift Sleeper", isBest: false },
+          { dealer: "redBus App", price: "₹1,320", eta: "Departs 10:15 PM", note: "Includes ₹45 agent convenience charge", isBest: false }
+        ]
+      },
+      {
+        id: "tr_train_1",
+        category: "travels",
+        subType: "trains",
+        title: "Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train",
+        priceText: "₹1,180",
+        source: "IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip",
+        badge: "★ AI PICK: IRCTC Direct",
+        aiSuggestion: "AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.",
+        analysis: "2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA",
+        quotes: [
+          { dealer: "IRCTC Rail Connect Official", price: "₹1,180", eta: "Departs 06:00 AM", note: "BEST VALUE: Official Govt rate • Zero agent fee", isBest: true },
+          { dealer: "ConfirmTkt App", price: "₹1,280", eta: "Departs 06:00 AM", note: "Includes free cancellation + PNR prediction", isBest: false }
+        ]
+      },
 
-      // FOOD
-      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct', '₹340', true], ['Swiggy', '₹398', false], ['Zomato', '₹405', false]] },
-      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct / Ownly', '₹165', true], ['Swiggy', '₹218', false], ['Zomato', '₹223', false]] },
-      { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ AI PICK: Ownly', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly', '₹275', true], ['Swiggy', '₹347', false], ['Zomato', '₹355', false]] },
+      // --- 2. FOOD DELIVERY APP PORTAL ---
+      {
+        id: "food_1",
+        category: "food",
+        subType: "biryani",
+        title: "Meghana Foods • Special Chicken Biryani (Family Pack)",
+        priceText: "₹340",
+        source: "Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant",
+        badge: "★ AI PICK: Direct Restaurant",
+        aiSuggestion: "AI PICK SUGGESTION: Ordering direct or via Ownly saves ₹65 in platform surge and delivery fees.",
+        analysis: "No platform surge fee • Fresh hot packing • Doorstep delivery in 35 mins",
+        quotes: [
+          { dealer: "Direct Restaurant Takeaway/Delivery", price: "₹340", eta: "30 Mins", note: "BEST VALUE: Free extra salan", isBest: true },
+          { dealer: "Zomato Delivery", price: "₹395", eta: "32 Mins", note: "Includes ₹35 packaging + platform fee", isBest: false },
+          { dealer: "Swiggy Delivery", price: "₹405", eta: "35 Mins", note: "Includes ₹45 delivery + rain surge fee", isBest: false }
+        ]
+      },
+      {
+        id: "food_2",
+        category: "food",
+        subType: "tiffin",
+        title: "The Rameshwaram Cafe • Ghee Podi Idli & Filter Coffee Combo",
+        priceText: "₹165",
+        source: "Swiggy vs. Zomato vs. Ownly vs. Direct Counter",
+        badge: "★ AI PICK: Direct Tiffin / Ownly",
+        aiSuggestion: "AI PICK SUGGESTION: Ordering via Ownly or Direct Counter saves ₹58 compared to Swiggy/Zomato surge pricing.",
+        analysis: "Fresh ghee roast • Zero packaging markup • 20 mins pickup",
+        quotes: [
+          { dealer: "Direct / Ownly Rate", price: "₹165", eta: "20 Mins", note: "BEST VALUE: Zero platform & packing fee", isBest: true },
+          { dealer: "Swiggy Delivery", price: "₹218", eta: "25 Mins", note: "Includes ₹35 delivery + ₹18 packing", isBest: false },
+          { dealer: "Zomato Delivery", price: "₹223", eta: "28 Mins", note: "Includes platform & rain surge fee", isBest: false }
+        ]
+      },
+      {
+        id: "food_3",
+        category: "food",
+        subType: "biryani",
+        title: "Hotel Empire • Shawarma Roll & Grilled Chicken Combo",
+        priceText: "₹289",
+        source: "Swiggy vs. Zomato vs. Empire Direct Delivery",
+        badge: "★ AI PICK: Empire Direct App",
+        aiSuggestion: "AI PICK SUGGESTION: Empire Direct App gives 15% flat off + free delivery at ₹289.",
+        analysis: "Late-night delivery till 2 AM • Hot foil pack • Free mint chutney",
+        quotes: [
+          { dealer: "Empire Direct", price: "₹289", eta: "30 Mins", note: "BEST VALUE: 15% direct loyalty discount", isBest: true },
+          { dealer: "Zomato Delivery", price: "₹345", eta: "35 Mins", note: "Standard menu + taxes", isBest: false },
+          { dealer: "Swiggy Delivery", price: "₹352", eta: "38 Mins", note: "Higher late-night delivery fee", isBest: false }
+        ]
+      },
+      {
+        id: "food_4",
+        category: "food",
+        subType: "fastfood",
+        title: "Truffles • All-American Cheese Burger + Fries",
+        priceText: "₹275",
+        source: "Swiggy vs. Zomato vs. Ownly vs. Dine-In",
+        badge: "★ AI PICK: Ownly",
+        aiSuggestion: "AI PICK SUGGESTION: Ownly beats aggregator prices by ₹72 on combo meals.",
+        analysis: "Koramangala / Indiranagar • Fresh patty • Crispy peri-peri fries",
+        quotes: [
+          { dealer: "Ownly App", price: "₹275", eta: "25 Mins", note: "BEST VALUE: Transparent kitchen price", isBest: true },
+          { dealer: "Swiggy Delivery", price: "₹347", eta: "30 Mins", note: "Inflated item price + GST", isBest: false },
+          { dealer: "Zomato Delivery", price: "₹355", eta: "32 Mins", note: "Platform fee + distance surcharge", isBest: false }
+        ]
+      },
 
-      // ELECTRONICS -> PHONES, LAPTOPS, AUDIO
-      { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart', titleEn: 'Moto g57 5G (8GB RAM / 128GB • Snapdragon)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Koramangala Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
-      { id: 'e2', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 (16GB / 512GB SSD)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Bengaluru Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart', '₹66,999', false]] },
-      { id: 'e3', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear ANC Wireless', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Croma Store', '₹8,299', false], ['Flipkart', '₹8,499', false]] },
+      // --- 3. SMARTPHONES, LAPTOPS & ELECTRONICS ---
+      {
+        id: "elec_1",
+        category: "electronics",
+        subType: "smartphones",
+        title: "Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)",
+        priceText: "₹20,899",
+        source: "Flipkart vs. Amazon India vs. Nearby Store • Koramangala",
+        badge: "★ AI PICK: Flipkart (₹20,899)",
+        aiSuggestion: "AI PICK SUGGESTION: Flipkart offers the Best Value to Buy at ₹20,899 (Save ₹1,100 via bank discount). Nearby Brand Store recommended for instant pickup at ₹21,499 with free glass guard.",
+        analysis: "7000mAh battery • 50MP Sony OIS camera • 1-yr Motorola brand warranty",
+        quotes: [
+          { dealer: "Flipkart Super Deals", price: "₹20,899", eta: "Tomorrow", note: "BEST VALUE: Flat ₹1,100 bank discount", isBest: true },
+          { dealer: "Amazon India", price: "₹21,999", eta: "2 Days", note: "Exchange bonus up to ₹3,000", isBest: false },
+          { dealer: "Nearby Brand Store (Koramangala)", price: "₹21,499", eta: "Instant Pickup", note: "Includes free tempered glass + back cover", isBest: false }
+        ]
+      },
+      {
+        id: "elec_2",
+        category: "electronics",
+        subType: "laptops",
+        title: "Lenovo LOQ / Apple MacBook Air M3 (16GB RAM / 512GB SSD)",
+        priceText: "₹64,990",
+        source: "Flipkart vs. Amazon India vs. SP Road & Brand Store",
+        badge: "★ AI PICK: Bengaluru Brand Store",
+        aiSuggestion: "AI PICK SUGGESTION: Brand Store student + bank offer drops net price to ₹64,990 with free backpack.",
+        analysis: "Student ID discount • Instant HDFC cashback • 1-yr onsite warranty",
+        quotes: [
+          { dealer: "Bengaluru Brand Store", price: "₹64,990", eta: "Same Day", note: "BEST VALUE: Student + instant card discount", isBest: true },
+          { dealer: "Amazon India", price: "₹66,490", eta: "Tomorrow", note: "2-day Prime delivery", isBest: false },
+          { dealer: "Flipkart Deals", price: "₹66,999", eta: "2 Days", note: "Exchange bonus available", isBest: false }
+        ]
+      },
+      {
+        id: "elec_3",
+        category: "electronics",
+        subType: "audio",
+        title: "Sony WH-1000XM5 / Nothing Ear (ANC Wireless Audio)",
+        priceText: "₹7,999",
+        source: "Flipkart vs. Amazon India vs. Croma / Reliance Digital",
+        badge: "★ AI PICK: Amazon India",
+        aiSuggestion: "AI PICK SUGGESTION: Amazon India bank offer gives lowest effective price at ₹7,999.",
+        analysis: "Industry-leading ANC • 30-hr battery • Multipoint Bluetooth",
+        quotes: [
+          { dealer: "Amazon India Deals", price: "₹7,999", eta: "Tomorrow", note: "BEST VALUE: Instant SBI/ICICI card discount", isBest: true },
+          { dealer: "Croma Nearby Store", price: "₹8,299", eta: "Instant Pickup", note: "Same-day store pickup", isBest: false },
+          { dealer: "Flipkart Deals", price: "₹8,499", eta: "2 Days", note: "Standard listing price", isBest: false }
+        ]
+      },
+      {
+        id: "elec_4",
+        category: "electronics",
+        subType: "smartphones",
+        title: "Samsung Galaxy S24 FE 5G (8GB / 256GB)",
+        priceText: "₹39,999",
+        source: "Flipkart vs. Amazon vs. Samsung SmartCafe Bengaluru",
+        badge: "★ AI PICK: Nearby Store",
+        aiSuggestion: "AI PICK SUGGESTION: Nearby Samsung SmartCafe includes free 25W adapter + ₹3,000 upgrade bonus.",
+        analysis: "Galaxy AI • 50MP OIS triple camera • 7 yrs OS updates",
+        quotes: [
+          { dealer: "Samsung SmartCafe Bengaluru", price: "₹39,999", eta: "Instant Pickup", note: "BEST VALUE: Free 25W charger + upgrade bonus", isBest: true },
+          { dealer: "Flipkart Deals", price: "₹40,999", eta: "Tomorrow", note: "Online bank discount", isBest: false },
+          { dealer: "Amazon India", price: "₹41,499", eta: "2 Days", note: "Standard seller warranty", isBest: false }
+        ]
+      },
 
-      // VEHICLES -> BIKES, CARS
-      { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ (ಬೆಂಗಳೂರು ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Indiranagar', '₹1,03,800', true], ['Yelahanka Honda', '₹1,05,200', false]] },
-      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲೆಂಡರ್+ XTEC', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors', '₹93,400', false]] },
-      { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Brezza / Tata Nexon Compact SUV (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Bellandur', '₹9,85,000', true], ['Kropex Auto', '₹9,98,500', false]] },
+      // --- 4. BIKES, CARS & VEHICLES ---
+      {
+        id: "veh_1",
+        category: "vehicles",
+        subType: "bikes",
+        title: "Honda SP 125 • Disc Spec",
+        priceText: "₹1,04,500",
+        source: "Verified Showroom • Indiranagar, Bengaluru",
+        badge: "★ AI PICK: Ananda Honda",
+        aiSuggestion: "AI PICK SUGGESTION: Ananda Honda is the Best Value to Buy (₹1,03,800 + Immediate Delivery + First Year Roadside Assist).",
+        analysis: "Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty",
+        quotes: [
+          { dealer: "Ananda Honda (Indiranagar)", price: "₹1,03,800", eta: "Immediate", note: "BEST VALUE: First year roadside assist included", isBest: true },
+          { dealer: "Surakshaa Motors (HSR)", price: "₹1,04,500", eta: "2 Days", note: "Free helmet + seat cover", isBest: false }
+        ]
+      },
+      {
+        id: "veh_2",
+        category: "vehicles",
+        subType: "bikes",
+        title: "TVS Raider 125 • Split Seat / SmartXonnect",
+        priceText: "₹1,11,400",
+        source: "Verified Showroom • KA-01 to KA-61 RTO • Zero-Dep Insurance",
+        badge: "★ AI PICK: Sri Sai TVS Yelahanka",
+        aiSuggestion: "AI PICK SUGGESTION: Sri Sai TVS Yelahanka waives ₹2,200 handling fee + includes free helmet & body cover.",
+        analysis: "Avg service ₹880/interval • 62 kmpl • Digital TFT console",
+        quotes: [
+          { dealer: "Sri Sai TVS Yelahanka", price: "₹1,11,400", eta: "Immediate", note: "BEST VALUE: Zero handling charge + free accessories", isBest: true },
+          { dealer: "Indiranagar TVS Hub", price: "₹1,13,600", eta: "2 Days", note: "Includes Zero-Dep + RTI cover", isBest: false },
+          { dealer: "Electronic City Motors", price: "₹1,14,200", eta: "3 Days", note: "Low EMI @ 7.99% p.a.", isBest: false }
+        ]
+      },
+      {
+        id: "veh_3",
+        category: "vehicles",
+        subType: "bikes",
+        title: "Hero Splendor+ XTEC / HF Deluxe (High-Mileage Commuter)",
+        priceText: "₹91,800",
+        source: "Verified Showroom • Bengaluru On-Road • Low Maintenance",
+        badge: "★ AI PICK: Popular Hero Rajajinagar",
+        aiSuggestion: "AI PICK SUGGESTION: Best daily city & commercial commuter pick at ₹91,800 on-road with 5-yr warranty.",
+        analysis: "Avg service ₹650/interval • 70+ kmpl • i3S start-stop tech",
+        quotes: [
+          { dealer: "Popular Hero Rajajinagar", price: "₹91,800", eta: "Immediate", note: "BEST VALUE: Lowest KA-02 on-road quote", isBest: true },
+          { dealer: "HSR Hero Motors", price: "₹93,100", eta: "2 Days", note: "Same-day RTO registration", isBest: false }
+        ]
+      },
+      {
+        id: "veh_4",
+        category: "vehicles",
+        subType: "cars",
+        title: "Maruti Suzuki Brezza / Tata Nexon Compact SUV",
+        priceText: "₹9,85,000",
+        source: "Multi-Dealer On-Road Matrix • KA-01 to KA-61 RTO • EMI",
+        badge: "★ AI PICK: Pratham Motors Bellandur",
+        aiSuggestion: "AI PICK SUGGESTION: Pratham Motors offers ₹25,000 corporate + exchange bonus with 0% processing fee.",
+        analysis: "5-Star safety • 360° camera • Corporate & exchange bonus",
+        quotes: [
+          { dealer: "Pratham Motors Bellandur", price: "₹9,85,000", eta: "3 Days", note: "BEST VALUE: ₹25K bonus + free basic kit", isBest: true },
+          { dealer: "Kropex Auto Koramangala", price: "₹9,98,500", eta: "5 Days", note: "Includes 3-yr extended warranty", isBest: false }
+        ]
+      },
 
-      // WATER -> CANS, TANKERS
-      { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
-      { id: 'w2', portal: 'water', sub: 'tankers', badge: '★ AI PICK: Direct Tanker Hub', titleEn: '6,000L & 12,000L Clean Water Tanker (Apartment Sump)', titleKn: '6,000L & 12,000L ವಾಟರ್ ಟ್ಯಾಂಕರ್', subEn: '100 ft Hose Pipe Included • Digital TDS Check', tip: 'Direct fleet rate at ₹850 saves ₹250 broker fee.', price: '₹850 / load', rows: [['Direct Tanker Hub (6,000L)', '₹850', true], ['12,000L Mega Tanker', '₹1,450', false], ['Broker Supply', '₹1,100', false]] },
+      // --- 5. WATER DELIVERY APP ---
+      {
+        id: "water_1",
+        category: "water",
+        subType: "cans",
+        title: "20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)",
+        priceText: "₹35 / can",
+        source: "AquaPure Plant vs. Bisleri 20L vs. Local Distributor",
+        badge: "★ AI PICK: AquaPure Plant Direct",
+        aiSuggestion: "AI PICK SUGGESTION: AquaPure Plant Direct saves ₹40/can with zero deposit for monthly subscribers.",
+        analysis: "TDS 65 ppm verified • Daily 7 AM slot • Free lift delivery",
+        quotes: [
+          { dealer: "AquaPure Plant Direct", price: "₹35 / can", eta: "Daily 7:00 AM", note: "BEST VALUE: TDS 65 ppm • 30-min doorstep drop", isBest: true },
+          { dealer: "Local Authorized Depot", price: "₹45 / can", eta: "Same Day Morning", note: "Same-day morning delivery", isBest: false },
+          { dealer: "Bisleri 20L Sealed Jar", price: "₹75 / can", eta: "Scheduled Slot", note: "Tamper-proof seal • Scheduled slot", isBest: false }
+        ]
+      },
+      {
+        id: "water_2",
+        category: "water",
+        subType: "tankers",
+        title: "6,000 Litres Clean Water Tanker (Apartment & Home Sump)",
+        priceText: "₹850 / load",
+        source: "Verified Borewell / RO Tanker • 100 ft Hose Pipe Included",
+        badge: "★ AI PICK: Direct Tanker Hub",
+        aiSuggestion: "AI PICK SUGGESTION: Direct Tanker Hub charges ₹850 flat with zero broker commission.",
+        analysis: "60-min express dispatch • Digital TDS meter check at gate",
+        quotes: [
+          { dealer: "Direct Tanker Hub", price: "₹850 / load", eta: "60 Mins", note: "BEST VALUE: Includes 100 ft pipe + TDS check", isBest: true },
+          { dealer: "Whitefield Water Supply", price: "₹950 / load", eta: "90 Mins", note: "24x7 night emergency dispatch", isBest: false },
+          { dealer: "Broker Aggregator", price: "₹1,100 / load", eta: "120 Mins", note: "Includes ₹150 agent commission", isBest: false }
+        ]
+      },
+      {
+        id: "water_3",
+        category: "water",
+        subType: "tankers",
+        title: "12,000 Litres Commercial / Apartment Mega Tanker",
+        priceText: "₹1,450 / load",
+        source: "Gated Communities • Hostels • Construction Curing",
+        badge: "★ AI PICK: Peenya Fleet",
+        aiSuggestion: "AI PICK SUGGESTION: Best per-litre rate at ₹1,450 for 12,000L bulk sump refill.",
+        analysis: "High-pressure motor pump • Monthly GST billing",
+        quotes: [
+          { dealer: "Peenya / Yelahanka Fleet", price: "₹1,450 / load", eta: "Same Day", note: "BEST VALUE: High-pressure pump unload", isBest: true },
+          { dealer: "Electronic City Fleet", price: "₹1,550 / load", eta: "Scheduled Slot", note: "Scheduled twice-weekly slot", isBest: false }
+        ]
+      },
 
-      // CONSTRUCTION -> CEMENT, STEEL, SAND
-      { id: 'c1', portal: 'construction', sub: 'cement', badge: '★ AI PICK: Peenya Yard Direct', titleEn: 'UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)', titleKn: 'ಅಲ್ಟ್ರಾಟೆಕ್ / ACC OPC 53 ಸಿಮೆಂಟ್ (50 kg)', subEn: 'Peenya Yard vs. Yelahanka Hub vs. Local Shop', tip: 'Free tipper unloading within 15 km on 50+ bags.', price: '₹365 / bag', rows: [['Peenya Wholesale Yard', '₹365 / bag', true], ['Yelahanka Builders Hub', '₹378 / bag', false], ['Retail Hardware', '₹395 / bag', false]] },
-      { id: 'c2', portal: 'construction', sub: 'steel', badge: '★ AI PICK: JSW / Tata Direct', titleEn: 'Fe-550D TMT Steel Bars (8mm–20mm • Per Ton)', titleKn: 'Fe-550D TMT ಸ್ಟೀಲ್ ಬಾರ್‌ಗಳು (ಪ್ರತಿ ಟನ್)', subEn: 'Electronic Weighbridge Slip • ISI Certified', tip: 'Direct yard rate saves ₹2,400/ton on slab orders.', price: '₹56,500 / ton', rows: [['Peenya Steel Yard', '₹56,500 / ton', true], ['Jigani Depot', '₹57,400 / ton', false]] },
-      { id: 'c3', portal: 'construction', sub: 'sand', badge: '★ AI PICK: Bidadi Quarry', titleEn: 'Double-Washed M-Sand, P-Sand & 6-Inch Solid Blocks', titleKn: 'ಡಬಲ್-ವಾಶ್ಡ್ ಎಂ-ಸ್ಯಾಂಡ್ & 6-ಇಂಚು ಬ್ಲಾಕ್‌ಗಳು', subEn: 'Quarry Direct 10-Wheel Tipper • Zero Silt', tip: 'Quarry direct saves ₹140/ton with weighbridge slip.', price: '₹980 / ton', rows: [['Bidadi Quarry Direct', '₹980 / ton', true], ['Local Depot', '₹1,080 / ton', false]] }
+      // --- 6. CONSTRUCTION MATERIALS ---
+      {
+        id: "const_1",
+        category: "construction",
+        subType: "cement",
+        title: "UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)",
+        priceText: "₹365 / bag",
+        source: "Peenya Yard Direct vs. Yelahanka Depot vs. Local Hardware",
+        badge: "★ AI PICK: Peenya Wholesale Yard",
+        aiSuggestion: "AI PICK SUGGESTION: Peenya Wholesale Yard offers ₹365/bag for 50+ bags with free site unloading.",
+        analysis: "Fresh batch (<15 days) • Free tipper unloading • GST invoice",
+        quotes: [
+          { dealer: "Peenya Wholesale Yard", price: "₹365 / bag", eta: "Same Day", note: "BEST VALUE: Free unloading within 15 km", isBest: true },
+          { dealer: "Yelahanka Builders Hub", price: "₹378 / bag", eta: "Tomorrow", note: "Same-day dispatch + GST bill", isBest: false },
+          { dealer: "Local Retail Hardware", price: "₹395 / bag", eta: "Instant Pickup", note: "Extra ₹15/bag auto transport", isBest: false }
+        ]
+      },
+      {
+        id: "const_2",
+        category: "construction",
+        subType: "steel",
+        title: "Fe-550D TMT Steel Bars (8mm to 20mm • Per Ton)",
+        priceText: "₹56,500 / ton",
+        source: "Peenya Steel Yard vs. Jigani Depot vs. Retail Dealer",
+        badge: "★ AI PICK: Peenya Steel Yard",
+        aiSuggestion: "AI PICK SUGGESTION: Direct yard rate at ₹56,500/ton saves ₹2,400/ton on house slab orders.",
+        analysis: "ISI certified • Electronic weighbridge slip • Bend-test report",
+        quotes: [
+          { dealer: "Peenya Steel Yard Direct", price: "₹56,500 / ton", eta: "Same Day", note: "BEST VALUE: Weighbridge slip + crane drop", isBest: true },
+          { dealer: "Jigani Steel Hub", price: "₹57,400 / ton", eta: "Tomorrow", note: "Cut-and-bend service available", isBest: false }
+        ]
+      },
+      {
+        id: "const_3",
+        category: "construction",
+        subType: "sand",
+        title: "Double-Washed M-Sand & Plastering P-Sand (10-Wheel Load)",
+        priceText: "₹980 / ton",
+        source: "Quarry Direct Tipper vs. Local Material Supplier",
+        badge: "★ AI PICK: Bidadi Quarry Direct",
+        aiSuggestion: "AI PICK SUGGESTION: Bidadi Quarry Direct saves ₹140/ton with digital weighbridge receipt.",
+        analysis: "Zero silt content • Concrete & plaster grade • Verified tonnage",
+        quotes: [
+          { dealer: "Bidadi Quarry Direct", price: "₹980 / ton", eta: "Same Day", note: "BEST VALUE: Verified weighbridge slip", isBest: true },
+          { dealer: "Kanakapura Road Depot", price: "₹1,060 / ton", eta: "Tomorrow", note: "Same-day tipper delivery", isBest: false }
+        ]
+      },
+      {
+        id: "const_4",
+        category: "construction",
+        subType: "blocks",
+        title: "6-Inch Solid Concrete Blocks & Kajaria Vitrified Tiles",
+        priceText: "₹42 / block",
+        source: "Factory Direct Pallet vs. Showroom Retail",
+        badge: "★ AI PICK: Factory Direct Yard",
+        aiSuggestion: "AI PICK SUGGESTION: Factory direct rate at ₹42/block saves 18% on compound & wall masonry.",
+        analysis: "High compressive strength • Breakage-free pallet delivery",
+        quotes: [
+          { dealer: "Factory Direct Yard", price: "₹42 / block", eta: "Same Day", note: "BEST VALUE: Direct lorry unload at site", isBest: true },
+          { dealer: "Local Building Store", price: "₹51 / block", eta: "Instant Pickup", note: "Retail per-piece rate", isBest: false }
+        ]
+      }
     ];
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      const dark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', dark ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = dark ? '🌙 Black & Gold' : '☀️ White & Gold';
-    }
+    let currentLang = 'en';
+    let isDarkTheme = true;
+    let savedHub = { carts: [], items: [], alerts: [], asked: [] };
+    let backendQueue = [];
+    let activeCategory = 'travels';
+    let activeSubTab = 'all';
 
-    function setLang(l) {
-      lang = l;
-      document.getElementById('enBtn').classList.toggle('active', l === 'en');
-      document.getElementById('knBtn').classList.toggle('active', l === 'kn');
-      document.getElementById('portalHeading').textContent = l === 'kn' ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ' : 'Explore Category Portals';
+    document.addEventListener('DOMContentLoaded', () => {
       renderPortals();
       renderSubTabs();
-      renderOffers();
-    }
+      renderListings();
+      renderSavedTab('carts');
+    });
 
-    function renderPortals() {
-      document.getElementById('portalGrid').innerHTML = PORTALS.map(p => `
-        <div class="portal-card ${p.id === activePortal ? 'selected' : ''}" onclick="selectPortal('${p.id}')">
-          <div class="portal-icon">${p.icon}</div>
-          <div>
-            <div class="portal-title">${lang === 'kn' ? p.kn : p.en}</div>
-            <div class="portal-desc">${lang === 'kn' ? p.descKn : p.descEn}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function selectPortal(id) {
-      activePortal = id;
-      activeSub = 'all';
-      document.getElementById('searchInput').value = '';
+    function resetToHome() {
+      activeCategory = 'travels';
+      activeSubTab = 'all';
+      document.getElementById('search-input').value = '';
+      document.getElementById('media-search-status').innerText = '';
       renderPortals();
       renderSubTabs();
-      renderOffers();
+      renderListings();
     }
 
-    function renderSubTabs() {
-      const tabs = SUB_TABS[activePortal] || [];
-      document.getElementById('subTabs').innerHTML = tabs.map(t => `
-        <button class="sub-tab ${t.id === activeSub ? 'active' : ''}" onclick="selectSub('${t.id}')">
-          ${lang === 'kn' ? t.kn : t.en}
-        </button>
-      `).join('');
+    function setSearch(query) {
+      document.getElementById('search-input').value = query;
+      handleSearch(query);
     }
 
-    function selectSub(subId) {
-      activeSub = subId;
-      renderSubTabs();
-      renderOffers();
+    function handleSearch(val) {
+      renderListings(val.toLowerCase().trim());
     }
 
-    function renderOffers() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const list = OFFERS.filter(o => {
-        if (q.length > 0) {
-          return `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.sub}`.toLowerCase().includes(q);
-        }
-        return o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub);
-      });
-
-      document.getElementById('countLabel').textContent = `Showing ${list.length} verified offer(s)`;
-      document.getElementById('offersGrid').innerHTML = list.map(o => `
-        <div class="offer-card">
-          <div>
-            <div class="offer-top">
-              <span class="ai-badge">${o.badge}</span>
-              <span class="price">${o.price}</span>
-            </div>
-            <div class="offer-title">${lang === 'kn' ? o.titleKn : o.titleEn}</div>
-            <div class="offer-sub">${o.subEn}</div>
-          </div>
-          <div class="ai-tip">✨ ${o.tip}</div>
-          <div class="card-btns">
-            <button class="btn-gold" onclick="openCompare('${o.id}')">⚖️ ${lang === 'kn' ? 'ದರ ಹೋಲಿಸಿ' : 'Compare Prices'}</button>
-            <button class="btn-save ${savedIds.has(o.id) ? 'saved' : ''}" onclick="toggleSave('${o.id}')">
-              ${savedIds.has(o.id) ? '✓ Saved' : '🔖 Save Offer'}
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openCompare(id) {
-      const item = OFFERS.find(o => o.id === id);
-      document.getElementById('modalTitle').textContent = lang === 'kn' ? item.titleKn : item.titleEn;
-      document.getElementById('modalBody').innerHTML = item.rows.map(r => `
-        <div class="comp-row ${r[2] ? 'best' : ''}">
-          <div><strong>${r[0]}</strong>${r[2] ? ' <span class="ai-badge">BEST VALUE</span>' : ''}</div>
-          <div style="color:var(--green); font-weight:800;">${r[1]}</div>
-        </div>
-      `).join('');
-      document.getElementById('compModal').classList.add('open');
-    }
-
-    function toggleSave(id) {
-      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
-      document.getElementById('savedPill').textContent = `🔖 Saved (${savedIds.size})`;
-      renderOffers();
-    }
-
-    function openSavedModal() {
-      const saved = OFFERS.filter(o => savedIds.has(o.id));
-      document.getElementById('modalTitle').textContent = `Saved Offers (${saved.length})`;
-      document.getElementById('modalBody').innerHTML = saved.length
-        ? saved.map(s => `<div class="comp-row best"><div>${s.titleEn}</div><div style="color:var(--green);font-weight:800;">${s.price}</div></div>`).join('')
-        : '<p style="color:var(--muted);margin-top:10px;">No offers saved yet. Click "Save Offer" on any card.</p>';
-      document.getElementById('compModal').classList.add('open');
+    function executeSearchTrigger() {
+      handleSearch(document.getElementById('search-input').value);
     }
 
     function startVoiceSearch() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const st = document.getElementById('mediaStatus');
-      if (!SR) { st.textContent = 'Voice search requires Chrome or Edge.'; return; }
-      const rec = new SR();
-      rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
-      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
-      rec.onresult = e => {
-        const text = e.results[0][0].transcript;
-        document.getElementById('searchInput').value = text;
-        st.textContent = `🎤 "${text}"`;
-        renderOffers();
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('media-search-status');
+      if (!SpeechRecognition) {
+        statusEl.innerText = currentLang === 'kn' ? "ಧ್ವನಿ ಹುಡುಕಾಟವು Chrome / Edge ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ." : "Voice search supported in Chrome / Edge browsers.";
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+      statusEl.innerText = recognition.lang === 'kn-IN' ? "🎤 ಮಾತನಾಡಿ..." : "🎤 Listening...";
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById('search-input').value = transcript;
+        statusEl.innerText = `🎤 "${transcript}"`;
+        handleSearch(transcript);
       };
-      rec.onerror = () => { st.textContent = ''; };
-      rec.start();
+      recognition.onerror = () => { statusEl.innerText = ""; };
+      recognition.start();
     }
 
-    function handleCamSearch(e) {
+    function handleCameraSearch(e) {
       const file = e.target.files[0];
       if (!file) return;
-      document.getElementById('mediaStatus').textContent = `📷 Image loaded: ${file.name} — Showing matched AI Picks`;
-      renderOffers();
+      const statusEl = document.getElementById('media-search-status');
+      statusEl.innerText = `📷 Photo attached: ${file.name} — Showing matching AI Picks`;
+      renderListings();
     }
 
-    renderPortals();
-    renderSubTabs();
-    renderOffers();
+    function selectCategory(catKey) {
+      activeCategory = catKey;
+      activeSubTab = 'all';
+      renderPortals();
+      renderSubTabs();
+      renderListings();
+    }
+
+    function selectSubTab(subId) {
+      activeSubTab = subId;
+      renderSubTabs();
+      renderListings();
+    }
+
+    function renderPortals() {
+      const keys = ['travels', 'food', 'electronics', 'vehicles', 'water', 'construction'];
+      keys.forEach(k => {
+        const el = document.getElementById(`portal-card-${k}`);
+        if (!el) return;
+        if (k === activeCategory) {
+          el.classList.add('border-gold-500', 'gold-glow');
+          el.classList.remove('border-zinc-800');
+        } else {
+          el.classList.remove('border-gold-500', 'gold-glow');
+        }
+      });
+    }
+
+    function renderSubTabs() {
+      const sec = document.getElementById('subtabs-section');
+      const container = document.getElementById('subtabs-container');
+      container.innerHTML = '';
+
+      if (!SUB_TABS[activeCategory]) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      const tabs = SUB_TABS[activeCategory];
+      tabs.forEach(t => {
+        const isSelected = activeSubTab === t.id;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectSubTab(t.id);
+        btn.className = `px-4 py-2 rounded-xl font-bold text-xs transition whitespace-nowrap border ${isSelected ? 'gold-gradient text-black border-gold-500 shadow-lg scale-105' : 'app-card text-gold-500 hover:border-gold-500'}`;
+        btn.innerText = currentLang === 'kn' ? t.kn : t.en;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderListings(searchFilter = '') {
+      const container = document.getElementById('listings-container');
+      container.innerHTML = '';
+
+      let filtered = mockCatalog.filter(item => {
+        const matchesCat = (activeCategory === 'all' || item.category === activeCategory);
+        const matchesSub = (activeSubTab === 'all' || item.subType === activeSubTab);
+        const matchesSearch = !searchFilter ||
+          item.title.toLowerCase().includes(searchFilter) ||
+          item.source.toLowerCase().includes(searchFilter) ||
+          item.badge.toLowerCase().includes(searchFilter);
+        return matchesCat && matchesSub && matchesSearch;
+      });
+
+      document.getElementById('item-count-text').innerText = `Showing ${filtered.length} verified offer(s)`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-2 p-8 text-center text-xs opacity-75 app-card rounded-2xl border">No offer cards match the current selection. Try selecting another tab above!</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "app-card p-5 rounded-2xl border transition flex flex-col justify-between space-y-4 shadow-md hover:border-gold-500/60";
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-500 border border-amber-500/30">${item.badge}</span>
+              <span class="text-sm font-black text-emerald-500">${item.priceText}</span>
+            </div>
+            <h4 class="font-bold text-sm leading-snug">${item.title}</h4>
+            <p class="text-xs opacity-75"><i class="fa-solid fa-location-dot mr-1 text-gold-500"></i>${item.source}</p>
+            <p class="text-xs text-sky-500 bg-sky-500/10 p-2.5 rounded-xl border border-sky-500/20"><i class="fa-solid fa-circle-info mr-1"></i>${item.analysis}</p>
+            ${item.aiSuggestion ? `<p class="text-xs text-amber-500 bg-amber-500/15 p-3 rounded-xl border border-amber-500/40 font-bold leading-relaxed"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-gold-500"></i>${item.aiSuggestion}</p>` : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-800">
+            <button onclick="openQuoteModal('${item.id}')" class="py-2.5 px-3 rounded-xl gold-gradient hover:brightness-110 text-black font-extrabold text-xs transition flex items-center justify-center space-x-1.5 shadow-md">
+              <i class="fa-solid fa-scale-balanced"></i>
+              <span>Compare App Prices</span>
+            </button>
+            <button onclick="saveToHub('${item.title}', '${item.priceText}')" class="py-2.5 px-3 rounded-xl border font-bold text-xs transition flex items-center justify-center space-x-1.5 hover:border-gold-500 text-gold-500">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>Save Offer</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openQuoteModal(itemId) {
+      const item = mockCatalog.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('quote-modal-title').innerText = `Quote Comparison: ${item.title}`;
+      const body = document.getElementById('quote-modal-body');
+      body.innerHTML = '';
+
+      if (item.aiSuggestion) {
+        body.innerHTML += `
+          <div class="p-4 rounded-xl bg-amber-500/15 border-2 border-amber-500/50 text-xs font-bold text-amber-400 flex items-start space-x-3 shadow-lg">
+            <i class="fa-solid fa-wand-magic-sparkles text-gold-500 text-lg mt-0.5"></i>
+            <div>
+              <div class="text-[10px] uppercase font-extrabold text-gold-400 tracking-wider">★ AI Pick & Best Value Recommendation</div>
+              <div class="mt-1 text-white text-xs leading-relaxed">${item.aiSuggestion}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.quotes && item.quotes.length > 0) {
+        item.quotes.forEach(q => {
+          const qRow = document.createElement('div');
+          const isBest = q.isBest === true;
+          qRow.className = `p-4 rounded-xl border flex items-center justify-between space-x-4 ${isBest ? 'bg-amber-500/10 border-amber-500/60 shadow-md' : 'app-card'}`;
+          qRow.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-gold-500">${q.dealer}</span>
+                ${isBest ? `<span class="px-2 py-0.5 rounded bg-emerald-500 text-black text-[9px] font-black uppercase">★ BEST VALUE TO BUY</span>` : ''}
+              </div>
+              <div class="text-[11px] opacity-75 mt-0.5">${q.note}</div>
+              <div class="text-[10px] text-emerald-500 mt-1 font-bold">ETA: ${q.eta}</div>
+            </div>
+            <div class="text-right flex-none">
+              <div class="font-black text-sm text-emerald-500">${q.price}</div>
+              <button onclick="lockQuote('${item.title}', '${q.dealer}', '${q.price}')" class="mt-2 px-3 py-1 rounded-lg gold-gradient text-black font-extrabold text-[11px] hover:brightness-110">
+                Lock Quote
+              </button>
+            </div>
+          `;
+          body.appendChild(qRow);
+        });
+      }
+      openModal('quote-modal');
+    }
+
+    function lockQuote(title, dealer, price) {
+      savedHub.asked.push({ title, dealer, price, id: Date.now() });
+      updateSavedCount();
+      closeModal('quote-modal');
+      openDrawer('saved-drawer');
+      renderSavedTab('ask');
+    }
+
+    function saveToHub(title, price) {
+      savedHub.items.push({ title, price, id: Date.now() });
+      updateSavedCount();
+      openDrawer('saved-drawer');
+      renderSavedTab('items');
+    }
+
+    function updateSavedCount() {
+      const total = savedHub.carts.length + savedHub.items.length + savedHub.alerts.length + savedHub.asked.length;
+      document.getElementById('saved-count').innerText = total;
+    }
+
+    function switchSavedTab(tabKey) {
+      document.querySelectorAll('#saved-drawer button').forEach(b => b.classList.remove('text-gold-500', 'border-b-2', 'border-gold-500'));
+      document.getElementById(`tab-btn-${tabKey}`).classList.add('text-gold-500', 'border-b-2', 'border-gold-500');
+      renderSavedTab(tabKey);
+    }
+
+    function renderSavedTab(tabKey) {
+      const body = document.getElementById('saved-drawer-body');
+      body.innerHTML = '';
+
+      if (tabKey === 'carts') {
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs">Cart 1: Rapido Cab to Airport + Goa Beachfront Resort (Ready for Checkout)</div>`;
+      } else if (tabKey === 'items') {
+        if (savedHub.items.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No saved items yet.</p>`;
+        else savedHub.items.forEach(i => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div>${i.title}</div><div class="text-emerald-500 font-bold">${i.price}</div></div>`);
+      } else if (tabKey === 'alerts') {
+        body.innerHTML = `<div class="p-3 rounded-xl border app-card text-xs text-emerald-500 font-bold">🔔 Price Alert: Rapido Cab fare dropped to ₹580 for Airport route</div>`;
+      } else if (tabKey === 'ask') {
+        if (savedHub.asked.length === 0) body.innerHTML = `<p class="text-xs opacity-75 italic">No locked quotations yet.</p>`;
+        else savedHub.asked.forEach(q => body.innerHTML += `<div class="p-3 rounded-xl border app-card text-xs flex justify-between"><div><div class="font-bold">${q.title}</div><div class="opacity-75 text-[10px]">${q.dealer}</div></div><div class="text-emerald-500 font-bold">${q.price}</div></div>`);
+      }
+    }
+
+    function submitBackendDeletion(e) {
+      e.preventDefault();
+      const val = document.getElementById('del-user-input').value;
+      backendQueue.push({ user: val, time: new Date().toLocaleTimeString() });
+
+      const logList = document.getElementById('backend-log-list');
+      logList.innerHTML = '';
+      backendQueue.forEach(q => {
+        logList.innerHTML += `<div class="p-2 rounded border app-card">✔ Saved in Backend Queue: ${q.user} (${q.time})</div>`;
+      });
+
+      document.getElementById('del-user-input').value = '';
+      alert("Personal info deletion request saved in backend database queue!");
+    }
+
+    function exportReportPDF() {
+      alert("Downloading Enquiries & Multi-Platform Travel & Stay Quote Report PDF...");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (isDarkTheme) {
+        isDarkTheme = false;
+        html.classList.remove('dark');
+        document.getElementById('theme-icon').className = "fa-solid fa-sun text-amber-600";
+        document.getElementById('theme-label').innerText = "White";
+      } else {
+        isDarkTheme = true;
+        html.classList.add('dark');
+        document.getElementById('theme-icon').className = "fa-solid fa-moon text-gold-500";
+        document.getElementById('theme-label').innerText = "Black";
+      }
+    }
+
+    function changeLanguage(langCode) {
+      currentLang = langCode;
+      const t = translations[currentLang] || translations.en;
+      document.getElementById('tagline-text').innerText = t.tagline;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('search-btn-text').innerText = t.searchBtn;
+      document.getElementById('trending-label').innerText = t.trending;
+      document.getElementById('grid-title').innerHTML = `<i class="fa-solid fa-grip-vertical text-gold-500"></i> ${t.gridTitle}`;
+      document.getElementById('grid-sub').innerText = t.gridSub;
+      document.getElementById('saved-btn-label').innerText = t.saved;
+      renderSubTabs();
+      renderListings();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openDrawer(id) { document.getElementById(id).classList.remove('translate-x-full'); }
+    function closeDrawer(id) { document.getElementById(id).classList.add('translate-x-full'); }
   </script>
 </body>
 </html>
