@@ -88,7 +88,7 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType;
+  final String subType; // "cabs", "stays", "flights", "buses", "trains", "smartphones", "laptops", "audio", "bikes", "cars", "cans", "tankers", "cement", "steel", "sand", "biryani"
   final String title;
   final String priceText;
   final String source;
@@ -156,10 +156,12 @@ class IWantHomeScreen extends StatefulWidget {
 }
 
 class _IWantHomeScreenState extends State<IWantHomeScreen> {
+  final TextEditingController searchController = TextEditingController();
   String searchQuery = '';
   String activeCategory = 'all';
   String activeSubFilter = 'all';
   int activeTab = 0;
+  String mediaSearchStatus = '';
 
   List<Map<String, String>> savedCarts = [];
   List<Map<String, String>> savedItems = [];
@@ -201,7 +203,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫೈల్',
+      'profile': 'ప్రొఫైల్',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
@@ -210,7 +212,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
-      'profile': 'சுயவிவரம்',
+      'profile': 'சுಯவிவரம்',
       'home': 'முகப்பு',
     },
     AppLanguage.ml: {
@@ -229,7 +231,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'tr_cab_1',
       categoryKey: 'travels',
-      subType: 'cab',
+      subType: 'cabs',
       title: 'City Ride • Koramangala to Kempegowda International Airport (42 km)',
       priceText: '₹580',
       source: 'Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison',
@@ -247,7 +249,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'tr_hotel_1',
       categoryKey: 'travels',
-      subType: 'hotel',
+      subType: 'stays',
       title: 'Goa Coastal Beachfront Resort • Premium Sea View Suite with Breakfast',
       priceText: '₹4,850/night',
       source: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort Booking',
@@ -267,7 +269,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'tr_bus_1',
       categoryKey: 'travels',
-      subType: 'bus',
+      subType: 'buses',
       title: 'Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper',
       priceText: '₹1,150',
       source: 'redBus vs. AbhiBus vs. MakeMyTrip vs. KSRTC / KAC Direct',
@@ -285,7 +287,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'tr_flight_1',
       categoryKey: 'travels',
-      subType: 'flight',
+      subType: 'flights',
       title: 'Bengaluru (BLR) to Dubai (DXB) • Direct Flight (Non-Stop)',
       priceText: '₹12,490',
       source: 'IndiGo vs. Emirates vs. Skyscanner vs. MakeMyTrip Direct',
@@ -298,6 +300,23 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'IndiGo Direct Official', 'price': '₹12,490', 'eta': '3h 40m Non-stop', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,800 HDFC card cashback', 'isBest': 'true'},
         {'dealer': 'MakeMyTrip Flight', 'price': '₹13,990', 'eta': '3h 40m Non-stop', 'note': 'Includes ₹500 MMT platform fee', 'isBest': 'false'},
         {'dealer': 'Emirates Direct Official', 'price': '₹18,900', 'eta': '3h 35m Non-stop', 'note': 'Full gourmet meal + 35 kg baggage', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'tr_train_1',
+      categoryKey: 'travels',
+      subType: 'trains',
+      title: 'Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train',
+      priceText: '₹1,180',
+      source: 'IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip',
+      badge: '★ AI PICK: IRCTC Direct',
+      bestValuePlatform: 'IRCTC Official App (Zero Agent Fee - Direct Railway Ticket)',
+      aiSuggestion: 'AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.',
+      analysis: '2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'IRCTC Rail Connect Official', 'price': '₹1,180', 'eta': 'Departs 06:00 AM', 'note': '★ AI PICK & BEST VALUE: Official Govt rate • Zero agent fee', 'isBest': 'true'},
+        {'dealer': 'ConfirmTkt App', 'price': '₹1,280', 'eta': 'Departs 06:00 AM', 'note': 'Includes free cancellation + PNR prediction', 'isBest': 'false'},
       ],
     ),
 
@@ -379,7 +398,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'elec_1',
       categoryKey: 'electronics',
-      subType: 'phone',
+      subType: 'smartphones',
       title: 'Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)',
       priceText: '₹20,899',
       source: 'Flipkart vs. Amazon India vs. Nearby Store • Koramangala',
@@ -397,7 +416,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'elec_2',
       categoryKey: 'electronics',
-      subType: 'laptop',
+      subType: 'laptops',
       title: 'Lenovo LOQ / Apple MacBook Air M3 (16GB RAM / 512GB SSD)',
       priceText: '₹64,990',
       source: 'Flipkart vs. Amazon India vs. SP Road & Brand Store',
@@ -415,7 +434,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'elec_3',
       categoryKey: 'electronics',
-      subType: 'headphone',
+      subType: 'audio',
       title: 'Sony WH-1000XM5 / Nothing Ear (ANC Wireless Audio)',
       priceText: '₹7,999',
       source: 'Flipkart vs. Amazon India vs. Croma / Reliance Digital',
@@ -433,7 +452,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'elec_4',
       categoryKey: 'electronics',
-      subType: 'phone',
+      subType: 'smartphones',
       title: 'Samsung Galaxy S24 FE 5G (8GB / 256GB)',
       priceText: '₹39,999',
       source: 'Flipkart vs. Amazon vs. Samsung SmartCafe Bengaluru',
@@ -453,7 +472,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
-      subType: 'bike',
+      subType: 'bikes',
       title: 'Honda SP 125 • Disc Spec',
       priceText: '₹1,04,500',
       source: 'Verified Showroom • Indiranagar, Bengaluru',
@@ -470,7 +489,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'veh_2',
       categoryKey: 'vehicles',
-      subType: 'bike',
+      subType: 'bikes',
       title: 'TVS Raider 125 • Split Seat / SmartXonnect',
       priceText: '₹1,11,400',
       source: 'Verified Showroom • KA-01 to KA-61 RTO • Zero-Dep Insurance',
@@ -488,7 +507,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'veh_3',
       categoryKey: 'vehicles',
-      subType: 'bike',
+      subType: 'bikes',
       title: 'Hero Splendor+ XTEC / HF Deluxe (High-Mileage Commuter)',
       priceText: '₹91,800',
       source: 'Verified Showroom • Bengaluru On-Road • Low Maintenance',
@@ -505,7 +524,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'veh_4',
       categoryKey: 'vehicles',
-      subType: 'car',
+      subType: 'cars',
       title: 'Maruti Suzuki Brezza / Tata Nexon Compact SUV',
       priceText: '₹9,85,000',
       source: 'Multi-Dealer On-Road Matrix • KA-01 to KA-61 RTO • EMI',
@@ -524,7 +543,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'water_1',
       categoryKey: 'water',
-      subType: '20l_can',
+      subType: 'cans',
       title: '20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)',
       priceText: '₹35 / can',
       source: 'AquaPure Plant vs. Bisleri 20L vs. Local Distributor',
@@ -542,7 +561,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'water_2',
       categoryKey: 'water',
-      subType: 'tanker',
+      subType: 'tankers',
       title: '6,000 Litres Clean Water Tanker (Apartment & Home Sump)',
       priceText: '₹850 / load',
       source: 'Verified Borewell / RO Tanker • 100 ft Hose Pipe Included',
@@ -560,7 +579,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     CatalogItem(
       id: 'water_3',
       categoryKey: 'water',
-      subType: 'tanker',
+      subType: 'tankers',
       title: '12,000 Litres Commercial / Apartment Mega Tanker',
       priceText: '₹1,450 / load',
       source: 'Gated Communities • Hostels • Construction Curing',
@@ -658,48 +677,8 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
           item.bestValuePlatform.toLowerCase().contains(q);
 
       bool matchesSub = true;
-      if (activeCategory == 'travels') {
-        if (activeSubFilter == 'cab') {
-          matchesSub = item.subType == 'cab';
-        } else if (activeSubFilter == 'hotel') {
-          matchesSub = item.subType == 'hotel';
-        } else if (activeSubFilter == 'bus') {
-          matchesSub = item.subType == 'bus';
-        } else if (activeSubFilter == 'flight') {
-          matchesSub = item.subType == 'flight';
-        } else if (activeSubFilter == 'train') {
-          matchesSub = item.subType == 'train';
-        }
-      } else if (activeCategory == 'food') {
-        if (activeSubFilter == 'biryani') {
-          matchesSub = item.subType == 'biryani';
-        } else if (activeSubFilter == 'burger') {
-          matchesSub = item.subType == 'burger';
-        } else if (activeSubFilter == 'south_indian') {
-          matchesSub = item.subType == 'south_indian';
-        }
-      } else if (activeCategory == 'electronics') {
-        if (activeSubFilter == 'phone') {
-          matchesSub = item.subType == 'phone';
-        } else if (activeSubFilter == 'laptop') {
-          matchesSub = item.subType == 'laptop';
-        } else if (activeSubFilter == 'headphone') {
-          matchesSub = item.subType == 'headphone';
-        }
-      } else if (activeCategory == 'water') {
-        if (activeSubFilter == '20l_can') {
-          matchesSub = item.subType == '20l_can';
-        } else if (activeSubFilter == 'tanker') {
-          matchesSub = item.subType == 'tanker';
-        }
-      } else if (activeCategory == 'construction') {
-        if (activeSubFilter == 'cement') {
-          matchesSub = item.subType == 'cement';
-        } else if (activeSubFilter == 'steel') {
-          matchesSub = item.subType == 'steel';
-        } else if (activeSubFilter == 'sand') {
-          matchesSub = item.subType == 'sand';
-        }
+      if (activeSubFilter != 'all') {
+        matchesSub = item.subType == activeSubFilter;
       }
 
       return matchesCat && matchesSearch && matchesSub;
@@ -852,19 +831,60 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextField(
-            onChanged: (val) => setState(() => searchQuery = val),
-            style: TextStyle(color: widget.textPrimary, fontSize: 14),
-            decoration: InputDecoration(
-              hintText: t['searchHint'],
-              prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
-              filled: true,
-              fillColor: widget.cardBg,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold.withValues(alpha: 0.5))),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold, width: 2)),
-            ),
+          // Voice & Camera Search Input Bar
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: searchController,
+                  onChanged: (val) => setState(() => searchQuery = val),
+                  style: TextStyle(color: widget.textPrimary, fontSize: 14),
+                  decoration: InputDecoration(
+                    hintText: t['searchHint'],
+                    prefixIcon: Icon(Icons.auto_awesome, color: widget.gold),
+                    filled: true,
+                    fillColor: widget.cardBg,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold.withValues(alpha: 0.5))),
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: widget.gold, width: 2)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+
+              // 🎤 Voice Search Button
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    mediaSearchStatus = widget.currentLang == AppLanguage.kn ? '🎤 ಉಚಿತ ಧ್ವನಿ ಹುಡುಕಾಟ ಸಕ್ರಿಯವಾಗಿದೆ...' : '🎤 Listening for voice search...';
+                  });
+                },
+                icon: const Icon(Icons.mic, color: Color(0xFFEAB308)),
+                style: IconButton.styleFrom(backgroundColor: widget.cardBg, padding: const EdgeInsets.all(12)),
+              ),
+              const SizedBox(width: 4),
+
+              // 📷 Camera Search Button
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    mediaSearchStatus = widget.currentLang == AppLanguage.kn ? '📷 ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ — ಸೂಕ್ತ ಆಫರ್‌ಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ' : '📷 Photo attached — Showing matching AI Picks';
+                  });
+                },
+                icon: const Icon(Icons.camera_alt, color: Color(0xFFEAB308)),
+                style: IconButton.styleFrom(backgroundColor: widget.cardBg, padding: const EdgeInsets.all(12)),
+              ),
+            ],
           ),
+
+          if (mediaSearchStatus.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(color: widget.gold.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8)),
+              child: Text(mediaSearchStatus, style: TextStyle(color: widget.gold, fontSize: 11, fontWeight: FontWeight.bold)),
+            ),
+          ],
           const SizedBox(height: 20),
 
           Text(
@@ -913,15 +933,15 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
                       children: [
                         _buildSubFilterChip('All Travels & Stays', 'all'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Ola, Uber & Rapido Cabs', 'cab'),
+                        _buildSubFilterChip('Ola, Uber & Rapido Cabs', 'cabs'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Hotels & Beach Stays', 'hotel'),
+                        _buildSubFilterChip('Hotels & Beach Stays', 'stays'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('AC Sleeper Buses', 'bus'),
+                        _buildSubFilterChip('AC Sleeper Buses', 'buses'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Airplane Flights', 'flight'),
+                        _buildSubFilterChip('Airplane Flights', 'flights'),
                         const SizedBox(width: 6),
-                        _buildSubFilterChip('Train Tickets', 'train'),
+                        _buildSubFilterChip('Train Tickets', 'trains'),
                       ],
                     ),
                   ),

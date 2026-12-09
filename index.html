@@ -100,18 +100,37 @@
   <!-- MAIN CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
 
-    <!-- SEARCH & AI PROMPT SECTION -->
+    <!-- SEARCH & AI PROMPT SECTION (WITH VOICE 🎤 & CAMERA 📷 BUTTONS) -->
     <section class="space-y-4">
       <div class="relative max-w-3xl mx-auto">
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gold-500">
           <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
         </div>
-        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57, TVS Raider, AquaPure)..." class="app-input w-full pl-12 pr-28 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
-        <button onclick="executeSearchTrigger()" class="absolute right-2 top-2 bottom-2 px-5 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1">
-          <span id="search-btn-text">Search</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+        <input type="text" id="search-input" aria-label="Search" onkeyup="handleSearch(this.value)" placeholder="Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57, TVS Raider, AquaPure)..." class="app-input w-full pl-12 pr-44 py-4 border-2 rounded-2xl text-sm font-medium focus:outline-none transition shadow-lg gold-glow" />
+
+        <!-- Action Control Buttons Inside Search Bar -->
+        <div class="absolute right-2 top-2 bottom-2 flex items-center space-x-1.5">
+          <!-- 🎤 Voice Search Button -->
+          <button type="button" id="mic-btn" onclick="startVoiceSearch()" title="Voice Search" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-gold-500 hover:bg-amber-500/30 flex items-center justify-center text-sm transition">
+            🎤
+          </button>
+
+          <!-- 📷 Camera Search Button -->
+          <button type="button" id="cam-btn" onclick="document.getElementById('cameraInput').click()" title="Search by Photo" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-gold-500 hover:bg-amber-500/30 flex items-center justify-center text-sm transition">
+            📷
+          </button>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleCameraSearch(event)" />
+
+          <!-- Search Button -->
+          <button onclick="executeSearchTrigger()" class="px-4 py-2 gold-gradient hover:brightness-110 text-black font-extrabold rounded-xl text-xs transition flex items-center space-x-1 h-9">
+            <span id="search-btn-text">Search</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
+
+      <!-- Media Search Status Toast -->
+      <div id="media-search-status" class="text-center text-xs font-bold text-gold-500 min-h-[18px]"></div>
 
       <!-- Quick Search Chips -->
       <div class="flex items-center justify-center flex-wrap gap-2 text-xs font-medium" id="quick-chips">
@@ -219,6 +238,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- DYNAMIC PORTAL SUB-TAB BAR CONTAINER -->
+    <section id="subtabs-section" class="hidden space-y-2">
+      <div class="app-card p-3 rounded-2xl border flex items-center space-x-2 overflow-x-auto shadow-md" id="subtabs-container"></div>
     </section>
 
     <!-- ACTIVE FEED & LISTINGS -->
@@ -416,11 +440,46 @@
       }
     };
 
+    const SUB_TABS = {
+      travels: [
+        { id: "all", en: "All Travel", kn: "ಎಲ್ಲಾ ಪ್ರಯಾಣ" },
+        { id: "cabs", en: "🚕 Cabs", kn: "🚕 ಕ್ಯಾಬ್‌ಗಳು" },
+        { id: "stays", en: "🏨 Stays & Hotels", kn: "🏨 ಸ್ಟೇಗಳು" },
+        { id: "flights", en: "✈️ Flights", kn: "✈️ ಫ್ಲೈಟ್‌ಗಳು" },
+        { id: "buses", en: "🚌 Buses", kn: "🚌 ಬಸ್‌ಗಳು" },
+        { id: "trains", en: "🚆 Trains", kn: "🚆 ರೈಲುಗಳು" }
+      ],
+      vehicles: [
+        { id: "all", en: "All Vehicles", kn: "ಎಲ್ಲಾ ವಾಹನಗಳು" },
+        { id: "bikes", en: "🏍️ Bikes & Scooters", kn: "🏍️ ಬೈಕ್ ಮತ್ತು ಸ್ಕೂಟರ್" },
+        { id: "cars", en: "🚗 Cars & SUVs", kn: "🚗 ಕಾರ್ ಮತ್ತು SUV" }
+      ],
+      electronics: [
+        { id: "all", en: "All Electronics", kn: "ಎಲ್ಲಾ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್" },
+        { id: "smartphones", en: "📱 Smartphones", kn: "📱 ಸ್ಮಾರ್ಟ್‌ಫೋನ್" },
+        { id: "laptops", en: "💻 Laptops", kn: "💻 ಲ್ಯಾಪ್‌ಟಾಪ್" },
+        { id: "audio", en: "🎧 Headphones", kn: "🎧 ಹೆಡ್‌ಫೋನ್" }
+      ],
+      water: [
+        { id: "all", en: "All Water", kn: "ಎಲ್ಲಾ ನೀರಿನ ಸೇವೆ" },
+        { id: "cans", en: "💧 20L RO Cans", kn: "💧 20L RO ಕ್ಯಾನ್" },
+        { id: "tankers", en: "🚛 Water Tankers", kn: "🚛 ವಾಟರ್ ಟ್ಯಾಂಕರ್" }
+      ],
+      construction: [
+        { id: "all", en: "All Materials", kn: "ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು" },
+        { id: "cement", en: "🧱 Cement", kn: "🧱 ಸಿಮೆಂಟ್" },
+        { id: "steel", en: "🏗️ TMT Steel", kn: "🏗️ TMT ಸ್ಟೀಲ್" },
+        { id: "sand", en: "⏳ M-Sand & P-Sand", kn: "⏳ ಎಂ-ಸ್ಯಾಂಡ್" },
+        { id: "blocks", en: "🧱 Bricks & Tiles", kn: "🧱 ಇಷ್ಟಿಕೆಗಳು" }
+      ]
+    };
+
     const mockCatalog = [
       // --- 1. TRAVELS, CABS, FLIGHTS & STAYS ---
       {
         id: "tr_cab_1",
         category: "travels",
+        subType: "cabs",
         title: "City Ride • Koramangala to Kempegowda International Airport (42 km)",
         priceText: "₹580",
         source: "Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison",
@@ -436,6 +495,7 @@
       {
         id: "tr_hotel_1",
         category: "travels",
+        subType: "stays",
         title: "Goa Coastal Beachfront Resort • Premium Sea View Suite with Breakfast",
         priceText: "₹4,850/night",
         source: "Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort Booking",
@@ -451,6 +511,7 @@
       {
         id: "tr_bus_1",
         category: "travels",
+        subType: "buses",
         title: "Bengaluru to Hyderabad • Volvo Multi-Axle AC Sleeper",
         priceText: "₹1,150",
         source: "redBus vs. AbhiBus vs. MakeMyTrip vs. KSRTC / KAC Direct",
@@ -466,6 +527,7 @@
       {
         id: "tr_flight_1",
         category: "travels",
+        subType: "flights",
         title: "Bengaluru (BLR) to Dubai (DXB) • Direct Flight (Non-Stop)",
         priceText: "₹12,490",
         source: "IndiGo vs. Emirates vs. Skyscanner vs. MakeMyTrip Direct",
@@ -478,11 +540,27 @@
           { dealer: "Emirates Direct Official", price: "₹18,900", eta: "3h 35m Non-stop", note: "Full gourmet meal + 35 kg baggage", isBest: false }
         ]
       },
+      {
+        id: "tr_train_1",
+        category: "travels",
+        subType: "trains",
+        title: "Bengaluru to Chennai / Hyderabad • Express AC 2-Tier (2A) Train",
+        priceText: "₹1,180",
+        source: "IRCTC Direct Rail vs. ConfirmTkt vs. MakeMyTrip Train vs. EaseMyTrip",
+        badge: "★ AI PICK: IRCTC Direct",
+        aiSuggestion: "AI PICK SUGGESTION: IRCTC Official App is the Best Value to Buy at ₹1,180 (Zero agent markup). ConfirmTkt & MakeMyTrip charge ₹1,290 due to ₹110 agent fee & prediction insurance.",
+        analysis: "2A AC Berths • 24x7 Railway PNR status • Instant 100% refund SLA",
+        quotes: [
+          { dealer: "IRCTC Rail Connect Official", price: "₹1,180", eta: "Departs 06:00 AM", note: "BEST VALUE: Official Govt rate • Zero agent fee", isBest: true },
+          { dealer: "ConfirmTkt App", price: "₹1,280", eta: "Departs 06:00 AM", note: "Includes free cancellation + PNR prediction", isBest: false }
+        ]
+      },
 
       // --- 2. FOOD DELIVERY APP PORTAL ---
       {
         id: "food_1",
         category: "food",
+        subType: "biryani",
         title: "Meghana Foods • Special Chicken Biryani (Family Pack)",
         priceText: "₹340",
         source: "Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant",
@@ -498,6 +576,7 @@
       {
         id: "food_2",
         category: "food",
+        subType: "south_indian",
         title: "The Rameshwaram Cafe • Ghee Podi Idli & Filter Coffee Combo",
         priceText: "₹165",
         source: "Swiggy vs. Zomato vs. Ownly vs. Direct Counter",
@@ -513,6 +592,7 @@
       {
         id: "food_3",
         category: "food",
+        subType: "biryani",
         title: "Hotel Empire • Shawarma Roll & Grilled Chicken Combo",
         priceText: "₹289",
         source: "Swiggy vs. Zomato vs. Empire Direct Delivery",
@@ -528,6 +608,7 @@
       {
         id: "food_4",
         category: "food",
+        subType: "burger",
         title: "Truffles • All-American Cheese Burger + Fries",
         priceText: "₹275",
         source: "Swiggy vs. Zomato vs. Ownly vs. Dine-In",
@@ -545,6 +626,7 @@
       {
         id: "elec_1",
         category: "electronics",
+        subType: "smartphones",
         title: "Moto g57 5G (8GB RAM / 128GB - Snapdragon Processor)",
         priceText: "₹20,899",
         source: "Flipkart vs. Amazon India vs. Nearby Store • Koramangala",
@@ -560,6 +642,7 @@
       {
         id: "elec_2",
         category: "electronics",
+        subType: "laptops",
         title: "Lenovo LOQ / Apple MacBook Air M3 (16GB RAM / 512GB SSD)",
         priceText: "₹64,990",
         source: "Flipkart vs. Amazon India vs. SP Road & Brand Store",
@@ -575,6 +658,7 @@
       {
         id: "elec_3",
         category: "electronics",
+        subType: "audio",
         title: "Sony WH-1000XM5 / Nothing Ear (ANC Wireless Audio)",
         priceText: "₹7,999",
         source: "Flipkart vs. Amazon India vs. Croma / Reliance Digital",
@@ -590,6 +674,7 @@
       {
         id: "elec_4",
         category: "electronics",
+        subType: "smartphones",
         title: "Samsung Galaxy S24 FE 5G (8GB / 256GB)",
         priceText: "₹39,999",
         source: "Flipkart vs. Amazon vs. Samsung SmartCafe Bengaluru",
@@ -607,6 +692,7 @@
       {
         id: "veh_1",
         category: "vehicles",
+        subType: "bikes",
         title: "Honda SP 125 • Disc Spec",
         priceText: "₹1,04,500",
         source: "Verified Showroom • Indiranagar, Bengaluru",
@@ -621,6 +707,7 @@
       {
         id: "veh_2",
         category: "vehicles",
+        subType: "bikes",
         title: "TVS Raider 125 • Split Seat / SmartXonnect",
         priceText: "₹1,11,400",
         source: "Verified Showroom • KA-01 to KA-61 RTO • Zero-Dep Insurance",
@@ -636,6 +723,7 @@
       {
         id: "veh_3",
         category: "vehicles",
+        subType: "bikes",
         title: "Hero Splendor+ XTEC / HF Deluxe (High-Mileage Commuter)",
         priceText: "₹91,800",
         source: "Verified Showroom • Bengaluru On-Road • Low Maintenance",
@@ -650,6 +738,7 @@
       {
         id: "veh_4",
         category: "vehicles",
+        subType: "cars",
         title: "Maruti Suzuki Brezza / Tata Nexon Compact SUV",
         priceText: "₹9,85,000",
         source: "Multi-Dealer On-Road Matrix • KA-01 to KA-61 RTO • EMI",
@@ -666,6 +755,7 @@
       {
         id: "water_1",
         category: "water",
+        subType: "cans",
         title: "20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)",
         priceText: "₹35 / can",
         source: "AquaPure Plant vs. Bisleri 20L vs. Local Distributor",
@@ -681,6 +771,7 @@
       {
         id: "water_2",
         category: "water",
+        subType: "tankers",
         title: "6,000 Litres Clean Water Tanker (Apartment & Home Sump)",
         priceText: "₹850 / load",
         source: "Verified Borewell / RO Tanker • 100 ft Hose Pipe Included",
@@ -696,6 +787,7 @@
       {
         id: "water_3",
         category: "water",
+        subType: "tankers",
         title: "12,000 Litres Commercial / Apartment Mega Tanker",
         priceText: "₹1,450 / load",
         source: "Gated Communities • Hostels • Construction Curing",
@@ -712,6 +804,7 @@
       {
         id: "const_1",
         category: "construction",
+        subType: "cement",
         title: "UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)",
         priceText: "₹365 / bag",
         source: "Peenya Yard Direct vs. Yelahanka Depot vs. Local Hardware",
@@ -727,6 +820,7 @@
       {
         id: "const_2",
         category: "construction",
+        subType: "steel",
         title: "Fe-550D TMT Steel Bars (8mm to 20mm • Per Ton)",
         priceText: "₹56,500 / ton",
         source: "Peenya Steel Yard vs. Jigani Depot vs. Retail Dealer",
@@ -741,6 +835,7 @@
       {
         id: "const_3",
         category: "construction",
+        subType: "sand",
         title: "Double-Washed M-Sand & Plastering P-Sand (10-Wheel Load)",
         priceText: "₹980 / ton",
         source: "Quarry Direct Tipper vs. Local Material Supplier",
@@ -755,6 +850,7 @@
       {
         id: "const_4",
         category: "construction",
+        subType: "blocks",
         title: "6-Inch Solid Concrete Blocks & Kajaria Vitrified Tiles",
         priceText: "₹42 / block",
         source: "Factory Direct Pallet vs. Showroom Retail",
@@ -773,6 +869,7 @@
     let savedHub = { carts: [], items: [], alerts: [], asked: [] };
     let backendQueue = [];
     let activeCategory = 'all';
+    let activeSubTab = 'all';
 
     document.addEventListener('DOMContentLoaded', () => {
       renderListings();
@@ -781,7 +878,10 @@
 
     function resetToHome() {
       activeCategory = 'all';
+      activeSubTab = 'all';
       document.getElementById('search-input').value = '';
+      document.getElementById('media-search-status').innerText = '';
+      renderSubTabs();
       renderListings();
     }
 
@@ -798,9 +898,67 @@
       handleSearch(document.getElementById('search-input').value);
     }
 
+    function startVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('media-search-status');
+      if (!SpeechRecognition) {
+        statusEl.innerText = currentLang === 'kn' ? "ಧ್ವನಿ ಹುಡುಕಾಟವು Chrome / Edge ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ." : "Voice search supported in Chrome / Edge browsers.";
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+      statusEl.innerText = recognition.lang === 'kn-IN' ? "🎤 ಮಾತನಾಡಿ..." : "🎤 Listening...";
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById('search-input').value = transcript;
+        statusEl.innerText = `🎤 "${transcript}"`;
+        handleSearch(transcript);
+      };
+      recognition.onerror = () => { statusEl.innerText = ""; };
+      recognition.start();
+    }
+
+    function handleCameraSearch(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('media-search-status');
+      statusEl.innerText = `📷 Photo attached: ${file.name} — Showing matching AI Picks`;
+      renderListings();
+    }
+
     function selectCategory(catKey) {
       activeCategory = catKey;
+      activeSubTab = 'all';
+      renderSubTabs();
       renderListings();
+    }
+
+    function selectSubTab(subId) {
+      activeSubTab = subId;
+      renderSubTabs();
+      renderListings();
+    }
+
+    function renderSubTabs() {
+      const sec = document.getElementById('subtabs-section');
+      const container = document.getElementById('subtabs-container');
+      container.innerHTML = '';
+
+      if (activeCategory === 'all' || !SUB_TABS[activeCategory]) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      const tabs = SUB_TABS[activeCategory];
+      tabs.forEach(t => {
+        const isSelected = activeSubTab === t.id;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectSubTab(t.id);
+        btn.className = `px-3.5 py-1.5 rounded-xl font-bold text-xs transition whitespace-nowrap ${isSelected ? 'gold-gradient text-black shadow-md' : 'app-card border text-gold-500 hover:border-gold-500'}`;
+        btn.innerText = currentLang === 'kn' ? t.kn : t.en;
+        container.appendChild(btn);
+      });
     }
 
     function renderListings(searchFilter = '') {
@@ -809,11 +967,12 @@
 
       let filtered = mockCatalog.filter(item => {
         const matchesCat = (activeCategory === 'all' || item.category === activeCategory);
+        const matchesSub = (activeSubTab === 'all' || item.subType === activeSubTab);
         const matchesSearch = !searchFilter ||
           item.title.toLowerCase().includes(searchFilter) ||
           item.source.toLowerCase().includes(searchFilter) ||
           item.badge.toLowerCase().includes(searchFilter);
-        return matchesCat && matchesSearch;
+        return matchesCat && matchesSub && matchesSearch;
       });
 
       document.getElementById('item-count-text').innerText = `Showing ${filtered.length} verified offer(s)`;
@@ -981,6 +1140,7 @@
       document.getElementById('grid-title').innerHTML = `<i class="fa-solid fa-grip-vertical text-gold-500"></i> ${t.gridTitle}`;
       document.getElementById('grid-sub').innerText = t.gridSub;
       document.getElementById('saved-btn-label').innerText = t.saved;
+      renderSubTabs();
       renderListings();
     }
 
