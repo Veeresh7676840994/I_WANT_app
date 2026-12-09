@@ -88,7 +88,7 @@ class _IWantAppState extends State<IWantApp> {
 class CatalogItem {
   final String id;
   final String categoryKey;
-  final String subType; // "cab", "bus", "flight", "train", "hotel", "rental", "biryani", "phone", "bike"
+  final String subType;
   final String title;
   final String priceText;
   final String source;
@@ -170,7 +170,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber vs Rapido, Beach Resort, Dubai Flight)...',
+      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber, Meghana Biryani, Moto g57, Honda SP 125)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -179,7 +179,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್ vs ರಾಪಿಡೋ, ಬೀಚ್ ರೆಸಾರ್ಟ್, ದುಬೈ ಫ್ಲೈಟ್)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್, ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಮೋಟೋ g57, 2BHK)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -188,7 +188,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें (उदा: Ola vs Uber vs Rapido, Beach Resort, Dubai Flight)...',
+      'searchHint': 'AI से पूछें (उदा: Ola vs Uber, Biryani, Moto g57, Honda SP 125)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -197,16 +197,16 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber vs Rapido, Beach Resort)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber, Biryani, Moto g57)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
-      'profile': 'ప్రొఫైል',
+      'profile': 'ప్రొఫైల్',
       'home': 'హోమ్',
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber vs Rapido, Beach Resort)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber, Biryani, Moto g57)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -215,7 +215,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber vs Rapido, Beach Resort)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber, Biryani, Moto g57)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -225,14 +225,14 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   };
 
   final List<CatalogItem> catalog = [
-    // 1. Travels - Ola vs Uber vs Rapido Cabs (City Route)
+    // 1. Travels, Cabs, Flights & Stays
     CatalogItem(
       id: 'tr_cab_1',
       categoryKey: 'travels',
       subType: 'cab',
       title: 'City Ride • Koramangala to Kempegowda International Airport (42 km)',
       priceText: '₹580',
-      source: 'Ola Cabs vs. Uber vs. Rapido Auto/Cab Direct Comparison',
+      source: 'Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison',
       badge: '★ AI PICK: Rapido Cab (₹580)',
       bestValuePlatform: 'Rapido Cab (Zero Peak Surge Charge - Net ₹580)',
       aiSuggestion: 'AI PICK SUGGESTION: Rapido Cab is the Best Value to Buy at ₹580 (Zero surge fee). Uber Sedan is ₹690 and Ola Prime AC is ₹740 due to 1.3x airport peak surge.',
@@ -244,8 +244,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Ola Cabs Prime AC', 'price': '₹740', 'eta': '5 Mins Pickup', 'note': 'Includes 1.3x peak airport surge', 'isBest': 'false'},
       ],
     ),
-
-    // 2. Travels - Beachside & Luxury Stays / Hotels
     CatalogItem(
       id: 'tr_hotel_1',
       categoryKey: 'travels',
@@ -267,8 +265,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Booking.com', 'price': '₹5,800/night', 'eta': 'Instant Confirmation', 'note': 'Standard OTA rate', 'isBest': 'false'},
       ],
     ),
-
-    // 3. Travels - AC Sleeper Bus
     CatalogItem(
       id: 'tr_bus_1',
       categoryKey: 'travels',
@@ -287,8 +283,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'redBus App', 'price': '₹1,320', 'eta': 'Departs 10:15 PM', 'note': 'Includes ₹45 agent convenience charge', 'isBest': 'false'},
       ],
     ),
-
-    // 4. Travels - Flights
     CatalogItem(
       id: 'tr_flight_1',
       categoryKey: 'travels',
@@ -307,8 +301,6 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Emirates Direct Official', 'price': '₹18,900', 'eta': '3h 35m Non-stop', 'note': 'Full gourmet meal + 35 kg baggage', 'isBest': 'false'},
       ],
     ),
-
-    // 5. Travels - Train Booking Apps
     CatalogItem(
       id: 'tr_train_1',
       categoryKey: 'travels',
@@ -327,7 +319,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       ],
     ),
 
-    // 6. Food Delivery
+    // 2. Food Delivery App Portal
     CatalogItem(
       id: 'fd_1',
       categoryKey: 'food',
@@ -343,10 +335,47 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'Direct Restaurant Takeaway / Ownly App', 'price': '₹340', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free extra salan + zero surge fee', 'isBest': 'true'},
         {'dealer': 'Zomato Delivery', 'price': '₹395', 'eta': '32 Mins', 'note': 'Includes ₹35 packaging + platform fee', 'isBest': 'false'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹405', 'eta': '35 Mins', 'note': 'Includes ₹45 delivery + rain surge fee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'fd_2',
+      categoryKey: 'food',
+      subType: 'biryani',
+      title: 'Empire Restaurant - Since 1966 • Special Chicken Grill & Biryani Combo',
+      priceText: '₹350',
+      source: 'Zomato vs. Swiggy vs. Empire Direct App',
+      badge: '★ AI PICK: Empire Direct',
+      bestValuePlatform: 'Empire Direct App (Flat ₹50 Off + Free Delivery)',
+      aiSuggestion: 'AI PICK SUGGESTION: Empire Direct App is the Best Value to Buy at ₹350 with flat ₹50 direct coupon. Zomato & Swiggy charge ₹420+ after surge fees.',
+      analysis: 'Signature Empire Grill • Includes Mint Chutney & Salan • Late Night 2 AM Delivery',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Empire Direct Delivery', 'price': '₹350', 'eta': '35 Mins', 'note': '★ AI PICK & BEST VALUE: Flat ₹50 direct discount', 'isBest': 'true'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹420', 'eta': '40 Mins', 'note': 'Includes delivery + distance fee', 'isBest': 'false'},
+        {'dealer': 'Zomato Delivery', 'price': '₹415', 'eta': '38 Mins', 'note': 'Standard packaging fee applied', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'fd_3',
+      categoryKey: 'food',
+      subType: 'burger',
+      title: 'Burger King • Veg Whopper Meal + Crispy Fries & Drink',
+      priceText: '₹200',
+      source: 'Zomato vs. Swiggy vs. BK Direct Delivery',
+      badge: '★ AI PICK: Zomato Pro',
+      bestValuePlatform: 'Zomato (50% Off Coupon - Net ₹200 for One)',
+      aiSuggestion: 'AI PICK SUGGESTION: Zomato offers the Best Value to Buy at ₹200 using 50% Off code "WELCOME50". Swiggy is ₹240.',
+      analysis: 'Flame grilled patty • Free Coke refill in-store • 30 min SLA',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Zomato Deals', 'price': '₹200', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 50% Off coupon applied', 'isBest': 'true'},
+        {'dealer': 'BK Direct App', 'price': '₹220', 'eta': '25 Mins', 'note': 'Free Crown + Crown points', 'isBest': 'false'},
+        {'dealer': 'Swiggy Super', 'price': '₹240', 'eta': '32 Mins', 'note': 'Includes ₹40 delivery fee', 'isBest': 'false'},
       ],
     ),
 
-    // 7. Electronics
+    // 3. Smartphones & Electronics
     CatalogItem(
       id: 'el_phone_1',
       categoryKey: 'electronics',
@@ -362,10 +391,29 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       quotes: [
         {'dealer': 'Flipkart Super Deals', 'price': '₹20,899', 'eta': 'Tomorrow', 'note': '★ AI PICK & BEST VALUE: Flat ₹1,100 bank discount', 'isBest': 'true'},
         {'dealer': 'Amazon India', 'price': '₹21,999', 'eta': '2 Days', 'note': 'Exchange bonus up to ₹3,000', 'isBest': 'false'},
+        {'dealer': 'Nearby Brand Store (Koramangala)', 'price': '₹21,499', 'eta': 'Instant Pickup', 'note': 'Includes free tempered glass + back cover', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'el_phone_2',
+      categoryKey: 'electronics',
+      subType: 'phone',
+      title: 'Samsung Galaxy S24 Ultra 5G (256GB)',
+      priceText: '₹1,19,999',
+      source: 'Amazon India vs. Flipkart vs. Nearby Brand Store • Indiranagar',
+      badge: '★ AI PICK: Nearby Store',
+      bestValuePlatform: 'Nearby Brand Store (Instant ₹8,000 Cashback + Free Case)',
+      aiSuggestion: 'AI PICK SUGGESTION: Nearby Brand Store is the Best Value to Buy (Instant ₹8,000 Cashback + Free Armor Case + Instant Handover).',
+      analysis: 'Authorized service hub < 2.5 km • 1-yr brand warranty • Direct Store Pickup',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Indiranagar Brand Store', 'price': '₹1,19,999', 'eta': 'Instant Pickup', 'note': '★ AI PICK & BEST VALUE: Free case + ₹8k cashback', 'isBest': 'true'},
+        {'dealer': 'Amazon India Deals', 'price': '₹1,20,999', 'eta': 'Tomorrow', 'note': 'No-cost EMI 12 months', 'isBest': 'false'},
+        {'dealer': 'Flipkart Deals', 'price': '₹1,21,500', 'eta': '2 Days', 'note': 'Standard exchange offer', 'isBest': 'false'},
       ],
     ),
 
-    // 8. Vehicles
+    // 4. Bikes, Cars & Vehicles
     CatalogItem(
       id: 'veh_1',
       categoryKey: 'vehicles',
@@ -374,32 +422,102 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
       priceText: '₹1,04,500',
       source: 'Verified Showroom • Indiranagar, Bengaluru',
       badge: '★ AI PICK: Ananda Honda',
+      bestValuePlatform: 'Ananda Honda (First Year Roadside Assist Included)',
       aiSuggestion: 'AI PICK SUGGESTION: Ananda Honda is the Best Value to Buy (₹1,03,800 + Immediate Delivery + First Year Roadside Assist).',
       analysis: 'Avg service ₹950/interval • 65 kmpl • 5-yr engine warranty',
       isAiPick: true,
       quotes: [
         {'dealer': 'Ananda Honda (Indiranagar)', 'price': '₹1,03,800', 'eta': 'Immediate', 'note': '★ AI PICK & BEST VALUE: First year roadside assist included', 'isBest': 'true'},
+        {'dealer': 'Surakshaa Motors (HSR Layout)', 'price': '₹1,04,500', 'eta': '2 Days', 'note': 'Free helmet + seat cover', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'veh_2',
+      categoryKey: 'vehicles',
+      subType: 'car',
+      title: 'Maruti Suzuki Swift ZXi',
+      priceText: '₹8,95,000',
+      source: 'Kalyani Nexa / Arena • Indiranagar, Bengaluru',
+      badge: '★ AI PICK: Kalyani Nexa',
+      bestValuePlatform: 'Kalyani Nexa (Zero-Dep + RTI Insurance Included)',
+      aiSuggestion: 'AI PICK SUGGESTION: Kalyani Nexa is the Best Value to Buy (₹8,95,000 including Zero-Dep Insurance + Return to Invoice).',
+      analysis: '1st 3 free services • ₹4,200/yr maintenance reserve • KA RTO tax + EMI',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Kalyani Nexa (Indiranagar)', 'price': '₹8,95,000', 'eta': '3 Days', 'note': '★ AI PICK & BEST VALUE: Zero-dep + RTI insurance included', 'isBest': 'true'},
+        {'dealer': 'Pratham Motors (Whitefield)', 'price': '₹8,98,000', 'eta': '5 Days', 'note': 'Includes rain visor & mud flaps', 'isBest': 'false'},
       ],
     ),
 
-    // 9. Properties
+    // 5. Water Delivery App
     CatalogItem(
-      id: 'prop_1',
-      categoryKey: 'properties',
-      subType: 'rental',
-      title: '2BHK Independent Floor • HSR Layout / Electronic City',
-      priceText: '₹18,500/mo',
-      source: 'City Inside • Near Main Road • Near Namma Metro & BMTC Bus Stop',
-      badge: '★ AI PICK: Direct Owner',
-      aiSuggestion: 'AI PICK SUGGESTION: Direct Owner Listing is the Best Value to Buy/Rent (Zero Brokerage saves ₹18,500 upfront).',
-      analysis: '2BHK Rate ₹28/sq.ft • Cauvery Water + Borewell • No Brokerage',
+      id: 'wt_1',
+      categoryKey: 'water',
+      subType: '20l_can',
+      title: '20L RO Mineral Water Can Subscription (30 Cans)',
+      priceText: '₹1,050 / mo',
+      source: 'ISI Certified RO Plant • HSR Layout / BTM / Indiranagar',
+      badge: '★ AI PICK: HSR Aqua Pure',
+      bestValuePlatform: 'HSR Aqua Pure Agency (Free Dispenser Sanitization)',
+      aiSuggestion: 'AI PICK SUGGESTION: HSR Aqua Pure is the Best Value to Buy (₹1,050/mo including daily 7 AM delivery + monthly sanitization).',
+      analysis: 'TDS 65 ppm tested • Free dispenser sanitization • Daily 7 AM doorstep delivery',
       isAiPick: true,
-      isCity: true,
-      nearMetro: true,
-      nearMainRoad: true,
-      nearBusStop: true,
       quotes: [
-        {'dealer': 'Direct Owner Listing', 'price': '₹18,500/mo', 'eta': 'Immediate Move-In', 'note': '★ AI PICK & BEST VALUE: Deposit 3 months • Zero Brokerage', 'isBest': 'true'},
+        {'dealer': 'HSR Aqua Pure Agency', 'price': '₹1,050', 'eta': 'Daily 7:00 AM', 'note': '★ AI PICK & BEST VALUE: Includes dispenser sanitization', 'isBest': 'true'},
+        {'dealer': 'Koramangala Water Hub', 'price': '₹1,020', 'eta': 'Morning Slot', 'note': 'Refill exchange guarantee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'wt_2',
+      categoryKey: 'water',
+      subType: 'tanker',
+      title: '6,000 Litres RO Mineral Water Tanker',
+      priceText: '₹1,200',
+      source: 'Verified Commercial Tanker • Electronic City / Sarjapur',
+      badge: '★ AI PICK: Cauvery Water Express',
+      bestValuePlatform: 'Cauvery Water Express (60 Mins Delivery SLA)',
+      aiSuggestion: 'AI PICK SUGGESTION: Cauvery Water Express offers the Best Value (₹1,200 with guaranteed 60-min delivery).',
+      analysis: 'TDS tested < 120 ppm • Stainless steel food-grade tanker',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Cauvery Water Express', 'price': '₹1,200', 'eta': '60 Mins', 'note': '★ AI PICK & BEST VALUE: Guaranteed 60-min delivery', 'isBest': 'true'},
+        {'dealer': 'Hydro Pure Tankers', 'price': '₹1,350', 'eta': '90 Mins', 'note': 'Standard delivery rate', 'isBest': 'false'},
+      ],
+    ),
+
+    // 6. Construction Materials
+    CatalogItem(
+      id: 'cm_1',
+      categoryKey: 'construction',
+      subType: 'cement',
+      title: 'UltraTech OPC 53 Grade Cement (50 Bags)',
+      priceText: '₹18,250',
+      source: 'Wholesale Yard Depot • Peenya Industrial Area',
+      badge: '★ AI PICK: Peenya Depot',
+      bestValuePlatform: 'Peenya Wholesale Depot (Free Unloading within 15 km)',
+      aiSuggestion: 'AI PICK SUGGESTION: Peenya Wholesale Depot is the Best Value to Buy (₹18,250 with free unloading & weighbridge slip).',
+      analysis: 'Fresh batch < 10 days • Same-day unloading tipper support • GST weighbridge slip',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Peenya Wholesale Depot', 'price': '₹18,250', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Free unloading within 15 km', 'isBest': 'true'},
+        {'dealer': 'City Building Hub', 'price': '₹18,900', 'eta': 'Tomorrow', 'note': 'Unloading charges ₹350 extra', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'cm_2',
+      categoryKey: 'construction',
+      subType: 'steel',
+      title: 'Indus TMT Steel Bars Fe-550D (12mm - 1 Ton)',
+      priceText: '₹56,500',
+      source: 'Peenya Steel Yard Direct • Bengaluru',
+      badge: '★ AI PICK: Peenya Yard',
+      bestValuePlatform: 'Peenya Steel Yard Direct (BIS Standard Certified)',
+      aiSuggestion: 'AI PICK SUGGESTION: Peenya Steel Yard Direct is the Best Value to Buy (₹56,500/ton with free crane unloading).',
+      analysis: 'Fe-550D High Ductility • BIS Certified • Direct Mill Batch',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'Peenya Steel Yard Direct', 'price': '₹56,500', 'eta': 'Same Day', 'note': '★ AI PICK & BEST VALUE: Free crane unloading', 'isBest': 'true'},
+        {'dealer': 'National TMT Depot', 'price': '₹58,200', 'eta': 'Tomorrow', 'note': 'Transportation extra ₹800', 'isBest': 'false'},
       ],
     ),
   ];
