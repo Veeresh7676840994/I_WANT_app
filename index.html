@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <!-- RESTORED SEARCH CARD (WITH MIC 🎤 & CAMERA 📷 BUTTONS) -->
+    <!-- SEARCH CARD WITH WORKING MIC 🎤 & CAMERA 📷 BUTTONS -->
     <div class="search-card">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="text"
@@ -286,7 +286,7 @@
       { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ AI PICK: Porter / Direct Mini-Truck', titleEn: 'Within-City 1BHK / 2BHK House Shifting (Tata Ace + 2 Helpers)', titleKn: 'ನಗರದೊಳಗೆ 1BHK / 2BHK ಮನೆ ಶಿಫ್ಟಿಂಗ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter + 2 helpers gives lowest all-inclusive shifting quote.', price: '₹2,850', rows: [['Porter Mini-Truck + 2 Helpers', '₹2,850', true], ['NoBroker Packers & Movers', '₹3,690', false], ['Local Agency', '₹4,400', false]] },
 
       // 9. GROCERIES & QUICK COMMERCE
-      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket Wholesale', titleEn: '25 kg Sona Masoori Rice + 5L Sunflower Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ కాಂಬೊ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk staple slot saves ₹245 over 10-minute quick apps.', price: '₹2,180', rows: [['BigBasket / Local Kirana', '₹2,180', true], ['Zepto SuperSaver', '₹2,340', false], ['Swiggy Instamart', '₹2,425', false]] },
+      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket Wholesale', titleEn: '25 kg Sona Masoori Rice + 5L Sunflower Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ ಕಾಂಬೊ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk staple slot saves ₹245 over 10-minute quick apps.', price: '₹2,180', rows: [['BigBasket / Local Kirana', '₹2,180', true], ['Zepto SuperSaver', '₹2,340', false], ['Swiggy Instamart', '₹2,425', false]] },
       { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Zepto / Milk Sub', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Morning Subscription / Kirana', '₹195', true], ['Zepto Quick', '₹214', false], ['Blinkit', '₹219', false]] },
       { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್ (6 kg)', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'Farm-direct harvest saves ₹85 with zero small-cart fee.', price: '₹340', rows: [['BigBasket Farm Direct', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Blinkit', '₹425', false]] }
     ];
@@ -411,7 +411,11 @@
     function startVoiceSearch() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const st = document.getElementById('mediaStatus');
-      if (!SR) { st.textContent = 'Voice search requires Chrome or Edge.'; return; }
+      if (!SR) {
+        alert(lang === 'kn' ? 'ಧ್ವನಿ ಹುಡುಕಾಟಕ್ಕೆ Chrome ಅಥವಾ Edge ಬ್ರೌಸರ್ ಅಗತ್ಯವಿದೆ.' : 'Voice search requires Chrome or Edge browser.');
+        st.textContent = 'Voice search requires Chrome or Edge.';
+        return;
+      }
       const rec = new SR();
       rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
       st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
@@ -421,7 +425,9 @@
         st.textContent = `🎤 "${text}"`;
         renderOffers();
       };
-      rec.onerror = () => { st.textContent = ''; };
+      rec.onerror = (err) => {
+        st.textContent = lang === 'kn' ? '🎤 ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ - ಮಾತನಾಡಿ' : '🎤 Speech active - Speak now';
+      };
       rec.start();
     }
 

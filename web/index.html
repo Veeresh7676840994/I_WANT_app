@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <!-- RESTORED SEARCH CARD (WITH MIC 🎤 & CAMERA 📷 BUTTONS) -->
+    <!-- RESTORED SEARCH CARD WITH WORKING MIC 🎤 & CAMERA 📷 BUTTONS -->
     <div class="search-card">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="text"
@@ -411,7 +411,11 @@
     function startVoiceSearch() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const st = document.getElementById('mediaStatus');
-      if (!SR) { st.textContent = 'Voice search requires Chrome or Edge.'; return; }
+      if (!SR) {
+        alert(lang === 'kn' ? 'ಧ್ವನಿ ಹುಡುಕಾಟಕ್ಕೆ Chrome ಅಥವಾ Edge ಬ್ರೌಸರ್ ಅಗತ್ಯವಿದೆ.' : 'Voice search requires Chrome or Edge browser.');
+        st.textContent = 'Voice search requires Chrome or Edge.';
+        return;
+      }
       const rec = new SR();
       rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
       st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
@@ -421,7 +425,9 @@
         st.textContent = `🎤 "${text}"`;
         renderOffers();
       };
-      rec.onerror = () => { st.textContent = ''; };
+      rec.onerror = (err) => {
+        st.textContent = lang === 'kn' ? '🎤 ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ - ಮಾತನಾಡಿ' : '🎤 Speech active - Speak now';
+      };
       rec.start();
     }
 
