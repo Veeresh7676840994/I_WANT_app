@@ -170,7 +170,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
   final Map<AppLanguage, Map<String, String>> translations = {
     AppLanguage.en: {
       'tagline': 'ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.',
-      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber, Meghana Biryani, Moto g57, Honda SP 125)...',
+      'searchHint': 'Ask AI what you want (e.g. Ola vs Uber, Meghana Biryani, Empire, Moto g57, Honda SP 125)...',
       'categoriesTitle': 'Explore Category Portals',
       'savedHub': 'Saved Hub',
       'reports': 'Enquiries & Reports',
@@ -179,7 +179,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.kn: {
       'tagline': 'ಒಂದು ಸರ್ಚ್. ಹಲವು ಆಯ್ಕೆಗಳು. ಅತ್ಯುತ್ತಮ ಆಯ್ಕೆ ಮಾಡಿ.',
-      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್, ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಮೋಟೋ g57, 2BHK)...',
+      'searchHint': 'AI ಯನ್ನು ಕೇಳಿ (ಉದಾ: ಓಲಾ vs ಉಬರ್, ಮೇಘನಾ ಬಿರಿಯಾನಿ, ಎಂಪೈರ್, ಮೋಟೋ g57)...',
       'categoriesTitle': 'ವಿಭಾಗಗಳು & ಪೋರ್ಟಲ್‌ಗಳು',
       'savedHub': 'ಉಳಿಸಲಾದ ಹಬ್',
       'reports': 'ವರದಿಗಳು',
@@ -188,7 +188,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.hi: {
       'tagline': 'एक खोज। अनेक विकल्प। सर्वश्रेष्ठ चुनें।',
-      'searchHint': 'AI से पूछें (उदा: Ola vs Uber, Biryani, Moto g57, Honda SP 125)...',
+      'searchHint': 'AI से पूछें (उदा: Ola vs Uber, Meghana Biryani, Empire, Moto g57)...',
       'categoriesTitle': 'श्रेणियाँ और पोर्टल',
       'savedHub': 'सेव किया गया',
       'reports': 'रिपोर्ट्स',
@@ -197,7 +197,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.te: {
       'tagline': 'ఒక శోధన. అనేక ఎంపికలు. ఉత్తమమైనదాన్ని ఎంచుకోండి.',
-      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber, Biryani, Moto g57)...',
+      'searchHint': 'మీకు కావలసినది AI ని అడగండి (ఉదా: Ola vs Uber, Meghana Biryani)...',
       'categoriesTitle': 'వర్గాలు & పోర్టల్‌లు',
       'savedHub': 'సేవ్ చేసినవి',
       'reports': 'నివేదికలు',
@@ -206,7 +206,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ta: {
       'tagline': 'ஒரு தேடல். பல አማர்வுகள். சிறந்ததைத் தேர்ந்தெடுக்கவும்.',
-      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber, Biryani, Moto g57)...',
+      'searchHint': 'AI இடம் கேட்கவும் (எ.கா. Ola vs Uber, Meghana Biryani)...',
       'categoriesTitle': 'பிரிவுகள் மற்றும் போர்ட்டல்கள்',
       'savedHub': 'சேமிக்கப்பட்டவை',
       'reports': 'அறிக்கைகள்',
@@ -215,7 +215,7 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
     },
     AppLanguage.ml: {
       'tagline': 'ഒരു തിരച്ചിൽ. നിരവധിയായ ഓപ്ഷനുകൾ. മികച്ചത് തിരഞ്ഞെടുക്കുക.',
-      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber, Biryani, Moto g57)...',
+      'searchHint': 'AI-യോട് ചോദിക്കുക (ഉദാ: Ola vs Uber, Meghana Biryani)...',
       'categoriesTitle': 'വിഭാഗങ്ങളും പോർട്ടലുകളും',
       'savedHub': 'സേവ് ചെയ്തവ',
       'reports': 'റിപ്പോർട്ടുകൾ',
@@ -372,6 +372,24 @@ class _IWantHomeScreenState extends State<IWantHomeScreen> {
         {'dealer': 'Zomato Deals', 'price': '₹200', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: 50% Off coupon applied', 'isBest': 'true'},
         {'dealer': 'BK Direct App', 'price': '₹220', 'eta': '25 Mins', 'note': 'Free Crown + Crown points', 'isBest': 'false'},
         {'dealer': 'Swiggy Super', 'price': '₹240', 'eta': '32 Mins', 'note': 'Includes ₹40 delivery fee', 'isBest': 'false'},
+      ],
+    ),
+    CatalogItem(
+      id: 'fd_4',
+      categoryKey: 'food',
+      subType: 'burger',
+      title: 'KFC • Hot & Crispy 4-Piece Bucket + Dip',
+      priceText: '₹399',
+      source: 'Zomato vs. Swiggy vs. KFC Direct App',
+      badge: '★ AI PICK: KFC Direct App',
+      bestValuePlatform: 'KFC Direct App (Free 2-pc Hot Wings Addon)',
+      aiSuggestion: 'AI PICK SUGGESTION: KFC App gives the Best Value to Buy (₹399 + Free 2-piece Hot Wings addon worth ₹110).',
+      analysis: '100% Original Secret Recipe • Fresh hot thermal bag',
+      isAiPick: true,
+      quotes: [
+        {'dealer': 'KFC Direct App', 'price': '₹399', 'eta': '30 Mins', 'note': '★ AI PICK & BEST VALUE: Free 2-pc wings addon', 'isBest': 'true'},
+        {'dealer': 'Zomato Deals', 'price': '₹449', 'eta': '35 Mins', 'note': 'Includes packing charge', 'isBest': 'false'},
+        {'dealer': 'Swiggy Delivery', 'price': '₹459', 'eta': '35 Mins', 'note': 'Standard delivery fee', 'isBest': 'false'},
       ],
     ),
 
