@@ -29,120 +29,92 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); transition: 0.2s; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 16px 64px; }
 
+    /* Top Bar */
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo { display: flex; align-items: center; gap: 10px; }
     .logo-badge { background: var(--gold); color: var(--gold-fg); font-weight: 800; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; }
     .logo h1 { color: var(--gold); font-size: 1.55rem; }
     .sub-tag { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
-
     .controls { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .pill.active, .pill:hover { border-color: var(--gold); }
     .pill.active { background: var(--gold); color: var(--gold-fg); }
 
-    /* Search Box with Mic & Camera */
-    .search-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 22px; }
+    /* Search Card */
+    .search-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 22px; }
     .search-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-input { flex: 1; min-width: 220px; background: var(--elevated); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; outline: none; }
+    .search-input { flex: 1; min-width: 210px; background: var(--elevated); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; outline: none; }
     .search-input:focus { border-color: var(--gold); }
-    .media-btn { background: var(--elevated); color: var(--gold); border: 1px solid var(--border); border-radius: 12px; width: 44px; height: 44px; font-size: 1.15rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
-    .media-btn:hover { border-color: var(--gold); background: rgba(234,179,8,0.12); }
+    .media-btn { background: var(--elevated); color: var(--gold); border: 1px solid var(--border); border-radius: 12px; width: 44px; height: 44px; font-size: 1.15rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .media-btn:hover { border-color: var(--gold); }
     .btn-gold { background: var(--gold); color: var(--gold-fg); border: none; border-radius: 12px; padding: 12px 20px; font-weight: 800; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
-    #mediaStatus { color: var(--gold); font-size: 0.82rem; font-weight: 700; margin-top: 8px; min-height: 18px; text-align: center; }
+    #mediaStatus { color: var(--gold); font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
+    .trending-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .trend-chip { background: var(--elevated); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .trend-chip:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Quick Chips */
-    .chips-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 0.8rem; }
-    .chip-btn { background: var(--elevated); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
-    .chip-btn:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* 9 Explore Portals Grid (3x3) */
+    /* 3x3 Portal Grid */
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .sec-head h2 { font-size: 1.1rem; color: var(--gold); font-weight: 800; }
-    .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .sec-head h2 { font-size: 1.08rem; color: var(--gold); }
+    .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
     @media (max-width: 900px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .portal-grid { grid-template-columns: 1fr; } }
 
-    .portal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: 0.15s; }
-    .portal-card:hover, .portal-card.selected { border-color: var(--gold); background: var(--elevated); box-shadow: 0 0 12px rgba(234,179,8,0.2); }
-    .portal-icon { font-size: 1.5rem; background: rgba(234,179,8,0.14); padding: 8px; border-radius: 10px; flex-none: true; }
-    .portal-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
-    .portal-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+    .portal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: 0.15s; }
+    .portal-card:hover, .portal-card.selected { border-color: var(--gold); background: var(--elevated); }
+    .portal-icon { font-size: 1.45rem; background: rgba(234,179,8,0.14); padding: 8px; border-radius: 10px; }
+    .portal-title { font-weight: 800; font-size: 0.93rem; margin-bottom: 3px; }
+    .portal-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
 
-    /* Separate Sub-Category Tabs */
-    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    /* Sub-Tabs */
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .sub-tab { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .sub-tab.active { background: var(--gold); color: var(--gold-fg); border-color: var(--gold); }
+
+    /* Dynamic Travel Location / Quotation Box */
+    .route-box { background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+    .route-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .route-inputs { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+    .loc-field { display: flex; align-items: center; gap: 8px; background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 4px 12px; }
+    .loc-field input { flex: 1; background: transparent; border: none; color: var(--text); padding: 10px 4px; font-size: 0.92rem; outline: none; }
 
     /* Offer Cards */
     .offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
     .offer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .offer-card:hover { border-color: rgba(234,179,8,0.5); }
     .offer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .ai-badge { background: rgba(234,179,8,0.15); color: var(--gold); font-size: 0.74rem; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
     .price { color: var(--green); font-weight: 800; font-size: 1rem; white-space: nowrap; }
-    .offer-title { font-weight: 800; font-size: 1rem; margin-top: 4px; }
-    .offer-sub { color: var(--muted); font-size: 0.82rem; }
-    .ai-tip { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.3); color: var(--gold); border-radius: 10px; padding: 9px 11px; font-size: 0.79rem; line-height: 1.38; font-weight: 600; }
+    .offer-title { font-weight: 800; font-size: 0.98rem; margin-top: 4px; }
+    .offer-sub { color: var(--muted); font-size: 0.8rem; }
+    .ai-tip { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.3); color: var(--gold); border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; line-height: 1.38; }
     .card-btns { display: flex; gap: 8px; margin-top: 4px; }
     .card-btns button { flex: 1; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .btn-save { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-save.saved { border-color: var(--green); color: var(--green); }
 
-    /* Modal with Platform Icons & Open App Link */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
     .modal-bg.open { display: flex; }
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 620px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
-    .comp-row {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .comp-row { background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .comp-row.best { border-color: var(--gold); }
     .comp-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .app-icon-chip {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(234, 179, 8, 0.14);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
+    .app-icon-chip { width: 32px; height: 32px; border-radius: 8px; background: rgba(234,179,8,0.14); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
     .comp-right { display: flex; align-items: center; gap: 10px; }
-    .direct-app-link {
-      background: var(--gold);
-      color: var(--gold-fg);
-      text-decoration: none;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: 0.15s;
-    }
-    .direct-app-link:hover { opacity: 0.9; transform: translateY(-1px); }
+    .direct-app-link { background: var(--gold); color: var(--gold-fg); text-decoration: none; font-size: 0.76rem; font-weight: 800; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- TOP BAR -->
     <div class="topbar">
-      <div onclick="resetToHome()">
+      <div>
         <div class="logo">
           <h1>I WANT</h1>
           <span class="logo-badge">WEB</span>
         </div>
-        <div class="sub-tag" id="tagline">ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.</div>
+        <div class="sub-tag">ONE SEARCH. MANY OPTIONS. CHOOSE THE BEST.</div>
       </div>
       <div class="controls">
         <button class="pill" id="themeBtn" onclick="toggleTheme()">☀️ White & Gold</button>
@@ -152,106 +124,69 @@
       </div>
     </div>
 
-    <!-- SEARCH CARD -->
+    <!-- Search Bar with Mic & Camera -->
     <div class="search-card">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="text"
-          placeholder="Ask AI what you want (e.g. Cabs, Samsung phone, Rameshwaram Cafe, 20L Water)..."
-          oninput="runSearch()" onkeydown="if(event.key==='Enter') runSearch()" />
+          placeholder="Ask AI what you want (e.g. Cabs, Samsung phone, 20 litre water, Cement)..."
+          onkeydown="if(event.key==='Enter') runSearch()" />
         <button type="button" class="media-btn" title="Voice Search" onclick="startVoiceSearch()">🎤</button>
         <button type="button" class="media-btn" title="Camera Search" onclick="document.getElementById('camInput').click()">📷</button>
         <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamSearch(event)" />
         <button type="button" class="btn-gold" onclick="runSearch()">Search →</button>
       </div>
       <div id="mediaStatus"></div>
-
-      <!-- TRENDING CHIPS -->
-      <div class="chips-row">
-        <span style="color:var(--muted); font-weight:700; font-size:0.75rem; text-transform:uppercase;">Trending:</span>
-        <button class="chip-btn" onclick="triggerChipSearch('Cabs')">Cabs</button>
-        <button class="chip-btn" onclick="triggerChipSearch('Samsung phone')">Samsung Phone</button>
-        <button class="chip-btn" onclick="triggerChipSearch('Rameshwaram Cafe')">Rameshwaram Cafe</button>
-        <button class="chip-btn" onclick="triggerChipSearch('AquaPure 20L Water')">AquaPure 20L Water</button>
-        <button class="chip-btn" onclick="triggerChipSearch('UltraTech Cement')">UltraTech Cement</button>
+      <div class="trending-row">
+        <span style="color:var(--muted); font-size:0.75rem; font-weight:700;">TRENDING:</span>
+        <button type="button" class="trend-chip" onclick="quickSearch('Cabs')">Cabs</button>
+        <button type="button" class="trend-chip" onclick="quickSearch('Samsung Phone')">Samsung Phone</button>
+        <button type="button" class="trend-chip" onclick="quickSearch('Rameshwaram Cafe')">Rameshwaram Cafe</button>
+        <button type="button" class="trend-chip" onclick="quickSearch('AquaPure 20L Water')">AquaPure 20L Water</button>
+        <button type="button" class="trend-chip" onclick="quickSearch('UltraTech Cement')">UltraTech Cement</button>
       </div>
     </div>
 
-    <!-- 9 CATEGORY PORTALS (3x3 GRID) -->
+    <!-- 9 Category Portals (3x3 Grid) -->
     <div class="sec-head">
       <h2 id="portalHeading">Explore Category Portals</h2>
-      <span style="color:var(--muted); font-size:0.8rem;" id="countLabel"></span>
+      <span style="color:var(--muted); font-size:0.82rem;" id="countLabel"></span>
     </div>
     <div class="portal-grid" id="portalGrid"></div>
 
-    <!-- SEPARATE SUB-CATEGORY TABS -->
+    <!-- Sub-Category Tabs -->
     <div class="sub-tabs" id="subTabs"></div>
 
-    <!-- MODE-AWARE TRAVEL & QUOTATION CALCULATOR BAR -->
-    <div id="rideLocationBox" style="display:none; background:var(--surface); border:1px solid var(--gold); border-radius:16px; padding:16px; margin-bottom:20px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <span style="color:var(--gold); font-weight:800; font-size:0.9rem;" id="rideBoxTitle">📍 Select Pickup & Drop Location (Bike-Taxi • Auto • Cab • Intercity)</span>
-        <button type="button" class="pill" style="padding:4px 10px; font-size:0.75rem;" onclick="useCurrentGpsLocation()" id="gpsBtn">🎯 Use Current Location</button>
+    <!-- Mode-Aware Travel Pickup/Drop & Quotation Box -->
+    <div class="route-box" id="rideLocationBox">
+      <div class="route-head">
+        <span style="color:var(--gold); font-weight:800; font-size:0.9rem;" id="routeBoxTitle">📍 Select Pickup & Drop Location (Bike-Taxi • Auto • Cab)</span>
+        <button type="button" class="pill" style="padding:4px 10px; font-size:0.75rem;" onclick="useCurrentGps()">🎯 Use Current Location</button>
       </div>
-
-      <datalist id="karnatakaLocations">
-        <option value="Majestic (Kempegowda Bus Station), Bengaluru"></option>
-        <option value="Electronic City Phase 1, Bengaluru"></option>
-        <option value="Koramangala 4th Block, Bengaluru"></option>
-        <option value="Kempegowda International Airport (BLR)"></option>
-        <option value="Yelahanka New Town, Bengaluru"></option>
-        <option value="Indiranagar 100 Feet Road, Bengaluru"></option>
-        <option value="Whitefield ITPL, Bengaluru"></option>
-        <option value="Hebbal Flyover, Bengaluru"></option>
-        <option value="Silk Board Junction, Bengaluru"></option>
-        <option value="Marathahalli Bridge, Bengaluru"></option>
-        <option value="BTM Layout 2nd Stage, Bengaluru"></option>
-        <option value="Jayanagar 4th Block, Bengaluru"></option>
-        <option value="Rajajinagar, Bengaluru"></option>
-        <option value="Mumbai (BOM), Maharashtra"></option>
-        <option value="Dubai (DXB), UAE"></option>
-        <option value="Delhi (DEL), National Capital Region"></option>
-        <option value="Hyderabad (HYD), Telangana"></option>
-        <option value="Chennai (MAS), Tamil Nadu"></option>
-        <option value="Mysuru City Bus Stand"></option>
-        <option value="Hubballi Junction"></option>
-        <option value="Belagavi Central"></option>
-        <option value="Koppal Town"></option>
-        <option value="Gokarna Kudle Beach"></option>
-        <option value="Mangaluru Central"></option>
-        <option value="Goa (Panjim / Calangute)"></option>
-        <option value="Rajasthan (Jaipur / Jodhpur)"></option>
-      </datalist>
-
-      <div style="display:flex; flex-direction:column; gap:10px; max-width:680px;">
-        <div style="display:flex; align-items:center; gap:8px; background:var(--elevated); border:1px solid var(--border); border-radius:12px; padding:4px 12px;">
-          <span style="font-size:1.1rem;">📍</span>
-          <input id="pickupInput" list="karnatakaLocations" type="text"
-            placeholder="Enter Pickup Location (e.g. Majestic, Koramangala, Yelahanka)"
-            style="flex:1; background:transparent; border:none; color:var(--text); padding:10px 4px; font-size:0.92rem; outline:none;" />
+      <datalist id="placeSuggestions"></datalist>
+      <div class="route-inputs">
+        <div class="loc-field">
+          <span>📍</span>
+          <input id="pickupInput" list="placeSuggestions" type="text" placeholder="Pickup (e.g. Majestic, Koramangala, Yelahanka)" />
         </div>
-
-        <div style="display:flex; align-items:center; gap:8px; background:var(--elevated); border:1px solid var(--border); border-radius:12px; padding:4px 12px;">
-          <span style="font-size:1.1rem;">🎯</span>
-          <input id="dropInput" list="karnatakaLocations" type="text"
-            placeholder="Enter Drop Location (e.g. Electronic City, Airport, Mysuru)"
-            style="flex:1; background:transparent; border:none; color:var(--text); padding:10px 4px; font-size:0.92rem; outline:none;" />
-          <button type="button" class="pill" title="Swap Inputs" onclick="swapPickupDrop()" style="padding:5px 10px;">⇅</button>
+        <div class="loc-field">
+          <span>🎯</span>
+          <input id="dropInput" list="placeSuggestions" type="text" placeholder="Drop (e.g. Electronic City, Airport, Whitefield)" />
+          <button type="button" class="pill" style="padding:4px 10px;" onclick="swapLocations()">⇅</button>
         </div>
-
-        <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:0.96rem;" onclick="calculateActiveTravelQuotation()" id="compareRidesBtn">
-          Compare Bike-Taxi, Auto & Cab Fares →
+        <button type="button" class="btn-gold" id="routeCalcBtn" style="width:100%; padding:13px;" onclick="calculateTravelQuote()">
+          Calculate Cab & Ride Quotation →
         </button>
       </div>
     </div>
 
-    <!-- FILTERED OFFERS GRID -->
+    <!-- Offers Grid -->
     <div class="offers-grid" id="offersGrid"></div>
   </div>
 
-  <!-- COMPARISON MODAL -->
+  <!-- Comparison Modal -->
   <div class="modal-bg" id="compModal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <h3 id="modalTitle">Compare Prices</h3>
         <button class="pill" onclick="document.getElementById('compModal').classList.remove('open')">✕</button>
       </div>
@@ -263,544 +198,18 @@
     let lang = 'en';
     let activePortal = 'travels';
     let activeSub = 'all';
-    let savedIds = new Set();
-
-    const PLATFORM_META = {
-      flipkart: { icon: '🛍️', url: 'https://www.flipkart.com/search?q=' },
-      amazon: { icon: '📦', url: 'https://www.amazon.in/s?k=' },
-      samsung: { icon: '📱', url: 'https://www.samsung.com/in/search/?searchvalue=' },
-      store: { icon: '🏬', url: 'https://www.google.com/maps/search/' },
-      rapido: { icon: '🛵', url: 'https://www.rapido.bike/' },
-      nammayatri: { icon: '🛺', url: 'https://nammayatri.in/' },
-      ola: { icon: '🚕', url: 'https://www.olacabs.com/' },
-      uber: { icon: '🚗', url: 'https://m.uber.com/' },
-      swiggy: { icon: '🍊', url: 'https://www.swiggy.com/' },
-      zomato: { icon: '🍽️', url: 'https://www.zomato.com/' },
-      irctc: { icon: '🚆', url: 'https://www.irctc.co.in/' },
-      redbus: { icon: '🚌', url: 'https://www.redbus.in/' },
-      abhibus: { icon: '🚍', url: 'https://www.abhibus.com/' },
-      indigo: { icon: '✈️', url: 'https://www.goindigo.in/' },
-      airindia: { icon: '✈️', url: 'https://www.airindia.com/' },
-      emirates: { icon: '✈️', url: 'https://www.emirates.com/' },
-      skyscanner: { icon: '🌐', url: 'https://www.skyscanner.co.in/' },
-      makemytrip: { icon: '🧳', url: 'https://www.makemytrip.com/' },
-      agoda: { icon: '🏨', url: 'https://www.agoda.com/' },
-      booking: { icon: '🏨', url: 'https://www.booking.com/' },
-      bigbasket: { icon: '🧺', url: 'https://www.bigbasket.com/' },
-      zepto: { icon: '⚡', url: 'https://www.zepto.com/' },
-      blinkit: { icon: '🟡', url: 'https://blinkit.com/' },
-      urban: { icon: '🛠️', url: 'https://www.urbancompany.com/' },
-      nobroker: { icon: '🏠', url: 'https://www.nobroker.in/' },
-      porter: { icon: '🚛', url: 'https://porter.in/' },
-      maps: { icon: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&' },
-      default: { icon: '🔗', url: 'https://www.google.com/search?q=' }
-    };
-
-    function getPlatformMeta(platformName, queryText = '') {
-      const lower = (platformName || '').toLowerCase();
-      let key = 'default';
-
-      if (lower.includes('flipkart')) key = 'flipkart';
-      else if (lower.includes('amazon')) key = 'amazon';
-      else if (lower.includes('samsung')) key = 'samsung';
-      else if (lower.includes('namma yatri')) key = 'nammayatri';
-      else if (lower.includes('rapido')) key = 'rapido';
-      else if (lower.includes('ola')) key = 'ola';
-      else if (lower.includes('uber')) key = 'uber';
-      else if (lower.includes('google maps') || lower.includes('route map')) key = 'maps';
-      else if (lower.includes('indigo')) key = 'indigo';
-      else if (lower.includes('air india')) key = 'airindia';
-      else if (lower.includes('emirates')) key = 'emirates';
-      else if (lower.includes('skyscanner')) key = 'skyscanner';
-      else if (lower.includes('makemytrip')) key = 'makemytrip';
-      else if (lower.includes('agoda')) key = 'agoda';
-      else if (lower.includes('booking.com')) key = 'booking';
-      else if (lower.includes('store') || lower.includes('showroom') || lower.includes('yard') || lower.includes('depot')) key = 'store';
-      else if (lower.includes('swiggy')) key = 'swiggy';
-      else if (lower.includes('zomato')) key = 'zomato';
-      else if (lower.includes('irctc')) key = 'irctc';
-      else if (lower.includes('redbus')) key = 'redbus';
-      else if (lower.includes('abhibus')) key = 'abhibus';
-      else if (lower.includes('bigbasket')) key = 'bigbasket';
-      else if (lower.includes('zepto')) key = 'zepto';
-      else if (lower.includes('blinkit')) key = 'blinkit';
-      else if (lower.includes('urban')) key = 'urban';
-      else if (lower.includes('nobroker')) key = 'nobroker';
-      else if (lower.includes('porter')) key = 'porter';
-
-      const meta = PLATFORM_META[key];
-      const encodedQuery = encodeURIComponent(`${platformName} ${queryText}`.trim());
-      const finalUrl = meta.url.endsWith('=') || (meta.url.endsWith('/') && key === 'store')
-        ? `${meta.url}${encodedQuery}`
-        : meta.url;
-
-      return { icon: meta.icon, url: finalUrl };
-    }
-
-    const TRAVEL_PRESETS = {
-      all: {
-        fromPlaceholder: 'Pickup / Origin (e.g. Majestic, Koramangala, Yelahanka)',
-        toPlaceholder: 'Drop / Destination (e.g. Electronic City, Airport, Mysuru)',
-        btnText: 'Compare Bike-Taxi, Auto & Cab Fares →',
-        titleEn: '📍 Select Pickup & Drop Location (Bike-Taxi • Auto • Cab • Intercity)',
-        titleKn: '📍 ಪಿಕ್‌ಅಪ್ ಮತ್ತು ಡ್ರಾಪ್ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ • ಆಟೋ • ಕ್ಯಾಬ್)',
-        defaultFrom: 'Majestic, Bengaluru',
-        defaultTo: 'Electronic City, Bengaluru'
-      },
-      cabs: {
-        fromPlaceholder: 'Pickup Location (e.g. Majestic, Koramangala, Yelahanka)',
-        toPlaceholder: 'Drop Location (e.g. Electronic City, Airport, Whitefield)',
-        btnText: 'Calculate Cab & Ride Quotation →',
-        titleEn: '🚕 Cab & Ride Location Selector (Majestic → Electronic City, Airport, etc.)',
-        titleKn: '🚕 ಕ್ಯಾಬ್ ಮತ್ತು ರೈಡ್ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (ಮೆಜೆಸ್ಟಿಕ್ → ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ)',
-        defaultFrom: 'Majestic, Bengaluru',
-        defaultTo: 'Electronic City, Bengaluru'
-      },
-      stays: {
-        fromPlaceholder: 'City / Destination (e.g. Goa, Gokarna, Mysuru, Mangaluru)',
-        toPlaceholder: 'Nights (e.g. 2 Nights, 3 Nights)',
-        btnText: 'Calculate Stay & Hotel Quotation →',
-        titleEn: '🏨 Hotel & Stay Destination Selector (Goa, Gokarna, Mysuru, etc.)',
-        titleKn: '🏨 ಹೋಟೆಲ್ & ಸ್ಟೇ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (ಗೋವಾ, ಗೋಕರ್ಣ, ಮೈಸೂರು)',
-        defaultFrom: 'Goa',
-        defaultTo: '2 Nights'
-      },
-      flights: {
-        fromPlaceholder: 'From City (e.g. Mumbai, Hyderabad, Bengaluru)',
-        toPlaceholder: 'To City (e.g. Bengaluru, Dubai, Delhi)',
-        btnText: 'Calculate Flight Quotation →',
-        titleEn: '✈️ Flight Route Selector (Mumbai → Bengaluru, Hyderabad → Dubai, etc.)',
-        titleKn: '✈️ ವಿಮಾನ ಮಾರ್ಗ ಆಯ್ಕೆಮಾಡಿ (ಮುಂಬೈ → ಬೆಂಗಳೂರು, ಹೈದರಾಬಾದ್ → ದುಬೈ)',
-        defaultFrom: 'Mumbai',
-        defaultTo: 'Bengaluru'
-      },
-      buses: {
-        fromPlaceholder: 'From (e.g. Bengaluru, Koppal, Hubballi)',
-        toPlaceholder: 'To (e.g. Goa, Mangaluru, Hyderabad)',
-        btnText: 'Calculate Bus Quotation →',
-        titleEn: '🚌 Bus Route Selector (Bengaluru → Goa, Koppal → Mangaluru, etc.)',
-        titleKn: '🚌 ಬಸ್ ಮಾರ್ಗ ಆಯ್ಕೆಮಾಡಿ (ಬೆಂಗಳೂರು → ಗೋವಾ, ಕೊಪ್ಪಳ → ಮಂಗಳೂರು)',
-        defaultFrom: 'Koppal',
-        defaultTo: 'Mangaluru'
-      },
-      trains: {
-        fromPlaceholder: 'From Station/City (e.g. Bengaluru, Mysuru)',
-        toPlaceholder: 'To Station/City (e.g. Rajasthan, Mumbai, Chennai)',
-        btnText: 'Calculate Train Quotation →',
-        titleEn: '🚆 Train Route Selector (Bengaluru → Rajasthan, Mysuru → Mumbai, etc.)',
-        titleKn: '🚆 ರೈಲು ಮಾರ್ಗ ಆಯ್ಕೆಮಾಡಿ (ಬೆಂಗಳೂರು → ರಾಜಸ್ಥಾನ, ಮೈಸೂರು → ಮುಂಬೈ)',
-        defaultFrom: 'Bengaluru',
-        defaultTo: 'Rajasthan'
-      }
-    };
-
-    const ROUTE_DISTANCES = {
-      'majestic|electronic city': 22,
-      'majestic|airport': 35,
-      'majestic|whitefield': 21,
-      'majestic|yelahanka': 17,
-      'koramangala|airport': 42,
-      'koramangala|electronic city': 14,
-      'yelahanka|electronic city': 46,
-      'yelahanka|airport': 18,
-      'indiranagar|whitefield': 14,
-      'hebbal|electronic city': 32,
-      'silk board|whitefield': 16,
-      'bengaluru|mysuru': 145,
-      'majestic|mysuru': 145,
-      'bengaluru|hubballi': 412,
-      'bengaluru|belagavi': 505,
-      'bengaluru|koppal': 380,
-      'bengaluru|gokarna': 485,
-      'bengaluru|mangaluru': 352,
-      'bengaluru|goa': 560,
-      'mumbai|bengaluru': 985,
-      'hyderabad|dubai': 2470,
-      'bengaluru|dubai': 2740,
-      'koppal|mangaluru': 395,
-      'bengaluru|rajasthan': 2050,
-      'mysuru|mumbai': 1025
-    };
-
-    function swapPickupDrop() {
-      const p = document.getElementById('pickupInput');
-      const d = document.getElementById('dropInput');
-      const tmp = p.value;
-      p.value = d.value;
-      d.value = tmp;
-    }
-
-    function useCurrentGpsLocation() {
-      const p = document.getElementById('pickupInput');
-      p.value = 'Current Location (Bengaluru)';
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(pos => {
-          p.value = `Current GPS (${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)})`;
-        });
-      }
-    }
-
-    function getRouteKm(fromStr, toStr) {
-      const a = fromStr.toLowerCase();
-      const b = toStr.toLowerCase();
-      for (const key of Object.keys(ROUTE_DISTANCES)) {
-        const [p1, p2] = key.split('|');
-        if ((a.includes(p1) && b.includes(p2)) || (a.includes(p2) && b.includes(p1))) {
-          return ROUTE_DISTANCES[key];
-        }
-      }
-      return 10 + ((a.length * 5 + b.length * 7) % 28);
-    }
-
-    function syncTravelBoxToSubTab() {
-      const box = document.getElementById('rideLocationBox');
-      if (!box) return;
-      const show = activePortal === 'travels';
-      box.style.display = show ? 'block' : 'none';
-      if (!show) return;
-
-      const cfg = TRAVEL_PRESETS[activeSub] || TRAVEL_PRESETS.cabs;
-      const pInput = document.getElementById('pickupInput');
-      const dInput = document.getElementById('dropInput');
-      const titleEl = document.getElementById('rideBoxTitle');
-      const btn = document.getElementById('compareRidesBtn');
-
-      if (pInput) pInput.placeholder = cfg.fromPlaceholder;
-      if (dInput) dInput.placeholder = cfg.toPlaceholder;
-      if (titleEl) titleEl.textContent = lang === 'kn' ? cfg.titleKn : cfg.titleEn;
-      if (btn) {
-        btn.textContent = cfg.btnText;
-        btn.onclick = calculateActiveTravelQuotation;
-      }
-    }
-
-    function calculateActiveTravelQuotation() {
-      const pInput = document.getElementById('pickupInput');
-      const dInput = document.getElementById('dropInput');
-      const fromVal = pInput ? pInput.value.trim() : '';
-      const toVal = dInput ? dInput.value.trim() : '';
-
-      const cfg = TRAVEL_PRESETS[activeSub] || TRAVEL_PRESETS.cabs;
-      const origin = fromVal || cfg.defaultFrom;
-      const dest = toVal || cfg.defaultTo;
-
-      // Clean previous dynamic quotation offers
-      for (let i = OFFERS.length - 1; i >= 0; i--) {
-        if (OFFERS[i].id.startsWith('calc_quote_') || OFFERS[i].id.startsWith('dyn_ride_')) {
-          OFFERS.splice(i, 1);
-        }
-      }
-
-      if (activeSub === 'stays') {
-        const nightsMatch = dest.match(/\d+/);
-        const nights = nightsMatch ? Math.max(1, parseInt(nightsMatch[0], 10)) : 2;
-        const perNight = 2100;
-        const totalDirect = perNight * nights;
-        const totalOta = Math.round(totalDirect * 1.16);
-
-        OFFERS.unshift({
-          id: 'calc_quote_stay',
-          portal: 'travels',
-          sub: 'stays',
-          badge: `★ AI PICK: Direct Stay (${nights} Night${nights > 1 ? 's' : ''})`,
-          titleEn: `🏨 Hotels & Stays in ${origin} (${nights} Night${nights > 1 ? 's' : ''})`,
-          titleKn: `🏨 ${origin} ಹೋಟೆಲ್ & ಸ್ಟೇ ದರ (${nights} ರಾತ್ರಿ)`,
-          subEn: `Direct Property vs. Agoda vs. Booking.com vs. MakeMyTrip`,
-          tip: `Estimated quotation for ${nights} night(s) in ${origin}: saves ₹${totalOta - totalDirect} vs OTA apps.`,
-          price: `₹${totalDirect.toLocaleString('en-IN')}`,
-          rows: [
-            ['Direct Hotel / Homestay', `₹${totalDirect.toLocaleString('en-IN')}`, true, 'https://www.google.com/travel/hotels'],
-            ['Agoda Stays', `₹${Math.round(totalDirect * 1.12).toLocaleString('en-IN')}`, false, 'https://www.agoda.com/'],
-            ['MakeMyTrip Hotels', `₹${totalOta.toLocaleString('en-IN')}`, false, 'https://www.makemytrip.com/']
-          ]
-        });
-      } else if (activeSub === 'flights') {
-        const km = getRouteKm(origin, dest);
-        const baseFare = Math.max(2490, Math.round(2200 + km * 3.4));
-        OFFERS.unshift({
-          id: 'calc_quote_flight',
-          portal: 'travels',
-          sub: 'flights',
-          badge: `★ AI PICK: Airline Direct`,
-          titleEn: `✈️ ${origin} → ${dest} Flight Quotation (~${km} km)`,
-          titleKn: `✈️ ${origin} → ${dest} ವಿಮಾನ ದರ`,
-          subEn: `IndiGo vs. Air India / Carrier vs. Skyscanner`,
-          tip: `Estimated economy quotation for ${origin} to ${dest}; saves ₹550 booking fee.`,
-          price: `₹${baseFare.toLocaleString('en-IN')}`,
-          rows: [
-            ['IndiGo Direct Flight', `₹${baseFare.toLocaleString('en-IN')}`, true, 'https://www.goindigo.in/'],
-            ['Skyscanner Flights', `₹${(baseFare + 550).toLocaleString('en-IN')}`, false, 'https://www.skyscanner.co.in/'],
-            ['MakeMyTrip Flights', `₹${(baseFare + 720).toLocaleString('en-IN')}`, false, 'https://www.makemytrip.com/']
-          ]
-        });
-      } else if (activeSub === 'buses') {
-        const km = getRouteKm(origin, dest);
-        const busFare = Math.max(320, Math.round(280 + km * 1.65));
-        OFFERS.unshift({
-          id: 'calc_quote_bus',
-          portal: 'travels',
-          sub: 'buses',
-          badge: `★ AI PICK: Direct / AbhiBus`,
-          titleEn: `🚌 ${origin} → ${dest} Bus Quotation (${km} km)`,
-          titleKn: `🚌 ${origin} → ${dest} ಬಸ್ ದರ (${km} ಕಿ.ಮೀ)`,
-          subEn: `KSRTC vs. AbhiBus vs. redBus`,
-          tip: `Estimated AC/Sleeper fare for ${origin} to ${dest} (${km} km).`,
-          price: `₹${busFare.toLocaleString('en-IN')}`,
-          rows: [
-            ['KSRTC / AbhiBus Direct Bus', `₹${busFare.toLocaleString('en-IN')}`, true, 'https://www.abhibus.com/'],
-            ['redBus', `₹${(busFare + 130).toLocaleString('en-IN')}`, false, 'https://www.redbus.in/']
-          ]
-        });
-      } else if (activeSub === 'trains') {
-        const km = getRouteKm(origin, dest);
-        const trainFare = Math.max(195, Math.round(180 + km * 0.95));
-        OFFERS.unshift({
-          id: 'calc_quote_train',
-          portal: 'travels',
-          sub: 'trains',
-          badge: `★ AI PICK: IRCTC Official`,
-          titleEn: `🚆 ${origin} → ${dest} Train Quotation (${km} km)`,
-          titleKn: `🚆 ${origin} → ${dest} ರೈಲು ದರ (${km} ಕಿ.ಮೀ)`,
-          subEn: `IRCTC Official vs. ConfirmTkt`,
-          tip: `Estimated rail fare for ${origin} to ${dest} (${km} km) with zero agent fee.`,
-          price: `₹${trainFare.toLocaleString('en-IN')}`,
-          rows: [
-            ['IRCTC Official App', `₹${trainFare.toLocaleString('en-IN')}`, true, 'https://www.irctc.co.in/'],
-            ['ConfirmTkt Train', `₹${(trainFare + 110).toLocaleString('en-IN')}`, false, 'https://www.confirmtkt.com/']
-          ]
-        });
-      } else {
-        // Cabs & Default Pickup/Drop Calculation
-        comparePickupDropRides();
-        return;
-      }
-
-      renderOffers();
-    }
-
-    function comparePickupDropRides() {
-      const pickup = document.getElementById('pickupInput').value.trim() || 'Majestic, Bengaluru';
-      const drop = document.getElementById('dropInput').value.trim() || 'Electronic City, Bengaluru';
-
-      const km = getRouteKm(pickup, drop);
-      const encFrom = encodeURIComponent(pickup);
-      const encTo = encodeURIComponent(drop);
-      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encFrom}&destination=${encTo}`;
-
-      for (let i = OFFERS.length - 1; i >= 0; i--) {
-        if (OFFERS[i].id.startsWith('dyn_ride_')) OFFERS.splice(i, 1);
-      }
-
-      if (km < 90) {
-        const bikeRapido = Math.round(25 + km * 7.5);
-        const bikeOla = Math.round(30 + km * 8.2);
-        const bikeUber = Math.round(32 + km * 8.5);
-
-        const autoNamma = Math.round(35 + km * 11.5);
-        const autoRapido = Math.round(35 + km * 11.8);
-        const autoOla = Math.round(40 + km * 12.6);
-
-        const cabRapido = Math.round(65 + km * 13.5);
-        const cabOla = Math.round(85 + km * 15.8);
-        const cabUber = Math.round(90 + km * 16.4);
-
-        OFFERS.unshift(
-          {
-            id: 'dyn_ride_bike',
-            portal: 'travels',
-            sub: 'cabs',
-            badge: `★ AI PICK: Rapido Bike-Taxi (₹${bikeRapido})`,
-            titleEn: `🏍️ Bike-Taxi • ${pickup} → ${drop} (${km} km)`,
-            titleKn: `🏍️ ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
-            subEn: `Rapido Bike vs. Ola Bike vs. Uber Moto • Beat Traffic`,
-            tip: `Fastest solo ride (~${Math.max(15, Math.round(km * 1.4))} mins). Rapido saves ₹${bikeUber - bikeRapido}.`,
-            price: `₹${bikeRapido}`,
-            rows: [
-              ['Rapido Bike-Taxi', `₹${bikeRapido}`, true, 'https://www.rapido.bike/'],
-              ['Ola Bike', `₹${bikeOla}`, false, 'https://www.olacabs.com/'],
-              ['Uber Moto', `₹${bikeUber}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
-              ['Google Maps Route Map', `${km} km`, false, mapsUrl]
-            ]
-          },
-          {
-            id: 'dyn_ride_auto',
-            portal: 'travels',
-            sub: 'cabs',
-            badge: `★ AI PICK: Namma Yatri / Rapido Auto (₹${autoNamma})`,
-            titleEn: `🛺 Auto • ${pickup} → ${drop} (${km} km)`,
-            titleKn: `🛺 ಆಟೋ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
-            subEn: `Namma Yatri vs. Rapido Auto vs. Ola Auto • Zero Commission`,
-            tip: `Namma Yatri & Rapido Auto offer direct meter-aligned fares with zero middleman cut.`,
-            price: `₹${autoNamma}`,
-            rows: [
-              ['Namma Yatri Auto', `₹${autoNamma}`, true, 'https://nammayatri.in/'],
-              ['Rapido Auto', `₹${autoRapido}`, false, 'https://www.rapido.bike/'],
-              ['Ola Auto', `₹${autoOla}`, false, 'https://www.olacabs.com/']
-            ]
-          },
-          {
-            id: 'dyn_ride_cab',
-            portal: 'travels',
-            sub: 'cabs',
-            badge: `★ AI PICK: Rapido Cab (₹${cabRapido})`,
-            titleEn: `🚕 Cab • ${pickup} → ${drop} (${km} km)`,
-            titleKn: `🚕 ಕ್ಯಾಬ್ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
-            subEn: `Rapido Cab vs. Ola Mini vs. Uber Go Sedan`,
-            tip: `Rapido Cab saves ₹${cabUber - cabRapido} on ${pickup} to ${drop}.`,
-            price: `₹${cabRapido}`,
-            rows: [
-              ['Rapido Cab Direct', `₹${cabRapido}`, true, 'https://www.rapido.bike/'],
-              ['Ola Mini Cab', `₹${cabOla}`, false, 'https://www.olacabs.com/'],
-              ['Uber Go Sedan', `₹${cabUber}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
-              ['Check Live Route Map', `${km} km`, false, mapsUrl]
-            ]
-          }
-        );
-      } else {
-        const cabFare = Math.round(km * 15.5);
-
-        OFFERS.unshift(
-          {
-            id: 'dyn_ride_outstation',
-            portal: 'travels',
-            sub: 'cabs',
-            badge: `★ AI PICK: Direct Outstation Cab`,
-            titleEn: `🚕 ${pickup} → ${drop} Outstation Sedan (${km} km)`,
-            titleKn: `🚕 ${pickup} → ${drop} ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್ (${km} ಕಿ.ಮೀ)`,
-            subEn: `Savaari / Direct Taxi vs. Uber Intercity vs. Ola Outstation`,
-            tip: `Direct outstation cab saves ₹450 with transparent toll & driver allowance.`,
-            price: `₹${cabFare}`,
-            rows: [
-              ['Direct Outstation Cab', `₹${cabFare}`, true, 'https://www.rapido.bike/'],
-              ['Uber Intercity Cab', `₹${cabFare + 450}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
-              ['Ola Outstation Cab', `₹${cabFare + 580}`, false, 'https://www.olacabs.com/']
-            ]
-          }
-        );
-      }
-
-      activePortal = 'travels';
-      renderPortals();
-      renderSubTabs();
-      runSearch();
-    }
-
-    // Seed preset direction cards for Flights, Buses, Trains & Stays
-    (function seedTravelDirections() {
-      const extraItems = [
-        {
-          id: 'preset_fl_mum_blr',
-          portal: 'travels',
-          sub: 'flights',
-          badge: '★ AI PICK: IndiGo / Akasa Direct',
-          titleEn: '✈️ Mumbai (BOM) → Bengaluru (BLR) Flight',
-          titleKn: '✈️ ಮುಂಬೈ → ಬೆಂಗಳೂರು ವಿಮಾನ',
-          subEn: 'IndiGo vs. Air India vs. Skyscanner Flights • ~1h 45m',
-          tip: 'Book direct airline fare to save ₹650 in portal convenience fees.',
-          price: '₹3,490',
-          rows: [
-            ['IndiGo Direct Flight', '₹3,490', true, 'https://www.goindigo.in/'],
-            ['Air India', '₹3,890', false, 'https://www.airindia.com/'],
-            ['MakeMyTrip Flights', '₹4,120', false, 'https://www.makemytrip.com/']
-          ]
-        },
-        {
-          id: 'preset_fl_hyd_dxb',
-          portal: 'travels',
-          sub: 'flights',
-          badge: '★ AI PICK: IndiGo / Emirates',
-          titleEn: '✈️ Hyderabad (HYD) → Dubai (DXB) Flight',
-          titleKn: '✈️ ಹೈದರಾಬಾದ್ → ದುಬೈ ವಿಮಾನ',
-          subEn: 'IndiGo vs. Emirates vs. Skyscanner Flights • ~4h 05m',
-          tip: 'Direct flight saves 3+ hrs layover vs connecting routes.',
-          price: '₹11,850',
-          rows: [
-            ['IndiGo Direct Flight', '₹11,850', true, 'https://www.goindigo.in/'],
-            ['Emirates Flight', '₹17,400', false, 'https://www.emirates.com/'],
-            ['Skyscanner Flights', '₹12,690', false, 'https://www.skyscanner.co.in/']
-          ]
-        },
-        {
-          id: 'preset_bus_blr_goa',
-          portal: 'travels',
-          sub: 'buses',
-          badge: '★ AI PICK: KSRTC / AbhiBus',
-          titleEn: '🚌 Bengaluru → Goa AC Sleeper Bus (560 km)',
-          titleKn: '🚌 ಬೆಂಗಳೂರು → ಗೋವಾ AC ಸ್ಲೀಪರ್ ಬಸ್',
-          subEn: 'KSRTC vs. AbhiBus vs. redBus • Overnight',
-          tip: 'AbhiBus zero-fee coupon saves ₹160 on sleeper berths.',
-          price: '₹1,190',
-          rows: [
-            ['AbhiBus / KSRTC Direct Bus', '₹1,190', true, 'https://www.abhibus.com/'],
-            ['KSRTC Direct Bus', '₹1,280', false, 'https://ksrtc.in/'],
-            ['redBus', '₹1,350', false, 'https://www.redbus.in/']
-          ]
-        },
-        {
-          id: 'preset_bus_kop_mlr',
-          portal: 'travels',
-          sub: 'buses',
-          badge: '★ AI PICK: KSRTC / Direct Sleeper',
-          titleEn: '🚌 Koppal → Mangaluru Express / Sleeper Bus (395 km)',
-          titleKn: '🚌 ಕೊಪ್ಪಳ → ಮಂಗಳೂರು ಬಸ್ ಪ್ರಯಾಣ',
-          subEn: 'KSRTC vs. redBus vs. AbhiBus • North-Coastal Route',
-          tip: 'Direct sleeper/express saves transfer time via Hubballi/Bengaluru.',
-          price: '₹890',
-          rows: [
-            ['KSRTC / Direct Sleeper', '₹890', true, 'https://ksrtc.in/'],
-            ['redBus', '₹980', false, 'https://www.redbus.in/'],
-            ['AbhiBus / KSRTC Direct Bus', '₹950', false, 'https://www.abhibus.com/']
-          ]
-        },
-        {
-          id: 'preset_tr_blr_raj',
-          portal: 'travels',
-          sub: 'trains',
-          badge: '★ AI PICK: IRCTC Official',
-          titleEn: '🚆 Bengaluru → Rajasthan (Jaipur / Jodhpur) Train Ticket',
-          titleKn: '🚆 ಬೆಂಗಳೂರು → ರಾಜಸ್ಥಾನ ರೈಲು ಪ್ರಯಾಣ',
-          subEn: 'IRCTC Official vs. ConfirmTkt • 3A / 2A Sleeper',
-          tip: 'IRCTC Official gives lowest base fare with zero agent markup.',
-          price: '₹2,140',
-          rows: [
-            ['IRCTC Official App', '₹2,140', true, 'https://www.irctc.co.in/'],
-            ['ConfirmTkt Train', '₹2,260', false, 'https://www.confirmtkt.com/']
-          ]
-        },
-        {
-          id: 'preset_tr_mys_mum',
-          portal: 'travels',
-          sub: 'trains',
-          badge: '★ AI PICK: IRCTC Official',
-          titleEn: '🚆 Mysuru → Mumbai Express Train Ticket (3A / SL)',
-          titleKn: '🚆 ಮೈಸೂರು → ಮುಂಬೈ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು',
-          subEn: 'IRCTC Official vs. ConfirmTkt • Direct Long-Route',
-          tip: 'Book 3A berth early on IRCTC Official for best comfort-to-fare ratio.',
-          price: '₹1,380',
-          rows: [
-            ['IRCTC Official App', '₹1,380', true, 'https://www.irctc.co.in/'],
-            ['ConfirmTkt Train', '₹1,490', false, 'https://www.confirmtkt.com/']
-          ]
-        }
-      ];
-
-      extraItems.forEach(item => {
-        if (!OFFERS.some(existing => existing.id === item.id)) {
-          OFFERS.push(item);
-        }
-      });
-    })();
+    const savedIds = new Set();
 
     const PORTALS = [
-      { id: 'travels', icon: '✈️', en: 'Travels, Cabs, Flights & Stays', kn: 'ಟ್ರಾವೆಲ್ಸ್, ಕ್ಯಾಬ್, ಫ್ಲೈಟ್ & ಸ್ಟೇಗಳು', descEn: 'Ola/Uber/Rapido Cabs, Beach Hotels, Buses & Flights', descKn: 'ಕ್ಯಾಬ್, ಸ್ಟೇ, ಫ್ಲೈಟ್, ಬಸ್ & ರೈಲು ಪ್ರತ್ಯೇಕ ಆಯ್ಕೆಗಳು' },
+      { id: 'travels', icon: '✈️', en: 'Travels, Cabs, Flights & Stays', kn: 'ಟ್ರಾವೆಲ್ಸ್, ಕ್ಯಾಬ್, ಫ್ಲೈಟ್ & ಸ್ಟೇಗಳು', descEn: 'Separate directions & quotes for Cabs, Stays, Flights, Buses & Trains', descKn: 'ಕ್ಯಾಬ್, ಸ್ಟೇ, ಫ್ಲೈಟ್, ಬಸ್ & ರೈಲು ಪ್ರತ್ಯೇಕ ಆಯ್ಕೆಗಳು' },
       { id: 'food', icon: '🍴', en: 'Food Delivery App Portal', kn: 'ಫುಡ್ ಡೆಲಿವರಿ ಪೋರ್ಟಲ್', descEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant', descKn: 'ಸ್ವಿಗ್ಗಿ vs ಜೊಮ್ಯಾಟೊ vs ನೇರ ರೆಸ್ಟೋರೆಂಟ್ ದರ' },
       { id: 'electronics', icon: '📱', en: 'Smartphones, Laptops & Electronics', kn: 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್, ಲ್ಯಾಪ್‌ಟಾಪ್ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್', descEn: 'Flipkart vs. Amazon vs. Nearby Stores Matrix', descKn: 'ಫ್ಲಿಪ್‌ಕಾರ್ಟ್ vs ಅಮೆಜಾನ್ vs ಹತ್ತಿರದ ಸ್ಟೋರ್ ದರ' },
       { id: 'vehicles', icon: '🏍️', en: 'Bikes, Cars & Vehicles', kn: 'ಬೈಕ್, ಕಾರ್ & ವಾಹನಗಳು', descEn: 'Multi-Dealer On-Road Quotes, KA-01–KA-61 RTO & EMI', descKn: 'ಶೋರೂಮ್ ಆನ್-ರೋಡ್ ದರ, RTO & EMI ಹೋಲಿಕೆ' },
       { id: 'water', icon: '💧', en: 'Water Delivery App', kn: 'ವಾಟರ್ ಡೆಲಿವರಿ ಆಪ್', descEn: '20L RO Cans & 6,000L / 12,000L Water Tankers', descKn: '20L RO ಕ್ಯಾನ್ ಮತ್ತು 6,000L / 12,000L ಟ್ಯಾಂಕರ್' },
       { id: 'construction', icon: '🏗️', en: 'Construction Materials', kn: 'ನಿರ್ಮಾಣ ಸಾಮಗ್ರಿಗಳು', descEn: 'Cement, TMT Steel, M-Sand, P-Sand & Bricks', descKn: 'ಸಿಮೆಂಟ್, TMT ಸ್ಟೀಲ್, ಎಂ-ಸ್ಯಾಂಡ್ & ಇಟ್ಟಿಗೆ' },
-      { id: 'home_services', icon: '🛠️', en: 'Home Services & Repairs', kn: 'ಹೋಮ್ ಸರ್ವಿಸ್ & ರಿಪೇರಿ', descEn: 'Urban Company vs. NoBroker vs. Local Pro Rates', descKn: 'ಅರ್ಬನ್ ಕಂಪನಿ vs ನೋಬ್ರೋಕರ್ vs ಸ್ಥಳೀಯ ತಜ್ಞರ ದರ' },
-      { id: 'rentals_pg', icon: '🏠', en: 'Rental Houses, PGs & Packers', kn: 'ಬಾಡಿಗೆ ಮನೆಗಳು, PG & ಪ್ಯಾಕರ್ಸ್', descEn: 'Direct Owner 1BHK/2BHK, Student PGs & Shifting', descKn: 'ಮಾಲೀಕರ ನೇರ ಮನೆಗಳು, PG ಮತ್ತು ಪ್ಯಾಕರ್ಸ್ & ಮೂವರ್ಸ್' },
-      { id: 'groceries', icon: '🛒', en: 'Groceries & Quick Commerce', kn: 'ದಿನಸಿ & ಕ್ವಿಕ್ ಕಾಮರ್ಸ್', descEn: 'Zepto vs. Blinkit vs. Instamart vs. BigBasket', descKn: 'ಜೆಪ್ಟೊ vs ಬ್ಲಿಂಕಿಟ್ vs ಇನ್‌ಸ್ಟಾಮಾರ್ಟ್ vs ಬಿಗ್‌ಬಾಸ್ಕೆಟ್' }
+      { id: 'home_services', icon: '🛠️', en: 'Home Services & Repairs', kn: 'ಹೋಮ್ ಸರ್ವಿಸ್ & ರಿಪೇರಿ', descEn: 'Urban Company vs. NoBroker vs. Verified Local Technician', descKn: 'ಅರ್ಬನ್ ಕಂಪನಿ vs ನೋಬ್ರೋಕರ್ vs ಸ್ಥಳೀಯ ತಜ್ಞರ ದರ' },
+      { id: 'rentals_pg', icon: '🏠', en: 'Rental Houses, PGs & Packers', kn: 'ಬಾಡಿಗೆ ಮನೆಗಳು, PG & ಪ್ಯಾಕರ್ಸ್', descEn: 'Direct Owner 1BHK/2BHK, Student PGs & Zero-Brokerage Shifting', descKn: 'ಮಾಲೀಕರ ನೇರ ಮನೆಗಳು, PG ಮತ್ತು ಪ್ಯಾಕರ್ಸ್ & ಮೂವರ್ಸ್' },
+      { id: 'groceries', icon: '🛒', en: 'Groceries & Quick Commerce', kn: 'ದಿನಸಿ & ಕ್ವಿಕ್ ಕಾಮರ್ಸ್', descEn: 'Zepto vs. Blinkit vs. Instamart vs. BigBasket Basket Matrix', descKn: 'ಜೆಪ್ಟೊ vs ಬ್ಲಿಂಕಿಟ್ vs ಇನ್‌ಸ್ಟಾಮಾರ್ಟ್ vs ಬಿಗ್‌ಬಾಸ್ಕೆಟ್' }
     ];
 
     const SUB_TABS = {
@@ -816,7 +225,7 @@
         { id: 'all', en: 'All Food', kn: 'ಎಲ್ಲಾ ಆಹಾರ' },
         { id: 'biryani', en: '🍛 Biryani & Meals', kn: '🍛 ಬಿರಿಯಾನಿ & ಊಟ' },
         { id: 'tiffin', en: '🥞 South Indian Tiffin', kn: '🥞 ತಿಂಡಿ & ಕಾಫಿ' },
-        { id: 'fastfood', en: '🍔 Burgers & Fast Food', kn: '🍔 ಬರ್ಗರ್ & ಶವರ್ಮಾ' }
+        { id: 'fastfood', en: '🍔 Burgers & Shawarma', kn: '🍔 ಬರ್ಗರ್ & ಶವರ್ಮಾ' }
       ],
       electronics: [
         { id: 'all', en: 'All Gadgets', kn: 'ಎಲ್ಲಾ ಗ್ಯಾಜೆಟ್ಸ್' },
@@ -838,13 +247,13 @@
         { id: 'all', en: 'All Materials', kn: 'ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು' },
         { id: 'cement', en: '🧱 Cement', kn: '🧱 ಸಿಮೆಂಟ್' },
         { id: 'steel', en: '🏗️ TMT Steel', kn: '🏗️ TMT ಸ್ಟೀಲ್' },
-        { id: 'sand', en: '⏳ M-Sand & P-Sand', kn: '⏳ ಎಂ-ಸ್ಯಾಂಡ್' }
+        { id: 'sand', en: '⏳ M-Sand & Bricks', kn: '⏳ ಎಂ-ಸ್ಯಾಂಡ್ & ಇಟ್ಟಿಗೆ' }
       ],
       home_services: [
         { id: 'all', en: 'All Services', kn: 'ಎಲ್ಲಾ ಸೇವೆಗಳು' },
         { id: 'electrician', en: '⚡ Electrician & Plumber', kn: '⚡ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್' },
         { id: 'appliances', en: '❄️ AC, RO & Appliances', kn: '❄️ AC, RO & ಉಪಕರಣ ರಿಪೇರಿ' },
-        { id: 'cleaning', en: '🧹 Deep Cleaning & Painting', kn: '🧹 ಡೀಪ್ ಕ್ಲೀನಿಂಗ್' }
+        { id: 'cleaning', en: '🧹 Deep Cleaning', kn: '🧹 ಡೀಪ್ ಕ್ಲೀನಿಂಗ್' }
       ],
       rentals_pg: [
         { id: 'all', en: 'All Rentals & Shifting', kn: 'ಎಲ್ಲಾ ಬಾಡಿಗೆ ಆಯ್ಕೆಗಳು' },
@@ -860,75 +269,148 @@
       ]
     };
 
-    const SMART_INTENTS = [
-      { portal: 'water', sub: 'cans', keywords: ['water', '20l', '20 l', '20 litre', '20 liter', 'can', 'ro', 'aquapure', 'bisleri', 'ನೀರು', 'ವಾಟರ್', 'ಕ್ಯಾನ್', 'ಲೀಟರ್'] },
-      { portal: 'water', sub: 'tankers', keywords: ['tanker', '6000', '12000', 'sump', 'ಟ್ಯಾಂಕರ್'] },
-      { portal: 'travels', sub: 'cabs', keywords: ['cab', 'cabs', 'taxi', 'ola', 'uber', 'rapido', 'airport', 'ಕ್ಯಾಬ್', 'ಟ್ಯಾಕ್ಸಿ'] },
-      { portal: 'travels', sub: 'stays', keywords: ['stay', 'stays', 'hotel', 'resort', 'room', 'goa', 'gokarna', 'beach', 'ಸ್ಟೇ', 'ಹೋಟೆಲ್', 'ರೆಸಾರ್ಟ್'] },
-      { portal: 'travels', sub: 'flights', keywords: ['flight', 'flights', 'indigo', 'dubai', 'air', 'ವಿಮಾನ', 'ಫ್ಲೈಟ್'] },
-      { portal: 'travels', sub: 'buses', keywords: ['bus', 'buses', 'ksrtc', 'redbus', 'abhibus', 'ಬಸ್'] },
-      { portal: 'travels', sub: 'trains', keywords: ['train', 'trains', 'irctc', 'railway', 'ರೈಲು'] },
-      { portal: 'food', sub: 'all', keywords: ['food', 'biryani', 'idli', 'dosa', 'coffee', 'burger', 'swiggy', 'zomato', 'rameshwaram', 'meghana', 'ಊಟ', 'ತಿಂಡಿ', 'ಬಿರಿಯಾನಿ', 'ಕಾಫಿ'] },
-      { portal: 'vehicles', sub: 'bikes', keywords: ['bike', 'scooter', 'honda', 'sp 125', 'raider', 'tvs', 'hero', 'splendor', 'ಬೈಕ್', 'ಸ್ಕೂಟರ್'] },
-      { portal: 'vehicles', sub: 'cars', keywords: ['car', 'cars', 'suv', 'brezza', 'nexon', 'maruti', 'tata', 'ಕಾರ್'] },
-      { portal: 'electronics', sub: 'phones', keywords: ['samsung', 'galaxy', 's24', 'phone', 'smartphone', 'moto', 'ಫೋನ್', 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್'] },
-      { portal: 'electronics', sub: 'all', keywords: ['laptop', 'macbook', 'lenovo', 'headphone', 'sony', 'ಲ್ಯಾಪ್‌ಟಾಪ್', 'ಹೆಡ್‌ಫೋನ್'] },
-      { portal: 'construction', sub: 'all', keywords: ['cement', 'ultratech', 'steel', 'tmt', 'sand', 'm-sand', 'brick', 'bricks', 'ಸಿಮೆಂಟ್', 'ಸ್ಟೀಲ್', 'ಮರಳು', 'ಇಟ್ಟಿಗೆ'] },
-      { portal: 'home_services', sub: 'all', keywords: ['ac', 'repair', 'electrician', 'plumber', 'cleaning', 'service', 'ರಿಪೇರಿ', 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', 'ಪ್ಲಂಬರ್', 'ಕ್ಲೀನಿಂಗ್'] },
-      { portal: 'rentals_pg', sub: 'all', keywords: ['rent', 'rental', 'house', '2bhk', '1bhk', 'pg', 'packers', 'movers', 'ಬಾಡಿಗೆ', 'ಮನೆ', 'ಪ್ಯಾಕರ್ಸ್'] },
-      { portal: 'groceries', sub: 'all', keywords: ['grocery', 'groceries', 'rice', 'milk', 'nandini', 'vegetable', 'fruit', 'zepto', 'blinkit', 'ದಿನಸಿ', 'ಅಕ್ಕಿ', 'ಹಾಲು', 'ತರಕಾರಿ'] }
-    ];
+    const TRAVEL_MODE_CONFIG = {
+      cabs: {
+        title: '📍 Cab, Auto & Bike-Taxi Pickup & Drop Direction',
+        p1: 'Pickup (e.g. Majestic, Koramangala, Yelahanka)',
+        p2: 'Drop (e.g. Electronic City, Kempegowda Airport, Whitefield)',
+        btn: 'Calculate Cab, Auto & Bike-Taxi Quotation →',
+        places: ['Majestic, Bengaluru', 'Electronic City Phase 1', 'Koramangala 4th Block', 'Kempegowda International Airport (BLR)', 'Yelahanka New Town', 'Indiranagar 100 Feet Road', 'Whitefield ITPL', 'Hebbal Flyover', 'Silk Board Junction'],
+        def1: 'Majestic, Bengaluru',
+        def2: 'Electronic City Phase 1'
+      },
+      stays: {
+        title: '🏨 Hotels, Resorts & Homestay Location Quotation',
+        p1: 'Stay Location / City (e.g. Goa, Gokarna, Mysuru, Mangaluru)',
+        p2: 'Duration / Nights (e.g. 2 Nights, 3 Nights)',
+        btn: 'Calculate Stay & Hotel Quotation →',
+        places: ['Goa (Calangute / Panjim)', 'Gokarna Kudle Beach', 'Mysuru City', 'Mangaluru / Udupi Beach', 'Coorg (Madikeri)', 'Chikkamagaluru', 'Bengaluru (Indiranagar / Koramangala)'],
+        def1: 'Goa (Calangute / Panjim)',
+        def2: '2 Nights'
+      },
+      flights: {
+        title: '✈️ Flight Route Directions & Fare Quotation',
+        p1: 'From City (e.g. Mumbai, Hyderabad, Bengaluru)',
+        p2: 'To City (e.g. Bengaluru, Dubai, Delhi, Goa)',
+        btn: 'Calculate Flight Quotation →',
+        places: ['Mumbai (BOM)', 'Bengaluru (BLR)', 'Hyderabad (HYD)', 'Dubai (DXB)', 'New Delhi (DEL)', 'Chennai (MAA)', 'Goa (GOI)', 'Mangaluru (IXE)'],
+        def1: 'Mumbai (BOM)',
+        def2: 'Bengaluru (BLR)'
+      },
+      buses: {
+        title: '🚌 Bus Route Directions & Sleeper Fare Quotation',
+        p1: 'From Place (e.g. Bengaluru, Koppal, Hubballi)',
+        p2: 'To Place (e.g. Goa, Mangaluru, Hyderabad)',
+        btn: 'Calculate Bus Quotation →',
+        places: ['Bengaluru', 'Goa', 'Koppal', 'Mangaluru', 'Hubballi', 'Belagavi', 'Hyderabad', 'Mysuru', 'Udupi'],
+        def1: 'Koppal',
+        def2: 'Mangaluru'
+      },
+      trains: {
+        title: '🚆 Train Route Directions & Rail Ticket Quotation',
+        p1: 'From Station / City (e.g. Bengaluru, Mysuru)',
+        p2: 'To Station / City (e.g. Rajasthan, Mumbai, Chennai)',
+        btn: 'Calculate Train Quotation →',
+        places: ['Bengaluru (SBC / YPR)', 'Rajasthan (Jaipur / Jodhpur)', 'Mysuru (MYS)', 'Mumbai (CSMT / LTT)', 'Chennai Central (MAS)', 'Hubballi (UBL)', 'Koppal (KBL)', 'Hyderabad (SC)'],
+        def1: 'Bengaluru (SBC / YPR)',
+        def2: 'Rajasthan (Jaipur / Jodhpur)'
+      }
+    };
+
+    const DISTANCES = {
+      'majestic|electronic city': 22, 'koramangala|airport': 42, 'yelahanka|electronic city': 46,
+      'indiranagar|whitefield': 14, 'mumbai|bengaluru': 985, 'hyderabad|dubai': 2470,
+      'bengaluru|dubai': 2740, 'bengaluru|goa': 560, 'koppal|mangaluru': 395,
+      'bengaluru|rajasthan': 2050, 'mysuru|mumbai': 1025, 'bengaluru|hyderabad': 570,
+      'bengaluru|chennai': 346, 'bengaluru|mysuru': 145
+    };
 
     const OFFERS = [
-      // 1. TRAVELS
-      { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: 'Koramangala → Kempegowda Airport Cab (42 km)', titleKn: 'ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab Direct', '₹580', true], ['Ola Mini Cab', '₹740', false], ['Uber Go Sedan Cab', '₹770', false]] },
-      { id: 't2', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Savaari / Uber Intercity', titleEn: 'Bengaluru → Mysuru Outstation Sedan Cab (Round Trip)', titleKn: 'ಬೆಂಗಳೂರು → ಮೈಸೂರು ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್', subEn: 'Ola Outstation Cabs vs. Uber Intercity vs. Local Taxi', tip: 'Fixed ₹2,499 all-inclusive toll & driver allowance.', price: '₹2,499', rows: [['Direct Outstation Cab', '₹2,499', true], ['Uber Intercity Cab', '₹2,890', false], ['Ola Outstation Cab', '₹2,950', false]] },
-      { id: 't3', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Direct Resort', titleEn: 'Goa Beachfront Resort • Sea View Room + Breakfast', titleKn: 'ಗೋವಾ ಬೀಚ್ ರೆಸಾರ್ಟ್ • ಸೀ ವ್ಯೂ ರೂಮ್', subEn: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort', tip: 'Direct resort booking saves ₹950 + free early check-in.', price: '₹4,850/night', rows: [['Direct Resort Rate', '₹4,850', true], ['Agoda Stays', '₹5,420', false], ['MakeMyTrip Hotels', '₹5,800', false]] },
-      { id: 't4', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Kudle Beach Stay', titleEn: 'Gokarna Om & Kudle Beach Cottage Stay (Under 200m to Shore)', titleKn: 'ಗೋಕರ್ಣ ಕುಡ್ಲೆ ಬೀಚ್ ಕಾಟೇಜ್ ಸ್ಟೇ', subEn: 'Beach-Near Stays • Free Bike Parking', tip: 'Best budget beach-near stay at ₹1,850/night.', price: '₹1,850/night', rows: [['Direct Cottage Booking', '₹1,850', true], ['Goibibo Stays', '₹2,290', false]] },
-      { id: 't5', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo Direct', titleEn: 'Bengaluru (BLR) → Dubai (DXB) Non-Stop Flight', titleKn: 'ಬೆಂಗಳೂರು → ದುಬೈ ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Emirates vs. Skyscanner Flights', tip: 'Save ₹1,800 with HDFC card + 30 kg check-in baggage.', price: '₹12,490', rows: [['IndiGo Direct Flight', '₹12,490', true], ['Skyscanner Partner Flight', '₹13,950', false], ['Emirates Flight', '₹18,900', false]] },
-      { id: 't6', portal: 'travels', sub: 'buses', badge: '★ AI PICK: AbhiBus', titleEn: 'Bengaluru → Hyderabad Volvo Multi-Axle AC Sleeper Bus', titleKn: 'ಬೆಂಗಳೂರು → ಹೈದರಾಬಾದ್ AC ಸ್ಲೀಪರ್ ಬಸ್', subEn: 'AbhiBus vs. redBus vs. KSRTC Airavat Bus', tip: 'Zero service fee on AbhiBus saves ₹180.', price: '₹1,150', rows: [['AbhiBus', '₹1,150', true], ['KSRTC Direct Bus', '₹1,240', false], ['redBus', '₹1,320', false]] },
-      { id: 't7', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: 'Bengaluru → Chennai / Hyderabad Express 2A / 3A Train Ticket', titleKn: 'ಬೆಂಗಳೂರು → ಚೆನ್ನೈ / ಹೈದರಾಬಾದ್ ರೈಲು ಟಿಕೆಟ್', subEn: 'IRCTC Direct vs. ConfirmTkt vs. MakeMyTrip Train', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹1,180', rows: [['IRCTC Official App', '₹1,180', true], ['ConfirmTkt Train', '₹1,290', false]] },
+      // TRAVELS
+      { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: '🚕 Majestic → Electronic City Direct Cab (22 km)', titleKn: '🚕 ಮೆಜೆಸ್ಟಿಕ್ → ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ ಕ್ಯಾಬ್', subEn: 'Rapido Cab vs. Ola Mini vs. Uber Go', tip: 'Rapido Cab saves ₹90 with zero surge pricing.', price: '₹362', rows: [['Rapido Cab Direct', '₹362', true], ['Ola Mini Cab', '₹435', false], ['Uber Go Sedan', '₹452', false]] },
+      { id: 't2', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: '🚕 Koramangala → Kempegowda Airport Cab (42 km)', titleKn: '🚕 ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab Direct', '₹580', true], ['Ola Mini Cab', '₹740', false], ['Uber Go Sedan', '₹770', false]] },
+      { id: 't3', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Direct Resort', titleEn: '🏨 Goa Beachfront Resort • Sea View Room + Breakfast', titleKn: '🏨 ಗೋವಾ ಬೀಚ್ ರೆಸಾರ್ಟ್ • ಸೀ ವ್ಯೂ ರೂಮ್', subEn: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct', tip: 'Direct resort booking saves ₹950 + free early check-in.', price: '₹4,850/night', rows: [['Direct Resort Rate', '₹4,850', true], ['Agoda', '₹5,420', false], ['MakeMyTrip', '₹5,800', false]] },
+      { id: 't4', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Kudle Beach Stay', titleEn: '🏨 Gokarna Om & Kudle Beach Cottage (Under 200m to Shore)', titleKn: '🏨 ಗೋಕರ್ಣ ಕುಡ್ಲೆ ಬೀಚ್ ಕಾಟೇಜ್', subEn: 'Beach-Near Stays • Free Bike Parking', tip: 'Best budget beach-near stay at ₹1,850/night.', price: '₹1,850/night', rows: [['Direct Cottage Booking', '₹1,850', true], ['Goibibo', '₹2,290', false]] },
+      { id: 't5', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo Direct', titleEn: '✈️ Mumbai (BOM) → Bengaluru (BLR) Direct Flight', titleKn: '✈️ ಮುಂಬೈ → ಬೆಂಗಳೂರು ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Air India vs. Skyscanner • 1h 45m', tip: 'Direct airline fare saves ₹630 in portal convenience fees.', price: '₹3,490', rows: [['IndiGo Direct', '₹3,490', true], ['Air India', '₹3,890', false], ['MakeMyTrip', '₹4,120', false]] },
+      { id: 't6', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo / Emirates', titleEn: '✈️ Hyderabad (HYD) → Dubai (DXB) Non-Stop Flight', titleKn: '✈️ ಹೈದರಾಬಾದ್ → ದುಬೈ ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Emirates vs. Skyscanner • 4h 05m', tip: 'Save ₹1,800 with HDFC card + 30 kg check-in baggage.', price: '₹11,850', rows: [['IndiGo Direct', '₹11,850', true], ['Skyscanner', '₹12,690', false], ['Emirates', '₹17,400', false]] },
+      { id: 't7', portal: 'travels', sub: 'buses', badge: '★ AI PICK: AbhiBus / KSRTC', titleEn: '🚌 Bengaluru → Goa Volvo AC Sleeper Bus (560 km)', titleKn: '🚌 ಬೆಂಗಳೂರು → ಗೋವಾ AC ಸ್ಲೀಪರ್ ಬಸ್', subEn: 'KSRTC vs. AbhiBus vs. redBus • Overnight', tip: 'Zero service fee on AbhiBus saves ₹160.', price: '₹1,190', rows: [['AbhiBus', '₹1,190', true], ['KSRTC Direct', '₹1,280', false], ['redBus', '₹1,350', false]] },
+      { id: 't8', portal: 'travels', sub: 'buses', badge: '★ AI PICK: KSRTC / Direct Sleeper', titleEn: '🚌 Koppal → Mangaluru Express / Sleeper Bus (395 km)', titleKn: '🚌 ಕೊಪ್ಪಳ → ಮಂಗಳೂರು ಬಸ್ ಪ್ರಯಾಣ', subEn: 'KSRTC vs. redBus vs. AbhiBus • Direct Route', tip: 'Direct bus saves transfer time via Hubballi/Bengaluru.', price: '₹890', rows: [['KSRTC / Direct Sleeper', '₹890', true], ['AbhiBus', '₹950', false], ['redBus', '₹980', false]] },
+      { id: 't9', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: '🚆 Bengaluru → Rajasthan (Jaipur / Jodhpur) Express Train', titleKn: '🚆 ಬೆಂಗಳೂರು → ರಾಜಸ್ಥಾನ ರೈಲು ಪ್ರಯಾಣ', subEn: 'IRCTC Direct vs. ConfirmTkt • 3A / 2A Sleeper', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹2,140', rows: [['IRCTC Official App', '₹2,140', true], ['ConfirmTkt', '₹2,260', false]] },
+      { id: 't10', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: '🚆 Mysuru → Mumbai Express Train (3A / SL)', titleKn: '🚆 ಮೈಸೂರು → ಮುಂಬೈ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು', subEn: 'IRCTC Official vs. ConfirmTkt • Long-Route', tip: 'Lowest base fare on IRCTC Official with instant PNR tracking.', price: '₹1,380', rows: [['IRCTC Official App', '₹1,380', true], ['ConfirmTkt', '₹1,490', false]] },
 
-      // 2. FOOD
-      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct', '₹340', true], ['Swiggy Delivery', '₹398', false], ['Zomato Delivery', '₹405', false]] },
-      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct Counter / Ownly', '₹165', true], ['Swiggy Delivery', '₹218', false], ['Zomato Delivery', '₹223', false]] },
-      { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ AI PICK: Ownly', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly', '₹275', true], ['Swiggy Delivery', '₹347', false], ['Zomato Delivery', '₹355', false]] },
+      // FOOD
+      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct Restaurant', '₹340', true], ['Swiggy', '₹398', false], ['Zomato', '₹405', false]] },
+      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct / Ownly', '₹165', true], ['Swiggy', '₹218', false], ['Zomato', '₹223', false]] },
+      { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ AI PICK: Ownly', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly', '₹275', true], ['Swiggy', '₹347', false], ['Zomato', '₹355', false]] },
 
-      // 3. ELECTRONICS
-      { id: 'e_samsung', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon India vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus + store pickup.', price: '₹39,999', rows: [['Samsung SmartCafe Store', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
-      { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart', titleEn: 'Moto g57 5G Smartphone (8GB RAM / 128GB • Snapdragon)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Koramangala Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart Deals', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
-      { id: 'e2', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 Laptop (16GB / 512GB SSD)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Bengaluru Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart Deals', '₹66,999', false]] },
-      { id: 'e3', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear ANC Wireless Headphone', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Croma Store', '₹8,299', false], ['Flipkart Deals', '₹8,499', false]] },
+      // ELECTRONICS
+      { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus + store pickup.', price: '₹39,999', rows: [['Samsung SmartCafe', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
+      { id: 'e2', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart Deals', titleEn: 'Moto g57 5G Smartphone (8GB RAM / 128GB • Snapdragon)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Brand Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart Deals', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
+      { id: 'e3', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 Laptop (16GB / 512GB SSD)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Nearby Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart Deals', '₹66,999', false]] },
+      { id: 'e4', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear ANC Wireless Headphone', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Nearby Brand Store', '₹8,299', false], ['Flipkart Deals', '₹8,499', false]] },
 
-      // 4. VEHICLES
-      { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 Bike • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ ಬೈಕ್ (ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Indiranagar', '₹1,03,800', true], ['Yelahanka Honda Showroom', '₹1,05,200', false]] },
-      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 Bike / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲಂಡರ್+ XTEC ಬೈಕ್', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors Showroom', '₹93,400', false]] },
-      { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Suzuki Brezza / Tata Nexon Compact SUV Car (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV ಕಾರ್', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Bellandur', '₹9,85,000', true], ['Kropex Auto Showroom', '₹9,98,500', false]] },
+      // VEHICLES
+      { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ (ಬೆಂಗಳೂರು ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Showroom', '₹1,03,800', true], ['Yelahanka Honda Showroom', '₹1,05,200', false]] },
+      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 / Hero Splendor+ XTEC', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲಂಡರ್+ XTEC', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Sri Sai TVS / Hero Showroom', '₹91,800', true], ['HSR Motors Showroom', '₹93,400', false]] },
+      { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Brezza / Tata Nexon Compact SUV (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Showroom', '₹9,85,000', true], ['Kropex Auto Showroom', '₹9,98,500', false]] },
 
-      // 5. WATER
-      { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
-      { id: 'w2', portal: 'water', sub: 'tankers', badge: '★ AI PICK: Direct Tanker Hub', titleEn: '6,000L & 12,000L Clean Water Tanker (Apartment Sump)', titleKn: '6,000L & 12,000L ವಾಟರ್ ಟ್ಯಾಂಕರ್', subEn: '100 ft Hose Pipe Included • Digital TDS Check', tip: 'Direct fleet rate at ₹850 saves ₹250 broker fee.', price: '₹850 / load', rows: [['Direct Tanker Hub (6,000L)', '₹850', true], ['12,000L Mega Tanker', '₹1,450', false], ['Broker Supply', '₹1,100', false]] },
+      // WATER
+      { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Water Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
+      { id: 'w2', portal: 'water', sub: 'tankers', badge: '★ AI PICK: Direct Tanker Hub', titleEn: '6,000L & 12,000L Clean Water Tanker (Apartment Sump)', titleKn: '6,000L & 12,000L ವಾಟರ್ ಟ್ಯಾಂಕರ್', subEn: '100 ft Hose Pipe Included • Digital TDS Check', tip: 'Direct fleet rate at ₹850 saves ₹250 broker fee.', price: '₹850 / load', rows: [['Direct Tanker Hub (6,000L)', '₹850', true], ['12,000L Mega Tanker', '₹1,450', false]] },
 
-      // 6. CONSTRUCTION
-      { id: 'c1', portal: 'construction', sub: 'cement', badge: '★ AI PICK: Peenya Yard Direct', titleEn: 'UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)', titleKn: 'ಅಲ್ಟ್ರಾಟೆಕ್ / ACC OPC 53 ಸಿಮೆಂಟ್ (50 kg)', subEn: 'Peenya Yard vs. Yelahanka Hub vs. Local Shop', tip: 'Free tipper unloading within 15 km on 50+ bags.', price: '₹365 / bag', rows: [['Peenya Wholesale Yard', '₹365 / bag', true], ['Yelahanka Builders Hub', '₹378 / bag', false], ['Retail Hardware Store', '₹395 / bag', false]] },
+      // CONSTRUCTION
+      { id: 'c1', portal: 'construction', sub: 'cement', badge: '★ AI PICK: Peenya Yard Direct', titleEn: 'UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)', titleKn: 'ಅಲ್ಟ್ರಾಟೆಕ್ / ACC OPC 53 ಸಿಮೆಂಟ್ (50 kg)', subEn: 'Peenya Yard vs. Yelahanka Hub vs. Local Shop', tip: 'Free tipper unloading within 15 km on 50+ bags.', price: '₹365 / bag', rows: [['Peenya Wholesale Yard', '₹365 / bag', true], ['Yelahanka Builders Depot', '₹378 / bag', false], ['Local Hardware Store', '₹395 / bag', false]] },
       { id: 'c2', portal: 'construction', sub: 'steel', badge: '★ AI PICK: JSW / Tata Direct', titleEn: 'Fe-550D TMT Steel Bars (8mm–20mm • Per Ton)', titleKn: 'Fe-550D TMT ಸ್ಟೀಲ್ ಬಾರ್‌ಗಳು (ಪ್ರತಿ ಟನ್)', subEn: 'Electronic Weighbridge Slip • ISI Certified', tip: 'Direct yard rate saves ₹2,400/ton on slab orders.', price: '₹56,500 / ton', rows: [['Peenya Steel Yard', '₹56,500 / ton', true], ['Jigani Steel Depot', '₹57,400 / ton', false]] },
-      { id: 'c3', portal: 'construction', sub: 'sand', badge: '★ AI PICK: Bidadi Quarry', titleEn: 'Double-Washed M-Sand, P-Sand & 6-Inch Solid Blocks', titleKn: 'ಡಬಲ್-ವಾಶ್ಡ್ ಎಂ-ಸ್ಯಾಂಡ್ & 6-ಇಂಚು ಬ್ಲಾಕ್‌ಗಳು', subEn: 'Quarry Direct 10-Wheel Tipper • Zero Silt', tip: 'Quarry direct saves ₹140/ton with weighbridge slip.', price: '₹980 / ton', rows: [['Bidadi Quarry Direct', '₹980 / ton', true], ['Local Sand Depot', '₹1,080 / ton', false]] },
+      { id: 'c3', portal: 'construction', sub: 'sand', badge: '★ AI PICK: Bidadi Quarry', titleEn: 'Double-Washed M-Sand, P-Sand & 6-Inch Solid Blocks', titleKn: 'ಡಬಲ್-ವಾಶ್ಡ್ ಎಂ-ಸ್ಯಾಂಡ್ & 6-ಇಂಚು ಬ್ಲಾಕ್‌ಗಳು', subEn: 'Quarry Direct 10-Wheel Tipper • Zero Silt', tip: 'Quarry direct saves ₹140/ton with weighbridge slip.', price: '₹980 / ton', rows: [['Bidadi Quarry Direct', '₹980 / ton', true], ['Local Depot', '₹1,080 / ton', false]] },
 
-      // 7. HOME SERVICES & REPAIRS
-      { id: 'hs1', portal: 'home_services', sub: 'appliances', badge: '★ AI PICK: Verified Local Pro', titleEn: 'Split / Window AC Foam-Jet Service & Gas Pressure Check', titleKn: 'ಸ್ಪ್ಲಿಟ್ / ವಿಂಡೋ AC ಫೋಮ್-ಜೆಟ್ ಸರ್ವಿಸ್', subEn: 'Urban Company vs. NoBroker vs. Verified Local Tech', tip: 'Includes fixed spare-part rate card + 30-day rework warranty.', price: '₹499', rows: [['Verified Local Pro (30-Day Warranty)', '₹499', true], ['NoBroker Home Services', '₹649', false], ['Urban Company', '₹799', false]] },
-      { id: 'hs2', portal: 'home_services', sub: 'electrician', badge: '★ AI PICK: 60-Min Visit', titleEn: 'Electrician, Plumber & Inverter / UPS Doorstep Visit', titleKn: 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್ & UPS ಸೇವೆ', subEn: 'Transparent Labor + Part Breakdown • Zero Hidden Fee', tip: 'Flat ₹199 inspection fee waived if major work is booked.', price: '₹199', rows: [['I WANT Verified Tech', '₹199', true], ['Urban Company', '₹299', false]] },
-      { id: 'hs3', portal: 'home_services', sub: 'cleaning', badge: '★ AI PICK: Direct Crew', titleEn: '2BHK Full Home Deep Cleaning & Bathroom Sanitization', titleKn: '2BHK ಸಂಪೂರ್ಣ ಮನೆ ಡೀಪ್ ಕ್ಲೀನಿಂಗ್', subEn: 'Urban Company vs. NoBroker vs. Direct Cleaning Crew', tip: 'Direct eco-friendly machine crew saves ₹900 with 4-person team.', price: '₹2,499', rows: [['Direct Verified Crew', '₹2,499', true], ['NoBroker Cleaning', '₹2,999', false], ['Urban Company', '₹3,399', false]] },
+      // HOME SERVICES
+      { id: 'hs1', portal: 'home_services', sub: 'appliances', badge: '★ AI PICK: Verified Local Pro', titleEn: 'Split / Window AC Foam-Jet Service & Gas Check', titleKn: 'ಸ್ಪ್ಲಿಟ್ / ವಿಂಡೋ AC ಫೋಮ್-ಜೆಟ್ ಸರ್ವಿಸ್', subEn: 'Urban Company vs. NoBroker vs. Verified Technician', tip: 'Includes fixed spare-part rate card + 30-day warranty.', price: '₹499', rows: [['Verified Local Pro', '₹499', true], ['NoBroker Services', '₹649', false], ['Urban Company', '₹799', false]] },
+      { id: 'hs2', portal: 'home_services', sub: 'electrician', badge: '★ AI PICK: 60-Min Visit', titleEn: 'Electrician, Plumber & Inverter / UPS Setup', titleKn: 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್ & UPS ಸೇವೆ', subEn: 'Transparent Labor + Part Breakdown • Zero Hidden Fee', tip: 'Flat ₹199 visit fee waived on major repair work.', price: '₹199', rows: [['Verified Technician', '₹199', true], ['Urban Company', '₹299', false]] },
+      { id: 'hs3', portal: 'home_services', sub: 'cleaning', badge: '★ AI PICK: Direct Crew', titleEn: '2BHK Full Home Deep Cleaning & Bathroom Sanitization', titleKn: '2BHK ಸಂಪೂರ್ಣ ಮನೆ ಡೀಪ್ ಕ್ಲೀನಿಂಗ್', subEn: 'Urban Company vs. NoBroker vs. Direct Cleaning Crew', tip: 'Direct eco-friendly machine crew saves ₹900.', price: '₹2,499', rows: [['Direct Verified Crew', '₹2,499', true], ['NoBroker Cleaning', '₹2,999', false], ['Urban Company', '₹3,399', false]] },
 
-      // 8. RENTAL HOUSES, PGS & PACKERS
-      { id: 'rp1', portal: 'rentals_pg', sub: 'houses', badge: '★ AI PICK: Direct Owner (0 Brokerage)', titleEn: '2BHK Semi-Furnished Independent House Floor (Yelahanka / HSR)', titleKn: '2BHK ಸೆಮಿ-ಫರ್ನಿಶ್ಡ್ ಮನೆ (ಯಲಹಂಕ / HSR)', subEn: 'Direct Owner vs. NoBroker vs. Local Broker', tip: 'Direct owner contact saves 1 month rent (₹18,500) brokerage.', price: '₹18,500/mo', rows: [['Direct Owner Listing', '₹18,500/mo', true], ['NoBroker Paid Plan', '₹18,500/mo + ₹999', false], ['Local Real Estate Broker', '₹18,500/mo + ₹18.5k Fee', false]] },
-      { id: 'rp2', portal: 'rentals_pg', sub: 'pg', badge: '★ AI PICK: Direct PG Operator', titleEn: 'Twin-Sharing Executive & Student PG (3-Time Food + Wi-Fi)', titleKn: '2-ಶೇರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿ & ಉದ್ಯೋಗಿ PG', subEn: 'North & South Indian Meals • Power Backup • Washing Machine', tip: 'Direct booking saves ₹1,500/mo vs third-party aggregators.', price: '₹7,500/mo', rows: [['Direct PG Operator', '₹7,500/mo', true], ['Co-Living Aggregator', '₹9,200/mo', false]] },
-      { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ AI PICK: Porter / Direct Mini-Truck', titleEn: 'Within-City 1BHK / 2BHK House Shifting Packers (Tata Ace + 2 Helpers)', titleKn: 'ನಗರದೊಳಗೆ 1BHK / 2BHK ಮನೆ ಶಿಫ್ಟಿಂಗ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter + 2 helpers gives lowest all-inclusive shifting quote.', price: '₹2,850', rows: [['Porter Mini-Truck + 2 Helpers', '₹2,850', true], ['NoBroker Packers & Movers', '₹3,690', false], ['Local Agency', '₹4,400', false]] },
+      // RENTALS & PGs
+      { id: 'rp1', portal: 'rentals_pg', sub: 'houses', badge: '★ AI PICK: Direct Owner (0 Brokerage)', titleEn: '2BHK Semi-Furnished Independent Floor (Yelahanka / HSR)', titleKn: '2BHK ಸೆಮಿ-ಫರ್ನಿಶ್ಡ್ ಮನೆ (ಯಲಹಂಕ / HSR)', subEn: 'Direct Owner vs. NoBroker vs. Local Broker', tip: 'Direct owner saves 1 month rent (₹18,500) in brokerage.', price: '₹18,500/mo', rows: [['Direct Owner Listing', '₹18,500/mo', true], ['NoBroker Plan', '₹19,499/mo', false]] },
+      { id: 'rp2', portal: 'rentals_pg', sub: 'pg', badge: '★ AI PICK: Direct PG', titleEn: 'Twin-Sharing Executive & Student PG (3-Time Food + Wi-Fi)', titleKn: '2-ಶೇರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿ & ಉದ್ಯೋಗಿ PG (ಊಟ + ವೈ-ಫೈ)', subEn: 'Meals • Washing Machine • Power Backup', tip: 'Direct booking saves ₹1,500/month vs aggregators.', price: '₹7,500/mo', rows: [['Direct PG Operator', '₹7,500/mo', true], ['Co-Living Aggregator', '₹9,200/mo', false]] },
+      { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ AI PICK: Porter Mini-Truck', titleEn: 'Within-City 1BHK / 2BHK House Shifting (Tata Ace + 2 Loaders)', titleKn: 'ನಗರದೊಳಗೆ 1BHK / 2BHK ಮನೆ ಶಿಫ್ಟಿಂಗ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter + 2 helpers gives lowest all-inclusive quote.', price: '₹2,850', rows: [['Porter + 2 Helpers', '₹2,850', true], ['NoBroker Packers', '₹3,690', false]] },
 
-      // 9. GROCERIES & QUICK COMMERCE
-      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket Wholesale', titleEn: '25 kg Sona Masoori Rice + 5L Sunflower Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ ಕಾಂಬೊ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk staple slot saves ₹245 over 10-minute quick apps.', price: '₹2,180', rows: [['BigBasket / Local Kirana', '₹2,180', true], ['Zepto SuperSaver', '₹2,340', false], ['Swiggy Instamart', '₹2,425', false]] },
-      { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Zepto / Milk Sub', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Morning Subscription / Kirana', '₹195', true], ['Zepto Quick', '₹214', false], ['Blinkit', '₹219', false]] },
-      { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್ (6 kg)', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'Farm-direct harvest saves ₹85 with zero small-cart fee.', price: '₹340', rows: [['BigBasket Farm Direct', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Blinkit', '₹425', false]] }
+      // GROCERIES
+      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket / Wholesale', titleEn: '25 kg Sona Masoori Steam Rice + 5L Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ & ಬೇಳೆ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk slot saves ₹245 over 10-minute apps.', price: '₹2,180', rows: [['BigBasket', '₹2,180', true], ['Zepto', '₹2,340', false], ['Blinkit', '₹2,410', false]] },
+      { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Morning Subscription', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Direct Kirana / Subscription', '₹195', true], ['Zepto', '₹214', false], ['Blinkit', '₹219', false]] },
+      { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್', subEn: 'BigBasket vs. Instamart vs. Zepto vs. Blinkit', tip: 'Farm-direct morning harvest saves ₹85.', price: '₹340', rows: [['BigBasket', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Zepto', '₹410', false], ['Blinkit', '₹425', false]] }
     ];
+
+    function getPlatformMeta(name, queryText) {
+      const lower = (name || '').toLowerCase();
+      const q = encodeURIComponent(`${name} ${queryText}`.trim());
+      if (lower.includes('flipkart')) return { icon: '🛍️', url: `https://www.flipkart.com/search?q=${q}` };
+      if (lower.includes('amazon')) return { icon: '📦', url: `https://www.amazon.in/s?k=${q}` };
+      if (lower.includes('samsung')) return { icon: '📱', url: `https://www.samsung.com/in/search/?searchvalue=${q}` };
+      if (lower.includes('rapido')) return { icon: '🛵', url: 'https://www.rapido.bike/' };
+      if (lower.includes('ola')) return { icon: '🚕', url: 'https://www.olacabs.com/' };
+      if (lower.includes('uber')) return { icon: '🚗', url: 'https://m.uber.com/' };
+      if (lower.includes('swiggy')) return { icon: '🍊', url: 'https://www.swiggy.com/' };
+      if (lower.includes('zomato')) return { icon: '🍽️', url: 'https://www.zomato.com/' };
+      if (lower.includes('irctc')) return { icon: '🚆', url: 'https://www.irctc.co.in/' };
+      if (lower.includes('redbus')) return { icon: '🚌', url: 'https://www.redbus.in/' };
+      if (lower.includes('abhibus')) return { icon: '🚍', url: 'https://www.abhibus.com/' };
+      if (lower.includes('ksrtc')) return { icon: '🚌', url: 'https://ksrtc.in/' };
+      if (lower.includes('indigo')) return { icon: '✈️', url: 'https://www.goindigo.in/' };
+      if (lower.includes('air india')) return { icon: '🛫', url: 'https://www.airindia.com/' };
+      if (lower.includes('emirates')) return { icon: '✈️', url: 'https://www.emirates.com/' };
+      if (lower.includes('skyscanner')) return { icon: '🔍', url: 'https://www.skyscanner.co.in/' };
+      if (lower.includes('makemytrip')) return { icon: '🧳', url: 'https://www.makemytrip.com/' };
+      if (lower.includes('agoda')) return { icon: '🏨', url: 'https://www.agoda.com/' };
+      if (lower.includes('bigbasket')) return { icon: '🧺', url: 'https://www.bigbasket.com/' };
+      if (lower.includes('zepto')) return { icon: '⚡', url: 'https://www.zepto.com/' };
+      if (lower.includes('blinkit')) return { icon: '🟡', url: 'https://blinkit.com/' };
+      if (lower.includes('urban')) return { icon: '🛠️', url: 'https://www.urbancompany.com/' };
+      if (lower.includes('nobroker')) return { icon: '🏠', url: 'https://www.nobroker.in/' };
+      if (lower.includes('porter')) return { icon: '🚛', url: 'https://porter.in/' };
+      if (lower.includes('store') || lower.includes('showroom') || lower.includes('yard') || lower.includes('depot')) {
+        return { icon: '🏬', url: `https://www.google.com/maps/search/${q}` };
+      }
+      return { icon: '🔗', url: `https://www.google.com/search?q=${q}` };
+    }
 
     function toggleTheme() {
       const html = document.documentElement;
@@ -942,10 +424,9 @@
       document.getElementById('enBtn').classList.toggle('active', l === 'en');
       document.getElementById('knBtn').classList.toggle('active', l === 'kn');
       document.getElementById('portalHeading').textContent = l === 'kn' ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ' : 'Explore Category Portals';
-
       renderPortals();
       renderSubTabs();
-      runSearch();
+      renderOffers();
     }
 
     function renderPortals() {
@@ -967,147 +448,286 @@
       document.getElementById('mediaStatus').textContent = '';
       renderPortals();
       renderSubTabs();
-      runSearch();
+      renderOffers();
     }
 
     function renderSubTabs() {
-      syncTravelBoxToSubTab();
-
       const tabs = SUB_TABS[activePortal] || [];
       document.getElementById('subTabs').innerHTML = tabs.map(t => `
         <button class="sub-tab ${t.id === activeSub ? 'active' : ''}" onclick="selectSub('${t.id}')">
           ${lang === 'kn' ? t.kn : t.en}
         </button>
       `).join('');
+      syncTravelBox();
     }
 
     function selectSub(subId) {
       activeSub = subId;
       renderSubTabs();
+      renderOffers();
+    }
+
+    function syncTravelBox() {
+      const box = document.getElementById('rideLocationBox');
+      if (activePortal !== 'travels') {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'block';
+      const modeKey = TRAVEL_MODE_CONFIG[activeSub] ? activeSub : 'cabs';
+      const cfg = TRAVEL_MODE_CONFIG[modeKey];
+      document.getElementById('routeBoxTitle').textContent = cfg.title;
+      document.getElementById('pickupInput').placeholder = cfg.p1;
+      document.getElementById('dropInput').placeholder = cfg.p2;
+      document.getElementById('routeCalcBtn').textContent = cfg.btn;
+      document.getElementById('placeSuggestions').innerHTML = cfg.places.map(pl => `<option value="${pl}"></option>`).join('');
+    }
+
+    function swapLocations() {
+      const p = document.getElementById('pickupInput');
+      const d = document.getElementById('dropInput');
+      const tmp = p.value;
+      p.value = d.value;
+      d.value = tmp;
+    }
+
+    function useCurrentGps() {
+      const p = document.getElementById('pickupInput');
+      p.value = 'Current Location (Bengaluru)';
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          p.value = `Current GPS (${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)})`;
+        });
+      }
+    }
+
+    function estimateKm(a, b) {
+      const x = a.toLowerCase();
+      const y = b.toLowerCase();
+      for (const k of Object.keys(DISTANCES)) {
+        const [k1, k2] = k.split('|');
+        if ((x.includes(k1) && y.includes(k2)) || (x.includes(k2) && y.includes(k1))) return DISTANCES[k];
+      }
+      return 14 + ((a.length * 5 + b.length * 7) % 32);
+    }
+
+    function calculateTravelQuote() {
+      const modeKey = TRAVEL_MODE_CONFIG[activeSub] ? activeSub : 'cabs';
+      const cfg = TRAVEL_MODE_CONFIG[modeKey];
+      const fromVal = document.getElementById('pickupInput').value.trim() || cfg.def1;
+      const toVal = document.getElementById('dropInput').value.trim() || cfg.def2;
+
+      for (let i = OFFERS.length - 1; i >= 0; i--) {
+        if (OFFERS[i].id.startsWith('quote_')) OFFERS.splice(i, 1);
+      }
+
+      if (modeKey === 'stays') {
+        const nMatch = toVal.match(/\d+/);
+        const nights = nMatch ? Math.max(1, parseInt(nMatch[0], 10)) : 2;
+        const directTotal = 2150 * nights;
+        OFFERS.unshift({
+          id: 'quote_stay', portal: 'travels', sub: 'stays',
+          badge: `★ AI PICK: Direct Stay (${nights} Night${nights > 1 ? 's' : ''})`,
+          titleEn: `🏨 Hotels & Stays in ${fromVal} (${nights} Night${nights > 1 ? 's' : ''})`,
+          titleKn: `🏨 ${fromVal} ಹೋಟೆಲ್ & ಸ್ಟೇ (${nights} ರಾತ್ರಿ)`,
+          subEn: 'Direct Property vs. Agoda vs. MakeMyTrip',
+          tip: `Quotation for ${nights} night(s) in ${fromVal}: saves ₹${Math.round(directTotal * 0.16)} vs OTA portals.`,
+          price: `₹${directTotal.toLocaleString('en-IN')}`,
+          rows: [
+            ['Direct Hotel / Resort', `₹${directTotal.toLocaleString('en-IN')}`, true],
+            ['Agoda', `₹${Math.round(directTotal * 1.12).toLocaleString('en-IN')}`, false],
+            ['MakeMyTrip', `₹${Math.round(directTotal * 1.16).toLocaleString('en-IN')}`, false]
+          ]
+        });
+      } else if (modeKey === 'flights') {
+        const km = estimateKm(fromVal, toVal);
+        const fare = Math.max(2490, Math.round(2100 + km * 3.3));
+        OFFERS.unshift({
+          id: 'quote_flight', portal: 'travels', sub: 'flights',
+          badge: '★ AI PICK: IndiGo Direct',
+          titleEn: `✈️ ${fromVal} → ${toVal} Flight Quotation (~${km} km)`,
+          titleKn: `✈️ ${fromVal} → ${toVal} ವಿಮಾನ ದರ`,
+          subEn: 'IndiGo vs. Air India vs. Skyscanner',
+          tip: `Direct airline fare for ${fromVal} to ${toVal} saves ₹580 booking fee.`,
+          price: `₹${fare.toLocaleString('en-IN')}`,
+          rows: [
+            ['IndiGo Direct', `₹${fare.toLocaleString('en-IN')}`, true],
+            ['Skyscanner', `₹${(fare + 580).toLocaleString('en-IN')}`, false],
+            ['MakeMyTrip', `₹${(fare + 740).toLocaleString('en-IN')}`, false]
+          ]
+        });
+      } else if (modeKey === 'buses') {
+        const km = estimateKm(fromVal, toVal);
+        const fare = Math.max(320, Math.round(280 + km * 1.65));
+        OFFERS.unshift({
+          id: 'quote_bus', portal: 'travels', sub: 'buses',
+          badge: '★ AI PICK: KSRTC / AbhiBus',
+          titleEn: `🚌 ${fromVal} → ${toVal} Bus Quotation (${km} km)`,
+          titleKn: `🚌 ${fromVal} → ${toVal} ಬಸ್ ದರ (${km} ಕಿ.ಮೀ)`,
+          subEn: 'KSRTC vs. AbhiBus vs. redBus',
+          tip: `Sleeper/Express quotation for ${fromVal} to ${toVal} (${km} km).`,
+          price: `₹${fare.toLocaleString('en-IN')}`,
+          rows: [
+            ['AbhiBus / KSRTC Direct', `₹${fare.toLocaleString('en-IN')}`, true],
+            ['redBus', `₹${(fare + 140).toLocaleString('en-IN')}`, false]
+          ]
+        });
+      } else if (modeKey === 'trains') {
+        const km = estimateKm(fromVal, toVal);
+        const fare = Math.max(195, Math.round(180 + km * 0.95));
+        OFFERS.unshift({
+          id: 'quote_train', portal: 'travels', sub: 'trains',
+          badge: '★ AI PICK: IRCTC Official',
+          titleEn: `🚆 ${fromVal} → ${toVal} Train Quotation (${km} km)`,
+          titleKn: `🚆 ${fromVal} → ${toVal} ರೈಲು ದರ (${km} ಕಿ.ಮೀ)`,
+          subEn: 'IRCTC Official vs. ConfirmTkt',
+          tip: `Zero agent markup on IRCTC Official for ${fromVal} to ${toVal}.`,
+          price: `₹${fare.toLocaleString('en-IN')}`,
+          rows: [
+            ['IRCTC Official', `₹${fare.toLocaleString('en-IN')}`, true],
+            ['ConfirmTkt', `₹${(fare + 110).toLocaleString('en-IN')}`, false]
+          ]
+        });
+      } else {
+        const km = estimateKm(fromVal, toVal);
+        const bike = Math.round(25 + km * 7.5);
+        const auto = Math.round(35 + km * 11.5);
+        const cab = Math.round(65 + km * 13.5);
+        OFFERS.unshift(
+          {
+            id: 'quote_cab', portal: 'travels', sub: 'cabs',
+            badge: `★ AI PICK: Rapido Cab (₹${cab})`,
+            titleEn: `🚕 Cab • ${fromVal} → ${toVal} (${km} km)`,
+            titleKn: `🚕 ಕ್ಯಾಬ್ • ${fromVal} → ${toVal} (${km} ಕಿ.ಮೀ)`,
+            subEn: 'Rapido Cab vs. Ola Mini vs. Uber Go',
+            tip: `Rapido Cab saves ₹${Math.round(km * 2.5)} on ${fromVal} to ${toVal}.`,
+            price: `₹${cab}`,
+            rows: [['Rapido Cab Direct', `₹${cab}`, true], ['Ola Mini Cab', `₹${Math.round(cab * 1.18)}`, false], ['Uber Go Sedan', `₹${Math.round(cab * 1.24)}`, false]]
+          },
+          {
+            id: 'quote_auto', portal: 'travels', sub: 'cabs',
+            badge: `★ AI PICK: Namma Yatri / Auto (₹${auto})`,
+            titleEn: `🛺 Auto • ${fromVal} → ${toVal} (${km} km)`,
+            titleKn: `🛺 ಆಟೋ • ${fromVal} → ${toVal} (${km} ಕಿ.ಮೀ)`,
+            subEn: 'Namma Yatri vs. Rapido Auto vs. Ola Auto',
+            tip: `Direct auto fare with zero middleman commission.`,
+            price: `₹${auto}`,
+            rows: [['Rapido Auto', `₹${auto}`, true], ['Ola Auto', `₹${Math.round(auto * 1.1)}`, false]]
+          },
+          {
+            id: 'quote_bike', portal: 'travels', sub: 'cabs',
+            badge: `★ AI PICK: Rapido Bike-Taxi (₹${bike})`,
+            titleEn: `🏍️ Bike-Taxi • ${fromVal} → ${toVal} (${km} km)`,
+            titleKn: `🏍️ ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ • ${fromVal} → ${toVal} (${km} ಕಿ.ಮೀ)`,
+            subEn: 'Rapido Bike vs. Ola Bike vs. Uber Moto',
+            tip: `Fastest solo commute option for ${km} km.`,
+            price: `₹${bike}`,
+            rows: [['Rapido Bike-Taxi', `₹${bike}`, true], ['Ola Bike', `₹${Math.round(bike * 1.12)}`, false], ['Uber Moto', `₹${Math.round(bike * 1.16)}`, false]]
+          }
+        );
+      }
+
+      activeSub = modeKey;
+      document.getElementById('searchInput').value = '';
+      renderSubTabs();
+      renderOffers();
+    }
+
+    function quickSearch(term) {
+      document.getElementById('searchInput').value = term;
       runSearch();
     }
 
     function runSearch() {
-      const inputEl = document.getElementById('searchInput');
-      if (!inputEl) return;
-
-      const raw = inputEl.value
-        .toLowerCase()
-        .replace(/[.,!?='"]+/g, ' ')
-        .trim();
-
-      const ignore = new Set(['i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'my', 'please', 'show', 'find', 'told', 'that', 'ನನಗೆ', 'ಬೇಕು']);
+      const raw = document.getElementById('searchInput').value.toLowerCase().replace(/[.,!?]+/g, ' ').trim();
+      const ignore = new Set(['i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'please', 'show', 'find', 'ನನಗೆ', 'ಬೇಕು']);
       const words = raw.split(/\s+/).filter(w => w.length > 1 && !ignore.has(w));
 
-      if (words.length > 0) {
-        for (const intent of SMART_INTENTS) {
-          if (intent.keywords.some(kw => raw.includes(kw))) {
-            activePortal = intent.portal;
-            if (intent.sub !== 'all') activeSub = intent.sub;
-            renderPortals();
-            renderSubTabs();
-            break;
-          }
-        }
+      if (words.length === 0) {
+        renderOffers();
+        return;
       }
 
-      let list = OFFERS;
-      if (words.length > 0) {
-        list = OFFERS.filter(offer => {
-          const text = [
-            offer.titleEn || '',
-            offer.titleKn || '',
-            offer.subEn || '',
-            offer.portal || '',
-            offer.sub || '',
-            offer.tip || '',
-            offer.badge || ''
-          ].join(' ').toLowerCase();
-
-          return words.some(word => {
-            const singular = word.endsWith('s') && word.length > 3 ? word.slice(0, -1) : word;
-            return text.includes(word) || text.includes(singular);
-          });
+      const matches = OFFERS.filter(o => {
+        const hay = `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.portal} ${o.sub} ${o.tip}`.toLowerCase();
+        return words.some(w => {
+          const sing = w.endsWith('s') && w.length > 3 ? w.slice(0, -1) : w;
+          return hay.includes(w) || hay.includes(sing);
         });
-      } else {
-        list = OFFERS.filter(o => o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub));
-      }
+      });
 
-      document.getElementById('countLabel').textContent = `Showing ${list.length} verified offer(s)`;
-      document.getElementById('offersGrid').innerHTML = list.length > 0 ? list.map(o => `
-        <div class="offer-card">
-          <div>
-            <div class="offer-top">
-              <span class="ai-badge">${o.badge}</span>
-              <span class="price">${o.price}</span>
-            </div>
-            <div class="offer-title">${lang === 'kn' ? o.titleKn : o.titleEn}</div>
-            <div class="offer-sub">${o.subEn}</div>
-          </div>
-          <div class="ai-tip">✨ ${o.tip}</div>
-          <div class="card-btns">
-            <button class="btn-gold" onclick="openCompare('${o.id}')">⚖️ ${lang === 'kn' ? 'ದರ ಹೋಲಿಸಿ' : 'Compare Prices'}</button>
-            <button class="btn-save ${savedIds.has(o.id) ? 'saved' : ''}" onclick="toggleSave('${o.id}')">
-              ${savedIds.has(o.id) ? '✓ Saved' : '🔖 Save Offer'}
-            </button>
-          </div>
-        </div>
-      `).join('') : '<div style="grid-column: 1/-1; padding:24px; text-align:center; color:var(--muted);">No matching offers found. Try another keyword or select a portal above.</div>';
+      renderOfferCards(matches);
     }
 
-    function triggerChipSearch(q) {
-      document.getElementById('searchInput').value = q;
-      runSearch();
+    function renderOffers() {
+      const list = OFFERS.filter(o => o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub));
+      renderOfferCards(list);
+    }
+
+    function renderOfferCards(list) {
+      document.getElementById('countLabel').textContent = `Showing ${list.length} verified offer(s)`;
+      document.getElementById('offersGrid').innerHTML = list.length
+        ? list.map(o => `
+            <div class="offer-card">
+              <div>
+                <div class="offer-top">
+                  <span class="ai-badge">${o.badge}</span>
+                  <span class="price">${o.price}</span>
+                </div>
+                <div class="offer-title">${lang === 'kn' ? o.titleKn : o.titleEn}</div>
+                <div class="offer-sub">${o.subEn}</div>
+              </div>
+              <div class="ai-tip">✨ ${o.tip}</div>
+              <div class="card-btns">
+                <button class="btn-gold" onclick="openCompare('${o.id}')">⚖️ ${lang === 'kn' ? 'ದರ ಹೋಲಿಸಿ' : 'Compare Prices'}</button>
+                <button class="btn-save ${savedIds.has(o.id) ? 'saved' : ''}" onclick="toggleSave('${o.id}')">
+                  ${savedIds.has(o.id) ? '✓ Saved' : '🔖 Save Offer'}
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:24px;">No matching offers found. Try another keyword or tap a portal above.</p>`;
     }
 
     function openCompare(id) {
       const item = OFFERS.find(o => o.id === id);
       if (!item) return;
-
       const title = lang === 'kn' ? item.titleKn : item.titleEn;
       document.getElementById('modalTitle').textContent = title;
-
       document.getElementById('modalBody').innerHTML = item.rows.map(r => {
-        const platformName = r[0];
-        const priceText = r[1];
-        const isBest = Boolean(r[2]);
-        const customUrl = r[3];
-        const meta = getPlatformMeta(platformName, title);
-        const href = customUrl || meta.url;
-
+        const meta = getPlatformMeta(r[0], title);
         return `
-          <div class="comp-row ${isBest ? 'best' : ''}">
+          <div class="comp-row ${r[2] ? 'best' : ''}">
             <div class="comp-left">
               <span class="app-icon-chip">${meta.icon}</span>
               <div>
-                <strong>${platformName}</strong>
-                ${isBest ? `<span class="ai-badge" style="margin-left:6px;">${lang === 'kn' ? 'ಉತ್ತಮ ಬೆಲೆ' : 'BEST VALUE'}</span>` : ''}
+                <strong>${r[0]}</strong>
+                ${r[2] ? `<span class="ai-badge" style="margin-left:6px;">${lang === 'kn' ? 'ಉತ್ತಮ ಬೆಲೆ' : 'BEST VALUE'}</span>` : ''}
               </div>
             </div>
             <div class="comp-right">
-              <span style="color:var(--green); font-weight:800;">${priceText}</span>
-              <a class="direct-app-link" href="${href}" target="_blank" rel="noopener noreferrer">
+              <span style="color:var(--green); font-weight:800;">${r[1]}</span>
+              <a class="direct-app-link" href="${meta.url}" target="_blank" rel="noopener noreferrer">
                 ${lang === 'kn' ? 'ಆಪ್ ತೆರೆಯಿರಿ ↗' : 'Open App ↗'}
               </a>
             </div>
           </div>
         `;
       }).join('');
-
       document.getElementById('compModal').classList.add('open');
     }
 
     function toggleSave(id) {
       if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
-      document.getElementById('savedPill').textContent = `🔖 Saved (${savedIds.size})`;
-      runSearch();
+      document.getElementById('savedPill').textContent = `🔖 Saved Hub (${savedIds.size})`;
+      renderOffers();
     }
 
     function openSavedModal() {
       const saved = OFFERS.filter(o => savedIds.has(o.id));
-      document.getElementById('modalTitle').textContent = `Saved Offers (${saved.length})`;
+      document.getElementById('modalTitle').textContent = `Saved Hub (${saved.length})`;
       document.getElementById('modalBody').innerHTML = saved.length
-        ? saved.map(s => `<div class="comp-row best"><div>${s.titleEn}</div><div style="color:var(--green);font-weight:800;">${s.price}</div></div>`).join('')
+        ? saved.map(s => `<div class="comp-row best"><div><strong>${s.titleEn}</strong></div><div style="color:var(--green);font-weight:800;">${s.price}</div></div>`).join('')
         : '<p style="color:var(--muted);margin-top:10px;">No offers saved yet. Click "Save Offer" on any card.</p>';
       document.getElementById('compModal').classList.add('open');
     }
@@ -1119,35 +739,24 @@
         st.textContent = lang === 'kn' ? 'Chrome / Edge ಬ್ರೌಸರ್ ಬಳಸಿ.' : 'Voice search works in Chrome / Edge browser.';
         return;
       }
-
       const rec = new SR();
       rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
-      rec.interimResults = false;
-      rec.maxAlternatives = 3;
-
-      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ (ಕನ್ನಡ ಅಥವಾ English)...' : '🎤 Listening (English / ಕನ್ನಡ)...';
-
+      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
       rec.onresult = e => {
-        const transcript = e.results[0][0].transcript;
-        document.getElementById('searchInput').value = transcript;
-        st.textContent = `🎤 "${transcript}"`;
+        const text = e.results[0][0].transcript;
+        document.getElementById('searchInput').value = text;
+        st.textContent = `🎤 "${text}"`;
         runSearch();
       };
-
-      rec.onerror = err => {
-        st.textContent = err.error === 'not-allowed'
-          ? (lang === 'kn' ? '⚠️ ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ (Allow Mic)' : '⚠️ Please allow microphone permission in browser')
-          : (lang === 'kn' ? '🎤 ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ - ಮಾತನಾಡಿ' : '🎤 Speech active - Speak now');
-      };
-
+      rec.onerror = () => { st.textContent = ''; };
       rec.start();
     }
 
     function handleCamSearch(e) {
       const file = e.target.files[0];
       if (!file) return;
-      document.getElementById('mediaStatus').textContent = `📷 Image loaded: ${file.name} — Showing matched AI Picks`;
-      runSearch();
+      document.getElementById('mediaStatus').textContent = `📷 Photo loaded: ${file.name} — Showing matched AI Picks`;
+      renderOffers();
     }
 
     function resetToHome() {
@@ -1160,25 +769,9 @@
       runSearch();
     }
 
-    function safeCall(fnName, ...args) {
-      try {
-        if (typeof window[fnName] === 'function') {
-          return window[fnName](...args);
-        }
-      } catch (err) {
-        console.warn('Safe guard caught error in ' + fnName + ':', err);
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      safeCall('renderPortals');
-      safeCall('renderSubTabs');
-      safeCall('runSearch');
-    });
-
     renderPortals();
     renderSubTabs();
-    runSearch();
+    renderOffers();
   </script>
 </body>
 </html>
