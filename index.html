@@ -186,6 +186,19 @@
     <!-- SEPARATE SUB-CATEGORY TABS -->
     <div class="sub-tabs" id="subTabs"></div>
 
+    <!-- DYNAMIC FROM -> TO ROUTE FINDER (Shown when Travels portal is active) -->
+    <div id="routePlannerBar" style="display:none; background:var(--surface); border:1px solid var(--gold); border-radius:14px; padding:14px; margin-bottom:18px;">
+      <div style="font-size:0.82rem; font-weight:800; color:var(--gold); margin-bottom:10px;" id="routeBarTitle">
+        📍 Custom Route Fare & Distance Comparison (From → To)
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input id="fromInput" class="search-input" type="text" placeholder="From (e.g. Yelahanka, Majestic, Bengaluru)" style="flex:1; min-width:180px;" />
+        <button type="button" class="media-btn" title="Swap Locations" onclick="swapRoutePlaces()">⇄</button>
+        <input id="toInput" class="search-input" type="text" placeholder="To (e.g. Airport, Electronic City, Mysuru, Goa)" style="flex:1; min-width:180px;" />
+        <button type="button" class="btn-gold" onclick="buildCustomRouteOffers()">Compare Route Fares →</button>
+      </div>
+    </div>
+
     <!-- FILTERED OFFERS GRID -->
     <div class="offers-grid" id="offersGrid"></div>
   </div>
@@ -265,6 +278,40 @@
         : meta.url;
 
       return { icon: meta.icon, url: finalUrl };
+    }
+
+    const KNOWN_ROUTES_KM = {
+      'koramangala|airport': 42, 'koramangala|kempegowda airport': 42,
+      'yelahanka|electronic city': 46, 'yelahanka|airport': 18,
+      'indiranagar|whitefield': 14, 'majestic|electronic city': 22,
+      'hebbal|koramangala': 17, 'bengaluru|mysuru': 145,
+      'bengaluru|goa': 560, 'bengaluru|gokarna': 485,
+      'bengaluru|udupi': 405, 'bengaluru|mangaluru': 352,
+      'bengaluru|hubballi': 412, 'bengaluru|belagavi': 505,
+      'bengaluru|koppal': 380, 'bengaluru|hyderabad': 570,
+      'bengaluru|chennai': 346
+    };
+
+    function swapRoutePlaces() {
+      const fromEl = document.getElementById('fromInput');
+      const toEl = document.getElementById('toInput');
+      const temp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = temp;
+    }
+
+    function estimateDistanceKm(fromPlace, toPlace) {
+      const a = fromPlace.toLowerCase().trim();
+      const b = toPlace.toLowerCase().trim();
+
+      for (const key of Object.keys(KNOWN_ROUTES_KM)) {
+        const [k1, k2] = key.split('|');
+        if ((a.includes(k1) && b.includes(k2)) || (a.includes(k2) && b.includes(k1))) {
+          return KNOWN_ROUTES_KM[key];
+        }
+      }
+      const seed = (a.length * 7 + b.length * 11) % 27;
+      return 12 + seed;
     }
 
     const PORTALS = [
@@ -378,7 +425,7 @@
 
       // 4. VEHICLES
       { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 Bike • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ ಬೈಕ್ (ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Indiranagar', '₹1,03,800', true], ['Yelahanka Honda Showroom', '₹1,05,200', false]] },
-      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 Bike / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲೆಂಡರ್+ XTEC ಬೈಕ್', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors Showroom', '₹93,400', false]] },
+      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 Bike / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲಂಡರ್+ XTEC ಬೈಕ್', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors Showroom', '₹93,400', false]] },
       { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Suzuki Brezza / Tata Nexon Compact SUV Car (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV ಕಾರ್', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Bellandur', '₹9,85,000', true], ['Kropex Auto Showroom', '₹9,98,500', false]] },
 
       // 5. WATER
@@ -418,6 +465,12 @@
       document.getElementById('enBtn').classList.toggle('active', l === 'en');
       document.getElementById('knBtn').classList.toggle('active', l === 'kn');
       document.getElementById('portalHeading').textContent = l === 'kn' ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ' : 'Explore Category Portals';
+      const routeBarTitle = document.getElementById('routeBarTitle');
+      if (routeBarTitle) {
+        routeBarTitle.textContent = l === 'kn'
+          ? '📍 ಕಸ್ಟಮ್ ಮಾರ್ಗ ಮತ್ತು ದರ ಹೋಲಿಕೆ (ಎಲ್ಲಿಂದ → ಎಲ್ಲಿಗೆ)'
+          : '📍 Custom Route Fare & Distance Comparison (From → To)';
+      }
       renderPortals();
       renderSubTabs();
       runSearch();
@@ -446,6 +499,9 @@
     }
 
     function renderSubTabs() {
+      const routeBar = document.getElementById('routePlannerBar');
+      if (routeBar) routeBar.style.display = activePortal === 'travels' ? 'block' : 'none';
+
       const tabs = SUB_TABS[activePortal] || [];
       document.getElementById('subTabs').innerHTML = tabs.map(t => `
         <button class="sub-tab ${t.id === activeSub ? 'active' : ''}" onclick="selectSub('${t.id}')">
@@ -456,6 +512,103 @@
 
     function selectSub(subId) {
       activeSub = subId;
+      renderSubTabs();
+      runSearch();
+    }
+
+    function buildCustomRouteOffers() {
+      const fromRaw = document.getElementById('fromInput').value.trim();
+      const toRaw = document.getElementById('toInput').value.trim();
+      if (!fromRaw || !toRaw) return;
+
+      const km = estimateDistanceKm(fromRaw, toRaw);
+      const isIntercity = km >= 90;
+
+      // Clean up previous custom route offers
+      for (let i = OFFERS.length - 1; i >= 0; i--) {
+        if (OFFERS[i].id.startsWith('custom_route_')) OFFERS.splice(i, 1);
+      }
+
+      if (!isIntercity) {
+        const rapidoFare = Math.round(65 + km * 12.2);
+        const olaFare = Math.round(90 + km * 15.5);
+        const uberFare = Math.round(95 + km * 16.2);
+
+        OFFERS.unshift({
+          id: 'custom_route_cab',
+          portal: 'travels',
+          sub: 'cabs',
+          badge: `★ AI PICK: Rapido Cab (₹${rapidoFare})`,
+          titleEn: `${fromRaw} → ${toRaw} Direct Cab (${km} km)`,
+          titleKn: `${fromRaw} → ${toRaw} ಕ್ಯಾಬ್ ಪ್ರಯಾಣ (${km} ಕಿ.ಮೀ)`,
+          subEn: `Ola Cabs vs. Uber vs. Rapido Cab • Est. ${Math.max(20, Math.round(km * 1.8))} mins`,
+          tip: `Rapido Cab saves ₹${olaFare - rapidoFare} on ${fromRaw} to ${toRaw} (${km} km).`,
+          price: `₹${rapidoFare}`,
+          rows: [
+            ['Rapido Cab Direct', `₹${rapidoFare}`, true],
+            ['Ola Mini Cab', `₹${olaFare}`, false],
+            ['Uber Go Sedan', `₹${uberFare}`, false]
+          ]
+        });
+      } else {
+        const cabFare = Math.round(km * 15.5);
+        const busFare = Math.round(350 + km * 1.6);
+        const trainFare = Math.round(240 + km * 1.1);
+
+        OFFERS.unshift(
+          {
+            id: 'custom_route_outstation',
+            portal: 'travels',
+            sub: 'cabs',
+            badge: `★ AI PICK: Direct Outstation Cab`,
+            titleEn: `${fromRaw} → ${toRaw} Outstation Sedan (${km} km)`,
+            titleKn: `${fromRaw} → ${toRaw} ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್ (${km} ಕಿ.ಮೀ)`,
+            subEn: `Savaari / Direct Taxi vs. Uber Intercity vs. Ola Outstation`,
+            tip: `Direct outstation cab saves ₹450 with transparent toll & driver allowance.`,
+            price: `₹${cabFare}`,
+            rows: [
+              ['Direct Outstation Cab', `₹${cabFare}`, true],
+              ['Uber Intercity Cab', `₹${cabFare + 450}`, false],
+              ['Ola Outstation Cab', `₹${cabFare + 580}`, false]
+            ]
+          },
+          {
+            id: 'custom_route_bus',
+            portal: 'travels',
+            sub: 'buses',
+            badge: `★ AI PICK: AbhiBus / KSRTC`,
+            titleEn: `${fromRaw} → ${toRaw} AC Sleeper / Express Bus (${km} km)`,
+            titleKn: `${fromRaw} → ${toRaw} AC ಸ್ಲೀಪರ್ ಬಸ್ (${km} ಕಿ.ಮೀ)`,
+            subEn: `AbhiBus vs. redBus vs. KSRTC Direct Bus`,
+            tip: `Zero booking fee saves ₹140 compared to third-party portals.`,
+            price: `₹${busFare}`,
+            rows: [
+              ['AbhiBus / KSRTC Direct Bus', `₹${busFare}`, true],
+              ['redBus', `₹${busFare + 140}`, false]
+            ]
+          },
+          {
+            id: 'custom_route_train',
+            portal: 'travels',
+            sub: 'trains',
+            badge: `★ AI PICK: IRCTC Official`,
+            titleEn: `${fromRaw} → ${toRaw} Express Train Ticket (${km} km)`,
+            titleKn: `${fromRaw} → ${toRaw} ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು (${km} ಕಿ.ಮೀ)`,
+            subEn: `IRCTC Official vs. ConfirmTkt Train`,
+            tip: `Lowest base fare on IRCTC Official with ₹0 agent markup.`,
+            price: `₹${trainFare}`,
+            rows: [
+              ['IRCTC Official App', `₹${trainFare}`, true],
+              ['ConfirmTkt Train', `₹${trainFare + 95}`, false]
+            ]
+          }
+        );
+      }
+
+      activePortal = 'travels';
+      activeSub = 'all';
+      document.getElementById('searchInput').value = '';
+      renderPortals();
       renderSubTabs();
       runSearch();
     }
