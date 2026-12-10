@@ -334,13 +334,91 @@
       { id: 't9', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: '🚆 Bengaluru → Rajasthan (Jaipur / Jodhpur) Express Train', titleKn: '🚆 ಬೆಂಗಳೂರು → ರಾಜಸ್ಥಾನ ರೈಲು ಪ್ರಯಾಣ', subEn: 'IRCTC Direct vs. ConfirmTkt • 3A / 2A Sleeper', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹2,140', rows: [['IRCTC Official App', '₹2,140', true], ['ConfirmTkt', '₹2,260', false]] },
       { id: 't10', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: '🚆 Mysuru → Mumbai Express Train (3A / SL)', titleKn: '🚆 ಮೈಸೂರು → ಮುಂಬೈ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು', subEn: 'IRCTC Official vs. ConfirmTkt • Long-Route', tip: 'Lowest base fare on IRCTC Official with instant PNR tracking.', price: '₹1,380', rows: [['IRCTC Official App', '₹1,380', true], ['ConfirmTkt', '₹1,490', false]] },
 
-      // FOOD (Chicken Biryani, Mutton Biryani, Parota, Idli, Dosa, Rameshwaram Dosa)
-      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ BEST APP: Ownly / Direct (Save ₹65)', titleEn: '🍗 Chicken Biryani (Meghana / Hyderabadi Dum Pack)', titleKn: '🍗 ಚಿಕನ್ ಬಿರಿಯಾನಿ (ಬೆಸ್ಟ್ ಡೆಲಿವರಿ ಆಪ್ ದರ)', subEn: 'Best App: Ownly / Direct Restaurant vs. Swiggy vs. Zomato', tip: 'Best App to Order: Ownly / Direct Restaurant at ₹290 (Swiggy ₹348, Zomato ₹355 — saves ₹65 in surge fees).', price: '₹290', rows: [['Ownly / Direct Restaurant (Best App)', '₹290', true], ['Swiggy', '₹348', false], ['Zomato', '₹355', false]] },
-      { id: 'f2', portal: 'food', sub: 'biryani', badge: '★ BEST APP: Direct / Ownly (Save ₹80)', titleEn: '🍖 Mutton Biryani (Nati / Donne / Royal Dum)', titleKn: '🍖 ಮಟನ್ ಬಿರಿಯಾನಿ (ಬೆಸ್ಟ್ ಡೆಲಿವರಿ ಆಪ್ ದರ)', subEn: 'Best App: Direct Restaurant / Ownly vs. Zomato vs. Swiggy', tip: 'Best App to Order: Direct Restaurant / Ownly at ₹380 (Zomato ₹455, Swiggy ₹460 — lowest total bill).', price: '₹380', rows: [['Direct Restaurant / Ownly (Best App)', '₹380', true], ['Zomato', '₹455', false], ['Swiggy', '₹460', false]] },
-      { id: 'f3', portal: 'food', sub: 'tiffin', badge: '★ BEST APP: Direct / Ownly (Save ₹65)', titleEn: '☕ Rameshwaram Dosa (Ghee Podi Masala Dosa)', titleKn: '☕ ರಾಮೇಶ್ವರಂ ದೋಸೆ (ತುಪ್ಪದ ಪೋಡಿ ಮಸಾಲೆ ದೋಸೆ)', subEn: 'Rameshwaram Dosa Best Delivery App: Direct / Ownly vs. Swiggy vs. Zomato', tip: 'Best App for Rameshwaram Dosa: Direct / Ownly at ₹160 (Swiggy ₹218, Zomato ₹225 — saves ₹65 & hot packing).', price: '₹160', rows: [['Direct / Ownly (Best App for Rameshwaram Dosa)', '₹160', true], ['Swiggy', '₹218', false], ['Zomato', '₹225', false]] },
-      { id: 'f4', portal: 'food', sub: 'tiffin', badge: '★ BEST APP: Ownly / Direct (Save ₹55)', titleEn: '🥞 Masala Dosa / Benne Set Dosa + Filter Coffee', titleKn: '🥞 ಮಸಾಲೆ ದೋಸೆ / ಬೆಣ್ಣೆ ಸೆಟ್ ದೋಸೆ + ಕಾಫಿ', subEn: 'Best App: Ownly / Direct vs. Swiggy vs. Zomato', tip: 'Best App to Order: Ownly / Direct at ₹135 (Swiggy ₹185, Zomato ₹190).', price: '₹135', rows: [['Ownly / Direct (Best App)', '₹135', true], ['Swiggy', '₹185', false], ['Zomato', '₹190', false]] },
-      { id: 'f5', portal: 'food', sub: 'tiffin', badge: '★ BEST APP: Direct / Ownly (Save ₹48)', titleEn: '⚪ Soft Idli / Thatte Idli + Vada & Sambar', titleKn: '⚪ ತಟ್ಟೆ ಇಡ್ಲಿ / ಇಡ್ಲಿ ಮತ್ತು ವಡಾ', subEn: 'Best App: Direct Counter / Ownly vs. Swiggy vs. Zomato', tip: 'Best App to Order: Direct / Ownly at ₹110 (Swiggy ₹154, Zomato ₹158).', price: '₹110', rows: [['Direct / Ownly (Best App)', '₹110', true], ['Swiggy', '₹154', false], ['Zomato', '₹158', false]] },
-      { id: 'f6', portal: 'food', sub: 'fastfood', badge: '★ BEST APP: Direct / Ownly (Save ₹52)', titleEn: '🥞 Malabar / Coin Parota + Kurma / Salna Combo', titleKn: '🥞 ಪರೋಟ ಮತ್ತು ಕುರ್ಮಾ / ಸಾಲ್ನಾ ಕಾಂಬೊ', subEn: 'Best App: Direct Restaurant / Ownly vs. Swiggy vs. Zomato', tip: 'Best App to Order: Direct / Ownly at ₹145 (Swiggy ₹192, Zomato ₹197).', price: '₹145', rows: [['Direct / Ownly (Best App)', '₹145', true], ['Swiggy', '₹192', false], ['Zomato', '₹197', false]] },
+      // FOOD (Best Restaurant + Best Delivery App for Chicken Biryani, Mutton Biryani, Parota, Idli, Dosa, Rameshwaram Dosa)
+      {
+        id: 'f1', portal: 'food', sub: 'biryani',
+        badge: '★ BEST RESTAURANT: Meghana Foods • BEST APP: Ownly / Direct',
+        titleEn: '🍗 Chicken Biryani (Meghana Foods / Hyderabadi Dum)',
+        titleKn: '🍗 ಚಿಕನ್ ಬಿರಿಯಾನಿ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: ಮೇಘನಾ ಫುಡ್ಸ್',
+        subEn: 'Best Restaurant: Meghana Foods | Best App: Ownly / Direct vs. Swiggy vs. Zomato',
+        tip: 'Best Restaurant: Meghana Foods • Best Delivery App: Ownly / Direct at ₹290 (Swiggy ₹348, Zomato ₹355 — saves ₹65).',
+        price: '₹290',
+        rows: [
+          ['Meghana Foods via Ownly / Direct (Best Restaurant + App)', '₹290', true],
+          ['Meghana Foods via Swiggy', '₹348', false],
+          ['Meghana Foods via Zomato', '₹355', false]
+        ]
+      },
+      {
+        id: 'f2', portal: 'food', sub: 'biryani',
+        badge: '★ BEST RESTAURANT: Shivaji / Nagarjuna • BEST APP: Direct / Ownly',
+        titleEn: '🍖 Mutton Biryani (Shivaji Military / Nagarjuna Style)',
+        titleKn: '🍖 ಮಟನ್ ಬಿರಿಯಾನಿ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: ಶಿವಾಜಿ / ನಾಗಾರ್ಜುನ',
+        subEn: 'Best Restaurant: Shivaji Military / Nagarjuna | Best App: Direct / Ownly vs. Zomato vs. Swiggy',
+        tip: 'Best Restaurant: Shivaji Military / Nagarjuna • Best Delivery App: Direct / Ownly at ₹380 (Zomato ₹455, Swiggy ₹460 — saves ₹80).',
+        price: '₹380',
+        rows: [
+          ['Shivaji / Nagarjuna via Direct / Ownly (Best Restaurant + App)', '₹380', true],
+          ['Nagarjuna via Zomato', '₹455', false],
+          ['Nagarjuna via Swiggy', '₹460', false]
+        ]
+      },
+      {
+        id: 'f3', portal: 'food', sub: 'tiffin',
+        badge: '★ BEST RESTAURANT: The Rameshwaram Cafe • BEST APP: Direct / Ownly',
+        titleEn: '☕ Rameshwaram Dosa (Ghee Podi Masala Dosa)',
+        titleKn: '☕ ರಾಮೇಶ್ವರಂ ದೋಸೆ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: ದಿ ರಾಮೇಶ್ವರಂ ಕೆಫೆ',
+        subEn: 'Best Restaurant: The Rameshwaram Cafe | Best App: Direct / Ownly vs. Swiggy vs. Zomato',
+        tip: 'Best Restaurant: The Rameshwaram Cafe • Best Delivery App: Direct / Ownly at ₹160 (Swiggy ₹218, Zomato ₹225 — saves ₹65).',
+        price: '₹160',
+        rows: [
+          ['The Rameshwaram Cafe via Direct / Ownly (Best Restaurant + App)', '₹160', true],
+          ['The Rameshwaram Cafe via Swiggy', '₹218', false],
+          ['The Rameshwaram Cafe via Zomato', '₹225', false]
+        ]
+      },
+      {
+        id: 'f4', portal: 'food', sub: 'tiffin',
+        badge: '★ BEST RESTAURANT: CTR / Vidyarthi Bhavan • BEST APP: Ownly / Direct',
+        titleEn: '🥞 Benne Masala Dosa / Set Dosa + Filter Coffee',
+        titleKn: '🥞 ಬೆಣ್ಣೆ ಮಸಾಲೆ ದೋಸೆ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: CTR / ವಿದ್ಯಾರ್ಥಿ ಭವನ',
+        subEn: 'Best Restaurant: CTR / Vidyarthi Bhavan | Best App: Ownly / Direct vs. Swiggy vs. Zomato',
+        tip: 'Best Restaurant: CTR / Vidyarthi Bhavan • Best Delivery App: Ownly / Direct at ₹135 (Swiggy ₹185, Zomato ₹190).',
+        price: '₹135',
+        rows: [
+          ['CTR / Darshini via Ownly / Direct (Best Restaurant + App)', '₹135', true],
+          ['Swiggy Delivery', '₹185', false],
+          ['Zomato Delivery', '₹190', false]
+        ]
+      },
+      {
+        id: 'f5', portal: 'food', sub: 'tiffin',
+        badge: '★ BEST RESTAURANT: Brahmins / Udupi Darshini • BEST APP: Direct / Ownly',
+        titleEn: '⚪ Soft Idli / Thatte Idli + Crispy Vada & Chutney',
+        titleKn: '⚪ ತಟ್ಟೆ ಇಡ್ಲಿ & ವಡಾ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: ಉಡುಪಿ ದರ್ಶಿನಿ / ಬ್ರಾಹ್ಮಿನ್ಸ್',
+        subEn: 'Best Restaurant: Brahmins / Udupi Darshini | Best App: Direct / Ownly vs. Swiggy vs. Zomato',
+        tip: 'Best Restaurant: Brahmins / Udupi Darshini • Best Delivery App: Direct / Ownly at ₹110 (Swiggy ₹154, Zomato ₹158).',
+        price: '₹110',
+        rows: [
+          ['Udupi Darshini via Direct / Ownly (Best Restaurant + App)', '₹110', true],
+          ['Swiggy Delivery', '₹154', false],
+          ['Zomato Delivery', '₹158', false]
+        ]
+      },
+      {
+        id: 'f6', portal: 'food', sub: 'fastfood',
+        badge: '★ BEST RESTAURANT: Empire / Malabar Kitchen • BEST APP: Direct / Ownly',
+        titleEn: '🥞 Malabar / Coin Parota + Kurma / Salna Combo',
+        titleKn: '🥞 ಪರೋಟ ಕಾಂಬೊ • ಬೆಸ್ಟ್ ರೆಸ್ಟೋರೆಂಟ್: ಎಂಪೈರ್ / ಮಲಬಾರ್ ಕಿಚನ್',
+        subEn: 'Best Restaurant: Empire / Malabar Kitchen | Best App: Direct / Ownly vs. Swiggy vs. Zomato',
+        tip: 'Best Restaurant: Empire / Malabar Kitchen • Best Delivery App: Direct / Ownly at ₹145 (Swiggy ₹192, Zomato ₹197).',
+        price: '₹145',
+        rows: [
+          ['Empire / Malabar Kitchen via Direct / Ownly (Best Restaurant + App)', '₹145', true],
+          ['Swiggy Delivery', '₹192', false],
+          ['Zomato Delivery', '₹197', false]
+        ]
+      },
 
       // ELECTRONICS
       { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus.', price: '₹39,999', rows: [['Samsung SmartCafe', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
