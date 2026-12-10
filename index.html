@@ -32,7 +32,7 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
 
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-badge { background: var(--gold); color: var(--gold-fg); font-weight: 800; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; }
     .logo h1 { color: var(--gold); font-size: 1.55rem; }
     .sub-tag { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
@@ -102,7 +102,7 @@
   <div class="wrap">
     <!-- TOP BAR -->
     <div class="topbar">
-      <div>
+      <div onclick="resetToHome()">
         <div class="logo">
           <h1>I WANT</h1>
           <span class="logo-badge">WEB</span>
@@ -117,27 +117,27 @@
       </div>
     </div>
 
-    <!-- SEARCH CARD WITH VOICE & CAMERA SEARCH -->
+    <!-- SEARCH CARD (WITH WORKING MIC 🎤 & CAMERA 📷 BUTTONS) -->
     <div class="search-card">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="text"
-          placeholder="Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57 5G, TVS Raider 125, AquaPure)..."
-          oninput="handleSearchInput()" />
+          placeholder="Ask AI what you want (e.g. Cabs, Samsung phone, Rameshwaram Cafe, 20L Water)..."
+          oninput="runSearch()" onkeydown="if(event.key==='Enter') runSearch()" />
         <button type="button" class="media-btn" title="Voice Search" onclick="startVoiceSearch()">🎤</button>
         <button type="button" class="media-btn" title="Camera Search" onclick="document.getElementById('camInput').click()">📷</button>
         <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamSearch(event)" />
-        <button type="button" class="btn-gold" onclick="executeSearchTrigger()">Search →</button>
+        <button type="button" class="btn-gold" onclick="runSearch()">Search →</button>
       </div>
       <div id="mediaStatus"></div>
 
-      <!-- TRENDING SEARCH CHIPS -->
+      <!-- TRENDING CHIPS -->
       <div class="chips-row">
         <span style="color:var(--muted); font-weight:700; font-size:0.75rem; text-transform:uppercase;">Trending:</span>
-        <button class="chip-btn" onclick="setSearch('Rameshwaram Cafe')">Rameshwaram Cafe</button>
-        <button class="chip-btn" onclick="setSearch('Moto g57 5G')">Moto g57 5G</button>
-        <button class="chip-btn" onclick="setSearch('TVS Raider 125')">TVS Raider 125</button>
-        <button class="chip-btn" onclick="setSearch('AquaPure 20L Water')">AquaPure 20L Water</button>
-        <button class="chip-btn" onclick="setSearch('UltraTech Cement')">UltraTech Cement</button>
+        <button class="chip-btn" onclick="triggerChipSearch('Cabs')">Cabs</button>
+        <button class="chip-btn" onclick="triggerChipSearch('Samsung phone')">Samsung Phone</button>
+        <button class="chip-btn" onclick="triggerChipSearch('Rameshwaram Cafe')">Rameshwaram Cafe</button>
+        <button class="chip-btn" onclick="triggerChipSearch('AquaPure 20L Water')">AquaPure 20L Water</button>
+        <button class="chip-btn" onclick="triggerChipSearch('UltraTech Cement')">UltraTech Cement</button>
       </div>
     </div>
 
@@ -244,7 +244,7 @@
     const SMART_INTENTS = [
       { portal: 'water', sub: 'cans', keywords: ['water', '20l', '20 l', '20 litre', '20 liter', 'can', 'ro', 'aquapure', 'bisleri', 'ನೀರು', 'ವಾಟರ್', 'ಕ್ಯಾನ್', 'ಲೀಟರ್'] },
       { portal: 'water', sub: 'tankers', keywords: ['tanker', '6000', '12000', 'sump', 'ಟ್ಯಾಂಕರ್'] },
-      { portal: 'travels', sub: 'cabs', keywords: ['cab', 'taxi', 'ola', 'uber', 'rapido', 'airport', 'ಕ್ಯಾಬ್', 'ಟ್ಯಾಕ್ಸಿ'] },
+      { portal: 'travels', sub: 'cabs', keywords: ['cab', 'cabs', 'taxi', 'ola', 'uber', 'rapido', 'airport', 'ಕ್ಯಾಬ್', 'ಟ್ಯಾಕ್ಸಿ'] },
       { portal: 'travels', sub: 'stays', keywords: ['stay', 'stays', 'hotel', 'resort', 'room', 'goa', 'gokarna', 'beach', 'ಸ್ಟೇ', 'ಹೋಟೆಲ್', 'ರೆಸಾರ್ಟ್'] },
       { portal: 'travels', sub: 'flights', keywords: ['flight', 'flights', 'indigo', 'dubai', 'air', 'ವಿಮಾನ', 'ಫ್ಲೈಟ್'] },
       { portal: 'travels', sub: 'buses', keywords: ['bus', 'buses', 'ksrtc', 'redbus', 'abhibus', 'ಬಸ್'] },
@@ -252,7 +252,8 @@
       { portal: 'food', sub: 'all', keywords: ['food', 'biryani', 'idli', 'dosa', 'coffee', 'burger', 'swiggy', 'zomato', 'rameshwaram', 'meghana', 'ಊಟ', 'ತಿಂಡಿ', 'ಬಿರಿಯಾನಿ', 'ಕಾಫಿ'] },
       { portal: 'vehicles', sub: 'bikes', keywords: ['bike', 'scooter', 'honda', 'sp 125', 'raider', 'tvs', 'hero', 'splendor', 'ಬೈಕ್', 'ಸ್ಕೂಟರ್'] },
       { portal: 'vehicles', sub: 'cars', keywords: ['car', 'cars', 'suv', 'brezza', 'nexon', 'maruti', 'tata', 'ಕಾರ್'] },
-      { portal: 'electronics', sub: 'all', keywords: ['phone', 'smartphone', 'moto', 'samsung', 'laptop', 'macbook', 'lenovo', 'headphone', 'sony', 'ಫೋನ್', 'ಲ್ಯಾಪ್‌ಟಾಪ್', 'ಹೆಡ್‌ಫೋನ್'] },
+      { portal: 'electronics', sub: 'phones', keywords: ['samsung', 'galaxy', 's24', 'phone', 'smartphone', 'moto', 'ಫೋನ್', 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್'] },
+      { portal: 'electronics', sub: 'all', keywords: ['laptop', 'macbook', 'lenovo', 'headphone', 'sony', 'ಲ್ಯಾಪ್‌ಟಾಪ್', 'ಹೆಡ್‌ಫೋನ್'] },
       { portal: 'construction', sub: 'all', keywords: ['cement', 'ultratech', 'steel', 'tmt', 'sand', 'm-sand', 'brick', 'bricks', 'ಸಿಮೆಂಟ್', 'ಸ್ಟೀಲ್', 'ಮರಳು', 'ಇಟ್ಟಿಗೆ'] },
       { portal: 'home_services', sub: 'all', keywords: ['ac', 'repair', 'electrician', 'plumber', 'cleaning', 'service', 'ರಿಪೇರಿ', 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', 'ಪ್ಲಂಬರ್', 'ಕ್ಲೀನಿಂಗ್'] },
       { portal: 'rentals_pg', sub: 'all', keywords: ['rent', 'rental', 'house', '2bhk', '1bhk', 'pg', 'packers', 'movers', 'ಬಾಡಿಗೆ', 'ಮನೆ', 'ಪ್ಯಾಕರ್ಸ್'] },
@@ -260,32 +261,33 @@
     ];
 
     const OFFERS = [
-      // 1. TRAVELS
-      { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: 'Koramangala → Kempegowda Airport (42 km)', titleKn: 'ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab', '₹580', true], ['Ola Mini', '₹740', false], ['Uber Go', '₹770', false]] },
-      { id: 't2', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Savaari / Uber Intercity', titleEn: 'Bengaluru → Mysuru Outstation Sedan (Round Trip)', titleKn: 'ಬೆಂಗಳೂರು → ಮೈಸೂರು ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್', subEn: 'Ola Outstation vs. Uber Intercity vs. Local Cab', tip: 'Fixed ₹2,499 all-inclusive toll & driver allowance.', price: '₹2,499', rows: [['Direct Outstation Cab', '₹2,499', true], ['Uber Intercity', '₹2,890', false], ['Ola Outstation', '₹2,950', false]] },
-      { id: 't3', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Direct Resort', titleEn: 'Goa Beachfront Resort • Sea View Room + Breakfast', titleKn: 'ಗೋವಾ ಬೀಚ್ ರೆಸಾರ್ಟ್ • ಸೀ ವ್ಯೂ ರೂಮ್', subEn: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct', tip: 'Direct resort booking saves ₹950 + free early check-in.', price: '₹4,850/night', rows: [['Direct Resort Rate', '₹4,850', true], ['Agoda', '₹5,420', false], ['MakeMyTrip', '₹5,800', false]] },
-      { id: 't4', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Kudle Beach Stay', titleEn: 'Gokarna Om & Kudle Beach Cottage (Under 200m to Shore)', titleKn: 'ಗೋಕರ್ಣ ಕುಡ್ಲೆ ಬೀಚ್ ಕಾಟೇಜ್', subEn: 'Beach-Near Stays • Free Bike Parking', tip: 'Best budget beach-near stay at ₹1,850/night.', price: '₹1,850/night', rows: [['Direct Cottage Booking', '₹1,850', true], ['Goibibo', '₹2,290', false]] },
-      { id: 't5', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo Direct', titleEn: 'Bengaluru (BLR) → Dubai (DXB) Non-Stop Flight', titleKn: 'ಬೆಂಗಳೂರು → ದುಬೈ ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Emirates vs. Skyscanner', tip: 'Save ₹1,800 with HDFC card + 30 kg check-in baggage.', price: '₹12,490', rows: [['IndiGo Direct', '₹12,490', true], ['Skyscanner Partner', '₹13,950', false], ['Emirates', '₹18,900', false]] },
-      { id: 't6', portal: 'travels', sub: 'buses', badge: '★ AI PICK: AbhiBus', titleEn: 'Bengaluru → Hyderabad Volvo Multi-Axle AC Sleeper', titleKn: 'ಬೆಂಗಳೂರು → ಹೈದರಾಬಾದ್ AC ಸ್ಲೀಪರ್ ಬಸ್', subEn: 'AbhiBus vs. redBus vs. KSRTC Airavat', tip: 'Zero service fee on AbhiBus saves ₹180.', price: '₹1,150', rows: [['AbhiBus', '₹1,150', true], ['KSRTC Direct', '₹1,240', false], ['redBus', '₹1,320', false]] },
-      { id: 't7', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: 'Bengaluru → Chennai / Hyderabad Express 2A / 3A Train', titleKn: 'ಬೆಂಗಳೂರು → ಚೆನ್ನೈ / ಹೈದರಾಬಾದ್ ರೈಲು ಟಿಕೆಟ್', subEn: 'IRCTC Direct vs. ConfirmTkt vs. MakeMyTrip', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹1,180', rows: [['IRCTC Official App', '₹1,180', true], ['ConfirmTkt', '₹1,290', false]] },
+      // 1. TRAVELS -> CABS, STAYS, FLIGHTS, BUSES, TRAINS
+      { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: 'Koramangala → Kempegowda Airport Cab (42 km)', titleKn: 'ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola Cabs vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab Direct', '₹580', true], ['Ola Mini Cab', '₹740', false], ['Uber Go Sedan Cab', '₹770', false]] },
+      { id: 't2', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Savaari / Uber Intercity', titleEn: 'Bengaluru → Mysuru Outstation Sedan Cab (Round Trip)', titleKn: 'ಬೆಂಗಳೂರು → ಮೈಸೂರು ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್', subEn: 'Ola Outstation Cabs vs. Uber Intercity vs. Local Taxi', tip: 'Fixed ₹2,499 all-inclusive toll & driver allowance.', price: '₹2,499', rows: [['Direct Outstation Cab', '₹2,499', true], ['Uber Intercity Cab', '₹2,890', false], ['Ola Outstation Cab', '₹2,950', false]] },
+      { id: 't3', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Direct Resort', titleEn: 'Goa Beachfront Resort • Sea View Room + Breakfast', titleKn: 'ಗೋವಾ ಬೀಚ್ ರೆಸಾರ್ಟ್ • ಸೀ ವ್ಯೂ ರೂಮ್', subEn: 'Booking.com vs. Agoda vs. MakeMyTrip vs. Direct Resort', tip: 'Direct resort booking saves ₹950 + free early check-in.', price: '₹4,850/night', rows: [['Direct Resort Rate', '₹4,850', true], ['Agoda Stays', '₹5,420', false], ['MakeMyTrip Hotels', '₹5,800', false]] },
+      { id: 't4', portal: 'travels', sub: 'stays', badge: '★ AI PICK: Kudle Beach Stay', titleEn: 'Gokarna Om & Kudle Beach Cottage Stay (Under 200m to Shore)', titleKn: 'ಗೋಕರ್ಣ ಕುಡ್ಲೆ ಬೀಚ್ ಕಾಟೇಜ್ ಸ್ಟೇ', subEn: 'Beach-Near Stays • Free Bike Parking', tip: 'Best budget beach-near stay at ₹1,850/night.', price: '₹1,850/night', rows: [['Direct Cottage Booking', '₹1,850', true], ['Goibibo Stays', '₹2,290', false]] },
+      { id: 't5', portal: 'travels', sub: 'flights', badge: '★ AI PICK: IndiGo Direct', titleEn: 'Bengaluru (BLR) → Dubai (DXB) Non-Stop Flight', titleKn: 'ಬೆಂಗಳೂರು → ದುಬೈ ನೇರ ವಿಮಾನ', subEn: 'IndiGo vs. Emirates vs. Skyscanner Flights', tip: 'Save ₹1,800 with HDFC card + 30 kg check-in baggage.', price: '₹12,490', rows: [['IndiGo Direct Flight', '₹12,490', true], ['Skyscanner Partner Flight', '₹13,950', false], ['Emirates Flight', '₹18,900', false]] },
+      { id: 't6', portal: 'travels', sub: 'buses', badge: '★ AI PICK: AbhiBus', titleEn: 'Bengaluru → Hyderabad Volvo Multi-Axle AC Sleeper Bus', titleKn: 'ಬೆಂಗಳೂರು → ಹೈದರಾಬಾದ್ AC ಸ್ಲೀಪರ್ ಬಸ್', subEn: 'AbhiBus vs. redBus vs. KSRTC Airavat Bus', tip: 'Zero service fee on AbhiBus saves ₹180.', price: '₹1,150', rows: [['AbhiBus', '₹1,150', true], ['KSRTC Direct Bus', '₹1,240', false], ['redBus', '₹1,320', false]] },
+      { id: 't7', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: 'Bengaluru → Chennai / Hyderabad Express 2A / 3A Train Ticket', titleKn: 'ಬೆಂಗಳೂರು → ಚೆನ್ನೈ / ಹೈದರಾಬಾದ್ ರೈಲು ಟಿಕೆಟ್', subEn: 'IRCTC Direct vs. ConfirmTkt vs. MakeMyTrip Train', tip: 'IRCTC Official charges ₹0 agent markup.', price: '₹1,180', rows: [['IRCTC Official App', '₹1,180', true], ['ConfirmTkt Train', '₹1,290', false]] },
 
       // 2. FOOD
-      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct', '₹340', true], ['Swiggy', '₹398', false], ['Zomato', '₹405', false]] },
-      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct / Ownly', '₹165', true], ['Swiggy', '₹218', false], ['Zomato', '₹223', false]] },
+      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct', '₹340', true], ['Swiggy Delivery', '₹398', false], ['Zomato Delivery', '₹405', false]] },
+      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct Counter / Ownly', '₹165', true], ['Swiggy Delivery', '₹218', false], ['Zomato Delivery', '₹223', false]] },
       { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ AI PICK: Ownly', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly', '₹275', true], ['Swiggy', '₹347', false], ['Zomato', '₹355', false]] },
 
       // 3. ELECTRONICS
-      { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart', titleEn: 'Moto g57 5G (8GB RAM / 128GB • Snapdragon)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Koramangala Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
-      { id: 'e2', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 (16GB / 512GB SSD)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Bengaluru Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart', '₹66,999', false]] },
-      { id: 'e3', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear ANC Wireless', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Croma Store', '₹8,299', false], ['Flipkart', '₹8,499', false]] },
+      { id: 'e_samsung', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon India vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus + store pickup.', price: '₹39,999', rows: [['Samsung SmartCafe Store', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
+      { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart', titleEn: 'Moto g57 5G Smartphone (8GB RAM / 128GB • Snapdragon)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Koramangala Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart Deals', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
+      { id: 'e2', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 Laptop (16GB / 512GB SSD)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Bengaluru Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart', '₹66,999', false]] },
+      { id: 'e3', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear ANC Wireless Headphone', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Croma Store', '₹8,299', false], ['Flipkart', '₹8,499', false]] },
 
       // 4. VEHICLES
-      { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ (ಬೆಂಗಳೂರು ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Indiranagar', '₹1,03,800', true], ['Yelahanka Honda', '₹1,05,200', false]] },
-      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲೆಂಡರ್+ XTEC', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors', '₹93,400', false]] },
-      { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Brezza / Tata Nexon Compact SUV (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Bellandur', '₹9,85,000', true], ['Kropex Auto', '₹9,98,500', false]] },
+      { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 Bike • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ ಬೈಕ್ (ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Indiranagar', '₹1,03,800', true], ['Yelahanka Honda', '₹1,05,200', false]] },
+      { id: 'v2', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Sri Sai TVS', titleEn: 'TVS Raider 125 Bike / Hero Splendor+ XTEC Commuter', titleKn: 'TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲೆಂಡರ್+ XTEC ಬೈಕ್', subEn: 'High-Mileage Daily & Rapido Commuter Matrix', tip: 'Saves ₹2,200 on showroom handling & accessories.', price: '₹91,800', rows: [['Popular Hero / Sri Sai TVS', '₹91,800', true], ['HSR Motors', '₹93,400', false]] },
+      { id: 'v3', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Suzuki Brezza / Tata Nexon Compact SUV Car (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV ಕಾರ್', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Bellandur', '₹9,85,000', true], ['Kropex Auto', '₹9,98,500', false]] },
 
       // 5. WATER
-      { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
+      { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep Delivery)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
       { id: 'w2', portal: 'water', sub: 'tankers', badge: '★ AI PICK: Direct Tanker Hub', titleEn: '6,000L & 12,000L Clean Water Tanker (Apartment Sump)', titleKn: '6,000L & 12,000L ವಾಟರ್ ಟ್ಯಾಂಕರ್', subEn: '100 ft Hose Pipe Included • Digital TDS Check', tip: 'Direct fleet rate at ₹850 saves ₹250 broker fee.', price: '₹850 / load', rows: [['Direct Tanker Hub (6,000L)', '₹850', true], ['12,000L Mega Tanker', '₹1,450', false], ['Broker Supply', '₹1,100', false]] },
 
       // 6. CONSTRUCTION
@@ -299,60 +301,15 @@
       { id: 'hs3', portal: 'home_services', sub: 'cleaning', badge: '★ AI PICK: Direct Crew', titleEn: '2BHK Full Home Deep Cleaning & Bathroom Sanitization', titleKn: '2BHK ಸಂಪೂರ್ಣ ಮನೆ ಡೀಪ್ ಕ್ಲೀನಿಂಗ್', subEn: 'Urban Company vs. NoBroker vs. Direct Cleaning Crew', tip: 'Direct eco-friendly machine crew saves ₹900 with 4-person team.', price: '₹2,499', rows: [['Direct Verified Crew', '₹2,499', true], ['NoBroker Cleaning', '₹2,999', false], ['Urban Company', '₹3,399', false]] },
 
       // 8. RENTAL HOUSES, PGS & PACKERS
-      { id: 'rp1', portal: 'rentals_pg', sub: 'houses', badge: '★ AI PICK: Direct Owner (0 Brokerage)', titleEn: '2BHK Semi-Furnished Independent Floor (Yelahanka / HSR)', titleKn: '2BHK ಸೆಮಿ-ಫರ್ನಿಶ್ಡ್ ಮನೆ (ಯಲಹಂಕ / HSR)', subEn: 'Direct Owner vs. NoBroker vs. Local Broker', tip: 'Direct owner contact saves 1 month rent (₹18,500) brokerage.', price: '₹18,500/mo', rows: [['Direct Owner Listing', '₹18,500/mo', true], ['NoBroker Paid Plan', '₹18,500/mo + ₹999', false], ['Local Real Estate Broker', '₹18,500/mo + ₹18.5k Fee', false]] },
+      { id: 'rp1', portal: 'rentals_pg', sub: 'houses', badge: '★ AI PICK: Direct Owner (0 Brokerage)', titleEn: '2BHK Semi-Furnished Independent House Floor (Yelahanka / HSR)', titleKn: '2BHK ಸೆಮಿ-ಫರ್ನಿಶ್ಡ್ ಮನೆ (ಯಲಹಂಕ / HSR)', subEn: 'Direct Owner vs. NoBroker vs. Local Broker', tip: 'Direct owner contact saves 1 month rent (₹18,500) brokerage.', price: '₹18,500/mo', rows: [['Direct Owner Listing', '₹18,500/mo', true], ['NoBroker Paid Plan', '₹18,500/mo + ₹999', false], ['Local Real Estate Broker', '₹18,500/mo + ₹18.5k Fee', false]] },
       { id: 'rp2', portal: 'rentals_pg', sub: 'pg', badge: '★ AI PICK: Direct PG Operator', titleEn: 'Twin-Sharing Executive & Student PG (3-Time Food + Wi-Fi)', titleKn: '2-ಶೇರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿ & ಉದ್ಯೋಗಿ PG', subEn: 'North & South Indian Meals • Power Backup • Washing Machine', tip: 'Direct booking saves ₹1,500/mo vs third-party aggregators.', price: '₹7,500/mo', rows: [['Direct PG Operator', '₹7,500/mo', true], ['Co-Living Aggregator', '₹9,200/mo', false]] },
-      { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ AI PICK: Porter / Direct Mini-Truck', titleEn: 'Within-City 1BHK / 2BHK House Shifting (Tata Ace + 2 Helpers)', titleKn: 'ನಗರದೊಳಗೆ 1BHK / 2BHK ಮನೆ ಶಿಫ್ಟಿಂಗ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter + 2 helpers gives lowest all-inclusive shifting quote.', price: '₹2,850', rows: [['Porter Mini-Truck + 2 Helpers', '₹2,850', true], ['NoBroker Packers & Movers', '₹3,690', false], ['Local Agency', '₹4,400', false]] },
+      { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ AI PICK: Porter / Direct Mini-Truck', titleEn: 'Within-City 1BHK / 2BHK House Shifting Packers (Tata Ace + 2 Helpers)', titleKn: 'ನಗರದೊಳಗೆ 1BHK / 2BHK ಮನೆ ಶಿಫ್ಟಿಂಗ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter + 2 helpers gives lowest all-inclusive shifting quote.', price: '₹2,850', rows: [['Porter Mini-Truck + 2 Helpers', '₹2,850', true], ['NoBroker Packers & Movers', '₹3,690', false], ['Local Agency', '₹4,400', false]] },
 
       // 9. GROCERIES & QUICK COMMERCE
       { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket Wholesale', titleEn: '25 kg Sona Masoori Rice + 5L Sunflower Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ ಕಾಂಬೊ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk staple slot saves ₹245 over 10-minute quick apps.', price: '₹2,180', rows: [['BigBasket / Local Kirana', '₹2,180', true], ['Zepto SuperSaver', '₹2,340', false], ['Swiggy Instamart', '₹2,425', false]] },
       { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Zepto / Milk Sub', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Morning Subscription / Kirana', '₹195', true], ['Zepto Quick', '₹214', false], ['Blinkit', '₹219', false]] },
       { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್ (6 kg)', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'Farm-direct harvest saves ₹85 with zero small-cart fee.', price: '₹340', rows: [['BigBasket Farm Direct', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Blinkit', '₹425', false]] }
     ];
-
-    function extractSearchTokens(rawQuery) {
-      const stopWords = new Set([
-        'i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'give', 'show', 'find', 'buy', 'need', 'please', 'in', 'of',
-        'ನನಗೆ', 'ಬೇಕು', 'ತೋರಿಸಿ', 'ಹುಡುಕಿ', 'ಒಂದು'
-      ]);
-      return rawQuery
-        .toLowerCase()
-        .replace(/[.,!?'"()]/g, ' ')
-        .split(/\s+/)
-        .filter(w => w.length > 1 && !stopWords.has(w));
-    }
-
-    function applySmartVoiceOrTextRouting(rawQuery) {
-      const clean = rawQuery.toLowerCase().trim();
-      if (!clean) return;
-
-      for (const intent of SMART_INTENTS) {
-        if (intent.keywords.some(kw => clean.includes(kw))) {
-          activePortal = intent.portal;
-          activeSub = intent.sub;
-          renderPortals();
-          renderSubTabs();
-          break;
-        }
-      }
-    }
-
-    function handleSearchInput() {
-      const raw = document.getElementById('searchInput').value;
-      if (raw.trim().length > 2) {
-        applySmartVoiceOrTextRouting(raw);
-      }
-      renderOffers();
-    }
-
-    function executeSearchTrigger() {
-      handleSearchInput();
-    }
-
-    function setSearch(q) {
-      document.getElementById('searchInput').value = q;
-      applySmartVoiceOrTextRouting(q);
-      renderOffers();
-    }
 
     function toggleTheme() {
       const html = document.documentElement;
@@ -368,7 +325,7 @@
       document.getElementById('portalHeading').textContent = l === 'kn' ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ' : 'Explore Category Portals';
       renderPortals();
       renderSubTabs();
-      renderOffers();
+      runSearch();
     }
 
     function renderPortals() {
@@ -390,7 +347,7 @@
       document.getElementById('mediaStatus').textContent = '';
       renderPortals();
       renderSubTabs();
-      renderOffers();
+      runSearch();
     }
 
     function renderSubTabs() {
@@ -405,20 +362,56 @@
     function selectSub(subId) {
       activeSub = subId;
       renderSubTabs();
-      renderOffers();
+      runSearch();
     }
 
-    function renderOffers() {
-      const rawQuery = document.getElementById('searchInput').value.trim();
-      const tokens = extractSearchTokens(rawQuery);
+    function runSearch() {
+      const inputEl = document.getElementById('searchInput');
+      if (!inputEl) return;
 
-      const list = OFFERS.filter(o => {
-        if (tokens.length > 0) {
-          const haystack = `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.portal} ${o.sub} ${o.tip}`.toLowerCase();
-          return tokens.some(tok => haystack.includes(tok));
+      const raw = inputEl.value
+        .toLowerCase()
+        .replace(/[.,!?='"]+/g, ' ')
+        .trim();
+
+      const ignore = new Set(['i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'my', 'please', 'show', 'find', 'told', 'that', 'ನನಗೆ', 'ಬೇಕು']);
+      const words = raw.split(/\s+/).filter(w => w.length > 1 && !ignore.has(w));
+
+      // SMART AUTO-ROUTING TO PORTAL / SUB-TAB
+      if (words.length > 0) {
+        for (const intent of SMART_INTENTS) {
+          if (intent.keywords.some(kw => raw.includes(kw))) {
+            activePortal = intent.portal;
+            if (intent.sub !== 'all') activeSub = intent.sub;
+            renderPortals();
+            renderSubTabs();
+            break;
+          }
         }
-        return o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub);
-      });
+      }
+
+      // GLOBAL SEARCH MATCHING
+      let list = OFFERS;
+      if (words.length > 0) {
+        list = OFFERS.filter(offer => {
+          const text = [
+            offer.titleEn || '',
+            offer.titleKn || '',
+            offer.subEn || '',
+            offer.portal || '',
+            offer.sub || '',
+            offer.tip || '',
+            offer.badge || ''
+          ].join(' ').toLowerCase();
+
+          return words.some(word => {
+            const singular = word.endsWith('s') && word.length > 3 ? word.slice(0, -1) : word;
+            return text.includes(word) || text.includes(singular);
+          });
+        });
+      } else {
+        list = OFFERS.filter(o => o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub));
+      }
 
       document.getElementById('countLabel').textContent = `Showing ${list.length} verified offer(s)`;
       document.getElementById('offersGrid').innerHTML = list.length > 0 ? list.map(o => `
@@ -439,7 +432,12 @@
             </button>
           </div>
         </div>
-      `).join('') : '<div style="grid-column: 1/-1; padding:24px; text-align:center; color:var(--muted);">No matching offers found. Try another keyword or tap a portal above.</div>';
+      `).join('') : '<div style="grid-column: 1/-1; padding:24px; text-align:center; color:var(--muted);">No matching offers found. Try another keyword or select a portal above.</div>';
+    }
+
+    function triggerChipSearch(q) {
+      document.getElementById('searchInput').value = q;
+      runSearch();
     }
 
     function openCompare(id) {
@@ -457,7 +455,7 @@
     function toggleSave(id) {
       if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
       document.getElementById('savedPill').textContent = `🔖 Saved (${savedIds.size})`;
-      renderOffers();
+      runSearch();
     }
 
     function openSavedModal() {
@@ -488,8 +486,7 @@
         const transcript = e.results[0][0].transcript;
         document.getElementById('searchInput').value = transcript;
         st.textContent = `🎤 "${transcript}"`;
-        applySmartVoiceOrTextRouting(transcript);
-        renderOffers();
+        runSearch();
       };
 
       rec.onerror = err => {
@@ -505,12 +502,22 @@
       const file = e.target.files[0];
       if (!file) return;
       document.getElementById('mediaStatus').textContent = `📷 Image loaded: ${file.name} — Showing matched AI Picks`;
-      renderOffers();
+      runSearch();
+    }
+
+    function resetToHome() {
+      activePortal = 'travels';
+      activeSub = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mediaStatus').textContent = '';
+      renderPortals();
+      renderSubTabs();
+      runSearch();
     }
 
     renderPortals();
     renderSubTabs();
-    renderOffers();
+    runSearch();
   </script>
 </body>
 </html>
