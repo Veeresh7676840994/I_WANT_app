@@ -33,7 +33,7 @@
 
     /* Top Bar */
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-badge { background: var(--gold); color: var(--gold-fg); font-weight: 800; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; }
     .logo h1 { color: var(--gold); font-size: 1.55rem; }
     .sub-tag { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
@@ -109,7 +109,7 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div>
+      <div onclick="resetToHome()">
         <div class="logo">
           <h1>I WANT</h1>
           <span class="logo-badge">WEB</span>
@@ -155,6 +155,30 @@
 
     <!-- Sub-Category Tabs -->
     <div class="sub-tabs" id="subTabs"></div>
+
+    <!-- Dedicated Food Search & Dish Comparison Bar (Shown when Food portal is active) -->
+    <div id="foodSearchBox" class="route-box" style="display:none;">
+      <div class="route-head">
+        <span style="color:var(--gold); font-weight:800; font-size:0.9rem;" id="foodBoxTitle">
+          🍴 Search Dish or Restaurant — Find Best Delivery App Price
+        </span>
+      </div>
+      <div class="search-row">
+        <input id="foodDishInput" class="search-input" type="text"
+          placeholder="Type dish or place (e.g. Chicken Biryani, Mutton Biryani, Parota, Idli, Dosa, Rameshwaram Dosa)..."
+          oninput="filterFoodDishes()" />
+        <button type="button" class="btn-gold" onclick="filterFoodDishes()">Find Best App →</button>
+      </div>
+      <div class="trending-row" style="margin-top:10px;">
+        <span style="color:var(--muted); font-size:0.75rem; font-weight:700;">QUICK DISHES:</span>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Chicken Biryani')">Chicken Biryani</button>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Mutton Biryani')">Mutton Biryani</button>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Parota')">Parota</button>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Idli')">Idli</button>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Dosa')">Dosa</button>
+        <button type="button" class="trend-chip" onclick="setFoodQuery('Rameshwaram Dosa')">Rameshwaram Dosa</button>
+      </div>
+    </div>
 
     <!-- Mode-Aware Travel Pickup/Drop & Quotation Box -->
     <div class="route-box" id="rideLocationBox">
@@ -339,9 +363,9 @@
       { id: 't10', portal: 'travels', sub: 'trains', badge: '★ AI PICK: IRCTC Official', titleEn: '🚆 Mysuru → Mumbai Express Train (3A / SL)', titleKn: '🚆 ಮೈಸೂರು → ಮುಂಬೈ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು', subEn: 'IRCTC Official vs. ConfirmTkt • Long-Route', tip: 'Lowest base fare on IRCTC Official with instant PNR tracking.', price: '₹1,380', rows: [['IRCTC Official App', '₹1,380', true], ['ConfirmTkt', '₹1,490', false]] },
 
       // FOOD
-      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ AI PICK: Direct / Ownly', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct Restaurant', '₹340', true], ['Swiggy', '₹398', false], ['Zomato', '₹405', false]] },
-      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ AI PICK: Direct Counter', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct / Ownly', '₹165', true], ['Swiggy', '₹218', false], ['Zomato', '₹223', false]] },
-      { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ AI PICK: Ownly', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly', '₹275', true], ['Swiggy', '₹347', false], ['Zomato', '₹355', false]] },
+      { id: 'f1', portal: 'food', sub: 'biryani', badge: '★ BEST APP: Ownly / Direct (Save ₹65)', titleEn: 'Meghana Foods Special Chicken Biryani (Family Pack)', titleKn: 'ಮೇಘನಾ ಸ್ಪೆಷಲ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ', subEn: 'Swiggy vs. Zomato vs. Ownly vs. Direct Restaurant', tip: 'Ordering via Ownly/Direct saves ₹65 in surge fees.', price: '₹340', rows: [['Ownly / Direct Restaurant (Best App)', '₹340', true], ['Swiggy', '₹398', false], ['Zomato', '₹405', false]] },
+      { id: 'f2', portal: 'food', sub: 'tiffin', badge: '★ BEST APP: Direct Counter (Save ₹58)', titleEn: 'Rameshwaram Cafe / Darshini Ghee Podi Idli + Coffee', titleKn: 'ತುಪ್ಪದ ಪೋಡಿ ಇಡ್ಲಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಕಾಫಿ', subEn: 'Direct Counter vs. Swiggy vs. Zomato', tip: 'Direct takeaway saves ₹58 in packaging & delivery fees.', price: '₹165', rows: [['Direct Counter / Ownly (Best App)', '₹165', true], ['Swiggy', '₹218', false], ['Zomato', '₹223', false]] },
+      { id: 'f3', portal: 'food', sub: 'fastfood', badge: '★ BEST APP: Ownly (Save ₹72)', titleEn: 'Truffles All-American Cheese Burger + Peri-Peri Fries', titleKn: 'ಟ್ರಫಲ್ಸ್ ಚೀಸ್ ಬರ್ಗರ್ + ಫ್ರೈಸ್', subEn: 'Swiggy vs. Zomato vs. Ownly', tip: 'Ownly beats aggregator combo pricing by ₹72.', price: '₹275', rows: [['Ownly (Best App)', '₹275', true], ['Swiggy', '₹347', false], ['Zomato', '₹355', false]] },
 
       // ELECTRONICS
       { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus + store pickup.', price: '₹39,999', rows: [['Samsung SmartCafe', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
@@ -378,6 +402,113 @@
       { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Morning Subscription', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Direct Kirana / Subscription', '₹195', true], ['Zepto', '₹214', false], ['Blinkit', '₹219', false]] },
       { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್', subEn: 'BigBasket vs. Instamart vs. Zepto vs. Blinkit', tip: 'Farm-direct morning harvest saves ₹85.', price: '₹340', rows: [['BigBasket', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Zepto', '₹410', false], ['Blinkit', '₹425', false]] }
     ];
+
+    (function seedFoodDishes() {
+      const foodItems = [
+        {
+          id: 'fd_chicken_biryani',
+          portal: 'food',
+          sub: 'biryani',
+          badge: '★ BEST APP: Ownly / Direct (Save ₹65)',
+          titleEn: '🍗 Chicken Biryani (Dum / Boneless Combo)',
+          titleKn: '🍗 ಚಿಕನ್ ಬಿರಿಯಾನಿ (ಬೆಸ್ಟ್ ಡೆಲಿವರಿ ಆಪ್ ದರ)',
+          subEn: 'Best App: Ownly / Direct Restaurant vs. Swiggy vs. Zomato',
+          tip: 'Best App to Order: Ownly / Direct Restaurant at ₹290 (Swiggy ₹348, Zomato ₹355 — saves ₹65 in surge & platform fees).',
+          price: '₹290',
+          rows: [
+            ['Ownly / Direct Restaurant (Best App)', '₹290', true],
+            ['Swiggy', '₹348', false],
+            ['Zomato', '₹355', false]
+          ]
+        },
+        {
+          id: 'fd_mutton_biryani',
+          portal: 'food',
+          sub: 'biryani',
+          badge: '★ BEST APP: Direct / Ownly (Save ₹80)',
+          titleEn: '🍖 Mutton Biryani (Nati / Donne / Hyderabadi)',
+          titleKn: '🍖 ಮಟನ್ ಬಿರಿಯಾನಿ (ಬೆಸ್ಟ್ ಡೆಲಿವರಿ ಆಪ್ ದರ)',
+          subEn: 'Best App: Direct Restaurant / Ownly vs. Zomato vs. Swiggy',
+          tip: 'Best App to Order: Direct Restaurant / Ownly at ₹380 (Zomato ₹455, Swiggy ₹460 — avoids heavy delivery & rain surge).',
+          price: '₹380',
+          rows: [
+            ['Direct Restaurant / Ownly (Best App)', '₹380', true],
+            ['Zomato', '₹455', false],
+            ['Swiggy', '₹460', false]
+          ]
+        },
+        {
+          id: 'fd_parota',
+          portal: 'food',
+          sub: 'fastfood',
+          badge: '★ BEST APP: Direct / Ownly (Save ₹52)',
+          titleEn: '🥞 Malabar / Coin Parota + Kurma / Salna Combo',
+          titleKn: '🥞 ಪರೋಟ ಮತ್ತು ಕುರ್ಮಾ / ಸಾಲ್ನಾ ಕಾಂಬೊ',
+          subEn: 'Best App: Direct Restaurant / Ownly vs. Swiggy vs. Zomato',
+          tip: 'Best App to Order: Direct / Ownly at ₹145 (Swiggy ₹192, Zomato ₹197 — zero extra container markup).',
+          price: '₹145',
+          rows: [
+            ['Direct / Ownly (Best App)', '₹145', true],
+            ['Swiggy', '₹192', false],
+            ['Zomato', '₹197', false]
+          ]
+        },
+        {
+          id: 'fd_idli',
+          portal: 'food',
+          sub: 'tiffin',
+          badge: '★ BEST APP: Direct Counter / Ownly (Save ₹48)',
+          titleEn: '⚪ Soft Idli / Thatte Idli + Vada & Chutney',
+          titleKn: '⚪ ತಟ್ಟೆ ಇಡ್ಲಿ / ಇಡ್ಲಿ ಮತ್ತು ವಡಾ',
+          subEn: 'Best App: Direct Counter / Ownly vs. Swiggy vs. Zomato',
+          tip: 'Best App to Order: Direct / Ownly at ₹110 (Swiggy ₹154, Zomato ₹158 — saves delivery & small-order fee).',
+          price: '₹110',
+          rows: [
+            ['Direct / Ownly (Best App)', '₹110', true],
+            ['Swiggy', '₹154', false],
+            ['Zomato', '₹158', false]
+          ]
+        },
+        {
+          id: 'fd_dosa',
+          portal: 'food',
+          sub: 'tiffin',
+          badge: '★ BEST APP: Ownly / Direct (Save ₹55)',
+          titleEn: '🥞 Benne Masala Dosa / Set Dosa + Filter Coffee',
+          titleKn: '🥞 ಬೆಣ್ಣೆ ಮಸಾಲೆ ದೋಸೆ / ಸೆಟ್ ದೋಸೆ',
+          subEn: 'Best App: Ownly / Direct vs. Swiggy vs. Zomato',
+          tip: 'Best App to Order: Ownly / Direct at ₹135 (Swiggy ₹185, Zomato ₹190 — saves ₹55 in platform & delivery charges).',
+          price: '₹135',
+          rows: [
+            ['Ownly / Direct (Best App)', '₹135', true],
+            ['Swiggy', '₹185', false],
+            ['Zomato', '₹190', false]
+          ]
+        },
+        {
+          id: 'fd_rameshwaram_dosa',
+          portal: 'food',
+          sub: 'tiffin',
+          badge: '★ BEST APP: Direct Counter / Ownly (Save ₹65)',
+          titleEn: '☕ Rameshwaram Dosa (Ghee Podi Masala Dosa)',
+          titleKn: '☕ ರಾಮೇಶ್ವರಂ ದೋಸೆ (ತುಪ್ಪದ ಪೋಡಿ ಮಸಾಲೆ ದೋಸೆ)',
+          subEn: 'Rameshwaram Dosa Delivery: Direct / Ownly vs. Swiggy vs. Zomato',
+          tip: 'Best App for Rameshwaram Dosa: Direct / Ownly at ₹160 (Swiggy ₹218, Zomato ₹225 — lowest total bill & hot packing).',
+          price: '₹160',
+          rows: [
+            ['Direct / Ownly (Best App for Rameshwaram Dosa)', '₹160', true],
+            ['Swiggy', '₹218', false],
+            ['Zomato', '₹225', false]
+          ]
+        }
+      ];
+
+      foodItems.forEach(item => {
+        if (!OFFERS.some(existing => existing.id === item.id)) {
+          OFFERS.push(item);
+        }
+      });
+    })();
 
     function getPlatformMeta(name, queryText) {
       const lower = (name || '').toLowerCase();
@@ -459,12 +590,49 @@
         </button>
       `).join('');
       syncTravelBox();
+      syncFoodBox();
     }
 
     function selectSub(subId) {
       activeSub = subId;
       renderSubTabs();
       renderOffers();
+    }
+
+    function syncFoodBox() {
+      const box = document.getElementById('foodSearchBox');
+      if (!box) return;
+      box.style.display = activePortal === 'food' ? 'block' : 'none';
+    }
+
+    function setFoodQuery(dishName) {
+      const input = document.getElementById('foodDishInput');
+      if (input) input.value = dishName;
+      filterFoodDishes();
+    }
+
+    function filterFoodDishes() {
+      const q = (document.getElementById('foodDishInput')?.value || '')
+        .toLowerCase()
+        .replace(/[.,!?]+/g, ' ')
+        .trim();
+
+      if (!q) {
+        renderOffers();
+        return;
+      }
+
+      const words = q.split(/\s+/).filter(w => w.length > 1);
+      const matches = OFFERS.filter(o => {
+        if (o.portal !== 'food') return false;
+        const hay = `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.tip} ${o.badge}`.toLowerCase();
+        return words.some(w => {
+          const sing = w.endsWith('s') && w.length > 3 ? w.slice(0, -1) : w;
+          return hay.includes(w) || hay.includes(sing);
+        });
+      });
+
+      renderOfferCards(matches);
     }
 
     function syncTravelBox() {
