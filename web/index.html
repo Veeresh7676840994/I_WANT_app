@@ -658,8 +658,6 @@
         );
       } else {
         const cabFare = Math.round(km * 15.5);
-        const busFare = Math.round(350 + km * 1.6);
-        const trainFare = Math.round(240 + km * 1.1);
 
         OFFERS.unshift(
           {
@@ -1110,6 +1108,22 @@
       renderSubTabs();
       runSearch();
     }
+
+    function safeCall(fnName, ...args) {
+      try {
+        if (typeof window[fnName] === 'function') {
+          return window[fnName](...args);
+        }
+      } catch (err) {
+        console.warn('Safe guard caught error in ' + fnName + ':', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      safeCall('renderPortals');
+      safeCall('renderSubTabs');
+      safeCall('runSearch');
+    });
 
     renderPortals();
     renderSubTabs();
