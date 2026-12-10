@@ -18,7 +18,7 @@
     .wrap { max-width: 1160px; margin: 0 auto; padding: 18px 16px 64px; }
 
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .logo-badge { background: var(--gold); color: var(--gold-fg); font-weight: 800; font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; }
     .logo h1 { color: var(--gold); font-size: 1.55rem; }
     .sub-tag { color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
@@ -88,7 +88,7 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div>
+      <div onclick="resetToHome()">
         <div class="logo">
           <h1>I WANT</h1>
           <span class="logo-badge">WEB</span>
@@ -424,23 +424,37 @@
       { id: 'e1', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Samsung SmartCafe', titleEn: 'Samsung Galaxy S24 FE 5G Smartphone (8GB / 256GB)', titleKn: 'ಸ್ಯಾಮ್‌ಸಂಗ್ ಗ್ಯಾಲಕ್ಸಿ S24 FE 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Samsung Store', tip: 'Includes instant bank offer + exchange bonus.', price: '₹39,999', rows: [['Samsung SmartCafe', '₹39,999', true], ['Flipkart Deals', '₹40,999', false], ['Amazon India', '₹41,499', false]] },
       { id: 'e2', portal: 'electronics', sub: 'phones', badge: '★ AI PICK: Flipkart Deals', titleEn: 'Moto g57 5G Smartphone (8GB RAM / 128GB)', titleKn: 'ಮೋಟೋ g57 5G ಸ್ಮಾರ್ಟ್‌ಫೋನ್', subEn: 'Flipkart vs. Amazon vs. Nearby Brand Store', tip: 'Flipkart bank offer gives lowest price at ₹20,899.', price: '₹20,899', rows: [['Flipkart Deals', '₹20,899', true], ['Nearby Brand Store', '₹21,499', false], ['Amazon India', '₹21,799', false]] },
       { id: 'e3', portal: 'electronics', sub: 'laptops', badge: '★ AI PICK: Brand Store', titleEn: 'Lenovo LOQ / MacBook Air M3 Laptop (16GB / 512GB)', titleKn: 'ಲೆನೊವೊ LOQ / ಮ್ಯಾಕ್‌ಬುಕ್ ಏರ್ M3 ಲ್ಯಾಪ್‌ಟಾಪ್', subEn: 'Bengaluru Brand Store vs. Amazon vs. Flipkart', tip: 'Student ID + HDFC cashback drops price to ₹64,990.', price: '₹64,990', rows: [['Nearby Brand Store', '₹64,990', true], ['Amazon India', '₹66,490', false], ['Flipkart Deals', '₹66,999', false]] },
+      { id: 'e4', portal: 'electronics', sub: 'audio', badge: '★ AI PICK: Amazon India', titleEn: 'Sony WH-1000XM5 / Nothing Ear Wireless Headphone', titleKn: 'ಸೋನಿ WH-1000XM5 / ನಥಿಂಗ್ ಇಯರ್ ಹೆಡ್‌ಫೋನ್', subEn: 'Amazon vs. Flipkart vs. Croma Store', tip: 'Instant SBI/ICICI card discount brings price to ₹7,999.', price: '₹7,999', rows: [['Amazon India', '₹7,999', true], ['Nearby Brand Store', '₹8,299', false], ['Flipkart Deals', '₹8,499', false]] },
 
       // VEHICLES
       { id: 'v1', portal: 'vehicles', sub: 'bikes', badge: '★ AI PICK: Ananda Honda', titleEn: 'Honda SP 125 • Disc Spec (Bengaluru On-Road)', titleKn: 'ಹೋಂಡಾ SP 125 ಡಿಸ್ಕ್ (ಬೆಂಗಳೂರು ಆನ್-ರೋಡ್)', subEn: 'KA-01 to KA-61 RTO • 65 kmpl • Avg Service ₹950', tip: 'Zero handling fee + free helmet & 1st yr RSA.', price: '₹1,03,800', rows: [['Ananda Honda Showroom', '₹1,03,800', true], ['Yelahanka Honda Showroom', '₹1,05,200', false]] },
       { id: 'v2', portal: 'vehicles', sub: 'cars', badge: '★ AI PICK: Pratham Motors', titleEn: 'Maruti Brezza / Tata Nexon Compact SUV (On-Road)', titleKn: 'ಮಾರುತಿ ಬ್ರೆಝಾ / ಟಾಟಾ ನೆಕ್ಸಾನ್ SUV', subEn: 'Multi-Dealer On-Road Matrix • Zero-Dep + EMI', tip: 'Includes ₹25,000 corporate + exchange bonus.', price: '₹9,85,000', rows: [['Pratham Motors Showroom', '₹9,85,000', true], ['Kropex Auto Showroom', '₹9,98,500', false]] },
+      { id: 'v3', portal: 'vehicles', sub: 'bikes', badge: '★ BEST PICK: Sri Sai TVS / Hero (Save ₹1,600)', titleEn: '🏍️ TVS Raider 125 / Hero Splendor+ XTEC / Bajaj Platina 110', titleKn: '🏍️ TVS ರೈಡರ್ 125 / ಹೀರೋ ಸ್ಪ್ಲಂಡರ್+ / ಬಜಾಜ್ ಪ್ಲಾಟಿನಾ 110', subEn: 'High-Mileage Daily & Delivery Commuter • On-Road & EMI Comparison', tip: 'Compare on-road price, mileage, tubeless tyres, and service cost across dealers.', price: '₹86,500', rows: [['Sri Sai TVS / Hero Showroom', '₹86,500', true], ['City Multi-Brand Dealer', '₹88,100', false]] },
 
       // WATER
       { id: 'w1', portal: 'water', sub: 'cans', badge: '★ AI PICK: AquaPure Direct', titleEn: '20L ISI-Certified RO Drinking Water Can (Doorstep)', titleKn: '20L ISI RO ಕುಡಿಯುವ ನೀರಿನ ಕ್ಯಾನ್', subEn: 'TDS 65 ppm Checked • Daily 7 AM Slot', tip: 'Direct plant delivery saves ₹40 per can vs branded jars.', price: '₹35 / can', rows: [['AquaPure Plant Direct', '₹35 / can', true], ['Local Water Depot', '₹45 / can', false], ['Bisleri 20L Jar', '₹75 / can', false]] },
       { id: 'w2', portal: 'water', sub: 'tankers', badge: '★ AI PICK: Direct Tanker Hub', titleEn: '6,000L & 12,000L Clean Water Tanker (Apartment Sump)', titleKn: '6,000L & 12,000L ವಾಟರ್ ಟ್ಯಾಂಕರ್', subEn: '100 ft Hose Pipe Included • Digital TDS Check', tip: 'Direct fleet rate at ₹850 saves ₹250 broker fee.', price: '₹850 / load', rows: [['Direct Tanker Hub (6,000L)', '₹850', true], ['12,000L Mega Tanker', '₹1,450', false]] },
+      { id: 'w3', portal: 'water', sub: 'cans', badge: '★ BEST PICK: AquaPure Monthly Pack (Save ₹300)', titleEn: '💧 10x 20L RO Water Cans Monthly Subscription', titleKn: '💧 10x 20L RO ವಾಟರ್ ಕ್ಯಾನ್ ಮಾಸಿಕ ಪ್ಯಾಕ್', subEn: 'AquaPure Direct vs. Local Depot vs. Branded Jars', tip: 'Monthly 10-can bundle lowers per-can cost to ₹32 with doorstep swap.', price: '₹320 / 10 cans', rows: [['AquaPure Monthly Bundle', '₹320', true], ['Local Water Depot', '₹450', false], ['Branded 20L Jars', '₹750', false]] },
 
       // CONSTRUCTION
       { id: 'c1', portal: 'construction', sub: 'cement', badge: '★ AI PICK: Peenya Yard Direct', titleEn: 'UltraTech / ACC OPC 53 Grade Cement (50 kg Bag)', titleKn: 'ಅಲ್ಟ್ರಾಟೆಕ್ / ACC OPC 53 ಸಿಮೆಂಟ್ (50 kg)', subEn: 'Peenya Yard vs. Yelahanka Hub vs. Local Shop', tip: 'Free tipper unloading within 15 km on 50+ bags.', price: '₹365 / bag', rows: [['Peenya Wholesale Yard', '₹365 / bag', true], ['Yelahanka Builders Depot', '₹378 / bag', false], ['Local Hardware Store', '₹395 / bag', false]] },
       { id: 'c2', portal: 'construction', sub: 'steel', badge: '★ AI PICK: JSW / Tata Direct', titleEn: 'Fe-550D TMT Steel Bars (8mm–20mm • Per Ton)', titleKn: 'Fe-550D TMT ಸ್ಟೀಲ್ ಬಾರ್‌ಗಳು (ಪ್ರತಿ ಟನ್)', subEn: 'Electronic Weighbridge Slip • ISI Certified', tip: 'Direct yard rate saves ₹2,400/ton on slab orders.', price: '₹56,500 / ton', rows: [['Peenya Steel Yard', '₹56,500 / ton', true], ['Jigani Steel Depot', '₹57,400 / ton', false]] },
+      { id: 'c3', portal: 'construction', sub: 'sand', badge: '★ BEST PICK: Bidadi Quarry Direct (Save ₹100/ton)', titleEn: '⏳ Double-Washed M-Sand, P-Sand & Solid Concrete Blocks', titleKn: '⏳ ಡಬಲ್-ವಾಶ್ಡ್ ಎಂ-ಸ್ಯಾಂಡ್, P-ಸ್ಯಾಂಡ್ & ಬ್ಲಾಕ್‌ಗಳು', subEn: 'Quarry Direct vs. Local Building Material Depot', tip: 'Direct quarry/yard supply with weighbridge slip and tipper delivery.', price: '₹980 / ton', rows: [['Bidadi Quarry Direct', '₹980 / ton', true], ['Local Building Depot', '₹1,080 / ton', false]] },
 
-      // HOME SERVICES, RENTALS, GROCERIES
+      // HOME SERVICES
       { id: 'hs1', portal: 'home_services', sub: 'appliances', badge: '★ AI PICK: Verified Local Pro', titleEn: 'Split / Window AC Foam-Jet Service & Gas Check', titleKn: 'ಸ್ಪ್ಲಿಟ್ / ವಿಂಡೋ AC ಫೋಮ್-ಜೆಟ್ ಸರ್ವಿಸ್', subEn: 'Urban Company vs. NoBroker vs. Verified Technician', tip: 'Includes fixed spare-part rate card + 30-day warranty.', price: '₹499', rows: [['Verified Local Pro', '₹499', true], ['NoBroker Services', '₹649', false], ['Urban Company', '₹799', false]] },
+      { id: 'hs2', portal: 'home_services', sub: 'electrician', badge: '★ BEST PICK: Verified Local Technician (Save ₹100)', titleEn: '⚡ Electrician, Plumber, Switchboard & Tap / Pipe Repair', titleKn: '⚡ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್ & ಸ್ವಿಚ್‌ಬೋರ್ಡ್ / ಪೈಪ್ ರಿಪೇರಿ', subEn: 'Verified Technician vs. Urban Company vs. NoBroker', tip: 'Flat ₹199 visit & minor fix charge with clear spare-part rate card.', price: '₹199', rows: [['Verified Local Technician', '₹199', true], ['Urban Company', '₹299', false], ['NoBroker Services', '₹279', false]] },
+      { id: 'hs3', portal: 'home_services', sub: 'cleaning', badge: '★ BEST PICK: Direct Cleaning Crew (Save ₹900)', titleEn: '🧹 2BHK Full Home & Kitchen Deep Cleaning Service', titleKn: '🧹 2BHK ಸಂಪೂರ್ಣ ಮನೆ & ಕಿಚನ್ ಡೀಪ್ ಕ್ಲೀನಿಂಗ್', subEn: 'Direct Cleaning Crew vs. NoBroker vs. Urban Company', tip: 'Direct 4-member cleaning crew saves ₹900 on deep sanitization.', price: '₹2,499', rows: [['Direct Verified Crew', '₹2,499', true], ['NoBroker Cleaning', '₹2,999', false], ['Urban Company', '₹3,399', false]] },
+
+      // RENTALS & PGs
       { id: 'rp1', portal: 'rentals_pg', sub: 'houses', badge: '★ AI PICK: Direct Owner (0 Brokerage)', titleEn: '2BHK Semi-Furnished Independent Floor (Yelahanka / HSR)', titleKn: '2BHK ಸೆಮಿ-ಫರ್ನಿಶ್ಡ್ ಮನೆ (ಯಲಹಂಕ / HSR)', subEn: 'Direct Owner vs. NoBroker vs. Local Broker', tip: 'Direct owner saves 1 month rent (₹18,500) in brokerage.', price: '₹18,500/mo', rows: [['Direct Owner Listing', '₹18,500/mo', true], ['NoBroker Plan', '₹19,499/mo', false]] },
-      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket / Wholesale', titleEn: '25 kg Sona Masoori Steam Rice + 5L Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ & ಬೇಳೆ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk slot saves ₹245 over 10-minute apps.', price: '₹2,180', rows: [['BigBasket', '₹2,180', true], ['Zepto', '₹2,340', false], ['Blinkit', '₹2,410', false]] }
+      { id: 'rp2', portal: 'rentals_pg', sub: 'pg', badge: '★ BEST PICK: Direct PG Operator (Save ₹1,700/mo)', titleEn: '🛏️ Twin-Sharing Student & Executive PG (3-Time Food + Wi-Fi)', titleKn: '🛏️ 2-ಶೇರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿ & ಉದ್ಯೋಗಿ PG (ಊಟ + ವೈ-ಫೈ)', subEn: 'Direct PG vs. Co-Living Aggregators • High-Speed Wi-Fi & Laundry', tip: 'Direct PG booking avoids aggregator markup and saves ₹1,700/month.', price: '₹7,500/mo', rows: [['Direct PG Operator', '₹7,500/mo', true], ['Co-Living Aggregator', '₹9,200/mo', false]] },
+      { id: 'rp3', portal: 'rentals_pg', sub: 'packers', badge: '★ BEST PICK: Porter Mini-Truck + 2 Helpers (Save ₹840)', titleEn: '🚚 Within-City 1BHK / 2BHK Packers & Movers (Tata Ace)', titleKn: '🚚 ನಗರದೊಳಗೆ 1BHK / 2BHK ಪ್ಯಾಕರ್ಸ್ & ಮೂವರ್ಸ್', subEn: 'Porter vs. NoBroker Packers vs. Local Tempo', tip: 'Porter mini-truck with 2 helpers gives transparent shifting rates.', price: '₹2,850', rows: [['Porter Mini-Truck + 2 Helpers', '₹2,850', true], ['NoBroker Packers & Movers', '₹3,690', false], ['Local Tempo Agency', '₹4,350', false]] },
+
+      // GROCERIES
+      { id: 'gr1', portal: 'groceries', sub: 'staples', badge: '★ AI PICK: BigBasket / Wholesale', titleEn: '25 kg Sona Masoori Steam Rice + 5L Oil + Dal Combo', titleKn: '25 kg ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ + 5L ಎಣ್ಣೆ & ಬೇಳೆ', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'BigBasket bulk slot saves ₹245 over 10-minute apps.', price: '₹2,180', rows: [['BigBasket', '₹2,180', true], ['Zepto', '₹2,340', false], ['Blinkit', '₹2,410', false]] },
+      { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ BEST APP: Morning Kirana / Direct (Save ₹24)', titleEn: '🥛 Nandini Milk, Curd, Bread & Farm Eggs Daily Basket', titleKn: '🥛 ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ ಬಾಸ್ಕೆಟ್', subEn: 'Direct / Kirana vs. Zepto vs. Blinkit vs. Instamart', tip: 'Zero handling or surge fee on morning basket compared to quick-commerce apps.', price: '₹195', rows: [['Direct Kirana / Subscription', '₹195', true], ['Zepto', '₹214', false], ['Blinkit', '₹219', false], ['Swiggy Instamart', '₹222', false]] },
+      { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ BEST APP: BigBasket Farm Direct (Save ₹85)', titleEn: '🥦 Fresh Vegetables, Tomato, Onion & Banana Basket (6 kg)', titleKn: '🥦 ತಾಜಾ ತರಕಾರಿ, ಟೊಮ್ಯಾಟೊ, ಈರುಳ್ಳಿ & ಬಾಳೆಹಣ್ಣು ಬಾಸ್ಕೆಟ್', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'Morning farm-direct pricing saves ₹85 with zero small-cart fee.', price: '₹340', rows: [['BigBasket', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Zepto', '₹410', false], ['Blinkit', '₹425', false]] }
     ];
 
     function getPlatformMeta(name, queryText) {
@@ -695,9 +709,36 @@
       renderOfferCards(matches);
     }
 
+    function getOffersForCurrentTab() {
+      const portalItems = OFFERS.filter(o => o.portal === activePortal);
+      if (activeSub === 'all') {
+        return portalItems;
+      }
+
+      const exactSubItems = portalItems.filter(o => o.sub === activeSub);
+      if (exactSubItems.length > 0) {
+        return exactSubItems;
+      }
+
+      // Fallback: match sub-tab label words against offer text so slight ID mismatches still show cards
+      const tabs = SUB_TABS[activePortal] || [];
+      const currentTabObj = tabs.find(t => t.id === activeSub);
+      const hintWords = ((currentTabObj && currentTabObj.en) || activeSub)
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 2 && w !== 'and');
+
+      const fuzzyMatches = portalItems.filter(o => {
+        const hay = `${o.titleEn || ''} ${o.subEn || ''} ${o.sub || ''} ${o.tip || ''}`.toLowerCase();
+        return hintWords.some(word => hay.includes(word));
+      });
+
+      return fuzzyMatches.length > 0 ? fuzzyMatches : portalItems;
+    }
+
     function renderOffers() {
-      const list = OFFERS.filter(o => o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub));
-      renderOfferCards(list);
+      renderOfferCards(getOffersForCurrentTab());
     }
 
     function renderOfferCards(list) {
@@ -790,6 +831,16 @@
       if (!file) return;
       document.getElementById('mediaStatus').textContent = `📷 Photo loaded: ${file.name} — Showing matched AI Picks`;
       renderOffers();
+    }
+
+    function resetToHome() {
+      activePortal = 'travels';
+      activeSub = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mediaStatus').textContent = '';
+      renderPortals();
+      renderSubTabs();
+      runSearch();
     }
 
     renderPortals();
