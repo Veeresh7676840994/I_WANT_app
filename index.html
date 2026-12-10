@@ -186,16 +186,55 @@
     <!-- SEPARATE SUB-CATEGORY TABS -->
     <div class="sub-tabs" id="subTabs"></div>
 
-    <!-- DYNAMIC FROM -> TO ROUTE FINDER (Shown when Travels portal is active) -->
-    <div id="routePlannerBar" style="display:none; background:var(--surface); border:1px solid var(--gold); border-radius:14px; padding:14px; margin-bottom:18px;">
-      <div style="font-size:0.82rem; font-weight:800; color:var(--gold); margin-bottom:10px;" id="routeBarTitle">
-        📍 Custom Route Fare & Distance Comparison (From → To)
+    <!-- RAPIDO-STYLE PICKUP & DROP LOCATION SELECTOR -->
+    <div id="rideLocationBox" style="display:none; background:var(--surface); border:1px solid var(--gold); border-radius:16px; padding:16px; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <span style="color:var(--gold); font-weight:800; font-size:0.9rem;" id="rideBoxTitle">📍 Select Pickup & Drop Location (Bike-Taxi • Auto • Cab • Intercity)</span>
+        <button type="button" class="pill" style="padding:4px 10px; font-size:0.75rem;" onclick="useCurrentGpsLocation()" id="gpsBtn">🎯 Use Current Location</button>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input id="fromInput" class="search-input" type="text" placeholder="From (e.g. Yelahanka, Majestic, Bengaluru)" style="flex:1; min-width:180px;" />
-        <button type="button" class="media-btn" title="Swap Locations" onclick="swapRoutePlaces()">⇄</button>
-        <input id="toInput" class="search-input" type="text" placeholder="To (e.g. Airport, Electronic City, Mysuru, Goa)" style="flex:1; min-width:180px;" />
-        <button type="button" class="btn-gold" onclick="buildCustomRouteOffers()">Compare Route Fares →</button>
+
+      <datalist id="karnatakaLocations">
+        <option value="Majestic (Kempegowda Bus Station), Bengaluru"></option>
+        <option value="Electronic City Phase 1, Bengaluru"></option>
+        <option value="Koramangala 4th Block, Bengaluru"></option>
+        <option value="Kempegowda International Airport (BLR)"></option>
+        <option value="Yelahanka New Town, Bengaluru"></option>
+        <option value="Indiranagar 100 Feet Road, Bengaluru"></option>
+        <option value="Whitefield ITPL, Bengaluru"></option>
+        <option value="Hebbal Flyover, Bengaluru"></option>
+        <option value="Silk Board Junction, Bengaluru"></option>
+        <option value="Marathahalli Bridge, Bengaluru"></option>
+        <option value="BTM Layout 2nd Stage, Bengaluru"></option>
+        <option value="Jayanagar 4th Block, Bengaluru"></option>
+        <option value="Rajajinagar, Bengaluru"></option>
+        <option value="Mysuru City Bus Stand"></option>
+        <option value="Hubballi Junction"></option>
+        <option value="Belagavi Central"></option>
+        <option value="Koppal Town"></option>
+        <option value="Gokarna Kudle Beach"></option>
+        <option value="Mangaluru Central"></option>
+        <option value="Goa (Panjim / Calangute)"></option>
+      </datalist>
+
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:680px;">
+        <div style="display:flex; align-items:center; gap:8px; background:var(--elevated); border:1px solid var(--border); border-radius:12px; padding:4px 12px;">
+          <span style="font-size:1.1rem;">📍</span>
+          <input id="pickupInput" list="karnatakaLocations" type="text"
+            placeholder="Enter Pickup Location (e.g. Majestic, Koramangala, Yelahanka)"
+            style="flex:1; background:transparent; border:none; color:var(--text); padding:10px 4px; font-size:0.92rem; outline:none;" />
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; background:var(--elevated); border:1px solid var(--border); border-radius:12px; padding:4px 12px;">
+          <span style="font-size:1.1rem;">🎯</span>
+          <input id="dropInput" list="karnatakaLocations" type="text"
+            placeholder="Enter Drop Location (e.g. Electronic City, Airport, Mysuru)"
+            style="flex:1; background:transparent; border:none; color:var(--text); padding:10px 4px; font-size:0.92rem; outline:none;" />
+          <button type="button" class="pill" title="Swap Pickup & Drop" onclick="swapPickupDrop()" style="padding:5px 10px;">⇅</button>
+        </div>
+
+        <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:0.96rem;" onclick="comparePickupDropRides()" id="compareRidesBtn">
+          Compare Bike-Taxi, Auto & Cab Fares →
+        </button>
       </div>
     </div>
 
@@ -226,6 +265,7 @@
       samsung: { icon: '📱', url: 'https://www.samsung.com/in/search/?searchvalue=' },
       store: { icon: '🏬', url: 'https://www.google.com/maps/search/' },
       rapido: { icon: '🛵', url: 'https://www.rapido.bike/' },
+      nammayatri: { icon: '🛺', url: 'https://nammayatri.in/' },
       ola: { icon: '🚕', url: 'https://www.olacabs.com/' },
       uber: { icon: '🚗', url: 'https://m.uber.com/' },
       swiggy: { icon: '🍊', url: 'https://www.swiggy.com/' },
@@ -242,6 +282,7 @@
       urban: { icon: '🛠️', url: 'https://www.urbancompany.com/' },
       nobroker: { icon: '🏠', url: 'https://www.nobroker.in/' },
       porter: { icon: '🚛', url: 'https://porter.in/' },
+      maps: { icon: '🗺️', url: 'https://www.google.com/maps/dir/?api=1&' },
       default: { icon: '🔗', url: 'https://www.google.com/search?q=' }
     };
 
@@ -252,10 +293,12 @@
       if (lower.includes('flipkart')) key = 'flipkart';
       else if (lower.includes('amazon')) key = 'amazon';
       else if (lower.includes('samsung')) key = 'samsung';
-      else if (lower.includes('store') || lower.includes('showroom') || lower.includes('yard') || lower.includes('depot')) key = 'store';
+      else if (lower.includes('namma yatri')) key = 'nammayatri';
       else if (lower.includes('rapido')) key = 'rapido';
       else if (lower.includes('ola')) key = 'ola';
       else if (lower.includes('uber')) key = 'uber';
+      else if (lower.includes('google maps') || lower.includes('route map')) key = 'maps';
+      else if (lower.includes('store') || lower.includes('showroom') || lower.includes('yard') || lower.includes('depot')) key = 'store';
       else if (lower.includes('swiggy')) key = 'swiggy';
       else if (lower.includes('zomato')) key = 'zomato';
       else if (lower.includes('irctc')) key = 'irctc';
@@ -280,38 +323,184 @@
       return { icon: meta.icon, url: finalUrl };
     }
 
-    const KNOWN_ROUTES_KM = {
-      'koramangala|airport': 42, 'koramangala|kempegowda airport': 42,
-      'yelahanka|electronic city': 46, 'yelahanka|airport': 18,
-      'indiranagar|whitefield': 14, 'majestic|electronic city': 22,
-      'hebbal|koramangala': 17, 'bengaluru|mysuru': 145,
-      'bengaluru|goa': 560, 'bengaluru|gokarna': 485,
-      'bengaluru|udupi': 405, 'bengaluru|mangaluru': 352,
-      'bengaluru|hubballi': 412, 'bengaluru|belagavi': 505,
-      'bengaluru|koppal': 380, 'bengaluru|hyderabad': 570,
-      'bengaluru|chennai': 346
+    const ROUTE_DISTANCES = {
+      'majestic|electronic city': 22,
+      'majestic|airport': 35,
+      'majestic|whitefield': 21,
+      'majestic|yelahanka': 17,
+      'koramangala|airport': 42,
+      'koramangala|electronic city': 14,
+      'yelahanka|electronic city': 46,
+      'yelahanka|airport': 18,
+      'indiranagar|whitefield': 14,
+      'hebbal|electronic city': 32,
+      'silk board|whitefield': 16,
+      'bengaluru|mysuru': 145,
+      'majestic|mysuru': 145,
+      'bengaluru|hubballi': 412,
+      'bengaluru|belagavi': 505,
+      'bengaluru|koppal': 380,
+      'bengaluru|gokarna': 485,
+      'bengaluru|mangaluru': 352,
+      'bengaluru|goa': 560
     };
 
-    function swapRoutePlaces() {
-      const fromEl = document.getElementById('fromInput');
-      const toEl = document.getElementById('toInput');
-      const temp = fromEl.value;
-      fromEl.value = toEl.value;
-      toEl.value = temp;
+    function swapPickupDrop() {
+      const p = document.getElementById('pickupInput');
+      const d = document.getElementById('dropInput');
+      const tmp = p.value;
+      p.value = d.value;
+      d.value = tmp;
     }
 
-    function estimateDistanceKm(fromPlace, toPlace) {
-      const a = fromPlace.toLowerCase().trim();
-      const b = toPlace.toLowerCase().trim();
+    function useCurrentGpsLocation() {
+      const p = document.getElementById('pickupInput');
+      p.value = 'Current Location (Bengaluru)';
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          p.value = `Current GPS (${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)})`;
+        });
+      }
+    }
 
-      for (const key of Object.keys(KNOWN_ROUTES_KM)) {
-        const [k1, k2] = key.split('|');
-        if ((a.includes(k1) && b.includes(k2)) || (a.includes(k2) && b.includes(k1))) {
-          return KNOWN_ROUTES_KM[key];
+    function getRouteKm(fromStr, toStr) {
+      const a = fromStr.toLowerCase();
+      const b = toStr.toLowerCase();
+      for (const key of Object.keys(ROUTE_DISTANCES)) {
+        const [p1, p2] = key.split('|');
+        if ((a.includes(p1) && b.includes(p2)) || (a.includes(p2) && b.includes(p1))) {
+          return ROUTE_DISTANCES[key];
         }
       }
-      const seed = (a.length * 7 + b.length * 11) % 27;
-      return 12 + seed;
+      return 10 + ((a.length * 5 + b.length * 7) % 28);
+    }
+
+    function comparePickupDropRides() {
+      const pickup = document.getElementById('pickupInput').value.trim();
+      const drop = document.getElementById('dropInput').value.trim();
+      if (!pickup || !drop) return;
+
+      const km = getRouteKm(pickup, drop);
+      const encFrom = encodeURIComponent(pickup);
+      const encTo = encodeURIComponent(drop);
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encFrom}&destination=${encTo}`;
+
+      // Clean up previous dynamic route offers
+      for (let i = OFFERS.length - 1; i >= 0; i--) {
+        if (OFFERS[i].id.startsWith('dyn_ride_')) OFFERS.splice(i, 1);
+      }
+
+      if (km < 90) {
+        const bikeRapido = Math.round(25 + km * 7.5);
+        const bikeOla = Math.round(30 + km * 8.2);
+        const bikeUber = Math.round(32 + km * 8.5);
+
+        const autoNamma = Math.round(35 + km * 11.5);
+        const autoRapido = Math.round(35 + km * 11.8);
+        const autoOla = Math.round(40 + km * 12.6);
+
+        const cabRapido = Math.round(65 + km * 13.5);
+        const cabOla = Math.round(85 + km * 15.8);
+        const cabUber = Math.round(90 + km * 16.4);
+
+        OFFERS.unshift(
+          {
+            id: 'dyn_ride_bike',
+            portal: 'travels',
+            sub: 'cabs',
+            badge: `★ AI PICK: Rapido Bike-Taxi (₹${bikeRapido})`,
+            titleEn: `🏍️ Bike-Taxi • ${pickup} → ${drop} (${km} km)`,
+            titleKn: `🏍️ ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
+            subEn: `Rapido Bike vs. Ola Bike vs. Uber Moto • Beat Traffic`,
+            tip: `Fastest solo ride (~${Math.max(15, Math.round(km * 1.4))} mins). Rapido saves ₹${bikeUber - bikeRapido}.`,
+            price: `₹${bikeRapido}`,
+            rows: [
+              ['Rapido Bike-Taxi', `₹${bikeRapido}`, true, 'https://www.rapido.bike/'],
+              ['Ola Bike', `₹${bikeOla}`, false, 'https://www.olacabs.com/'],
+              ['Uber Moto', `₹${bikeUber}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
+              ['Google Maps Route', `${km} km`, false, mapsUrl]
+            ]
+          },
+          {
+            id: 'dyn_ride_auto',
+            portal: 'travels',
+            sub: 'cabs',
+            badge: `★ AI PICK: Namma Yatri / Rapido Auto (₹${autoNamma})`,
+            titleEn: `🛺 Auto • ${pickup} → ${drop} (${km} km)`,
+            titleKn: `🛺 ಆಟೋ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
+            subEn: `Namma Yatri vs. Rapido Auto vs. Ola Auto • Zero Commission`,
+            tip: `Namma Yatri & Rapido Auto offer direct meter-aligned fares with zero middleman cut.`,
+            price: `₹${autoNamma}`,
+            rows: [
+              ['Namma Yatri Auto', `₹${autoNamma}`, true, 'https://nammayatri.in/'],
+              ['Rapido Auto', `₹${autoRapido}`, false, 'https://www.rapido.bike/'],
+              ['Ola Auto', `₹${autoOla}`, false, 'https://www.olacabs.com/']
+            ]
+          },
+          {
+            id: 'dyn_ride_cab',
+            portal: 'travels',
+            sub: 'cabs',
+            badge: `★ AI PICK: Rapido Cab (₹${cabRapido})`,
+            titleEn: `🚕 Cab • ${pickup} → ${drop} (${km} km)`,
+            titleKn: `🚕 ಕ್ಯಾಬ್ • ${pickup} → ${drop} (${km} ಕಿ.ಮೀ)`,
+            subEn: `Rapido Cab vs. Ola Mini vs. Uber Go Sedan`,
+            tip: `Rapido Cab saves ₹${cabUber - cabRapido} on ${pickup} to ${drop}.`,
+            price: `₹${cabRapido}`,
+            rows: [
+              ['Rapido Cab Direct', `₹${cabRapido}`, true, 'https://www.rapido.bike/'],
+              ['Ola Mini Cab', `₹${cabOla}`, false, 'https://www.olacabs.com/'],
+              ['Uber Go Sedan', `₹${cabUber}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
+              ['Check Live Route Map', `${km} km`, false, mapsUrl]
+            ]
+          }
+        );
+      } else {
+        const cabFare = Math.round(km * 15.5);
+        const busFare = Math.round(350 + km * 1.6);
+        const trainFare = Math.round(240 + km * 1.1);
+
+        OFFERS.unshift(
+          {
+            id: 'dyn_ride_outstation',
+            portal: 'travels',
+            sub: 'cabs',
+            badge: `★ AI PICK: Direct Outstation Cab`,
+            titleEn: `🚕 ${pickup} → ${drop} Outstation Sedan (${km} km)`,
+            titleKn: `🚕 ${pickup} → ${drop} ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್ (${km} ಕಿ.ಮೀ)`,
+            subEn: `Savaari / Direct Taxi vs. Uber Intercity vs. Ola Outstation`,
+            tip: `Direct outstation cab saves ₹450 with transparent toll & driver allowance.`,
+            price: `₹${cabFare}`,
+            rows: [
+              ['Direct Outstation Cab', `₹${cabFare}`, true, 'https://www.rapido.bike/'],
+              ['Uber Intercity Cab', `₹${cabFare + 450}`, false, `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${encFrom}&dropoff[formatted_address]=${encTo}`],
+              ['Ola Outstation Cab', `₹${cabFare + 580}`, false, 'https://www.olacabs.com/']
+            ]
+          },
+          {
+            id: 'dyn_ride_bus',
+            portal: 'travels',
+            sub: 'buses',
+            badge: `★ AI PICK: AbhiBus / KSRTC`,
+            titleEn: `🚌 ${pickup} → ${drop} AC Sleeper / Express Bus (${km} km)`,
+            titleKn: `🚌 ${pickup} → ${drop} AC ಸ್ಲೀಪರ್ ಬಸ್ (${km} ಕಿ.ಮೀ)`,
+            subEn: `AbhiBus vs. redBus vs. KSRTC Direct Bus`,
+            tip: `Zero booking fee saves ₹140 compared to third-party portals.`,
+            price: `₹${busFare}`,
+            rows: [
+              ['AbhiBus / KSRTC Direct Bus', `₹${busFare}`, true, 'https://www.abhibus.com/'],
+              ['redBus', `₹${busFare + 140}`, false, 'https://www.redbus.in/']
+            ]
+          }
+        );
+      }
+
+      activePortal = 'travels';
+      activeSub = 'cabs';
+      document.getElementById('searchInput').value = '';
+      renderPortals();
+      renderSubTabs();
+      runSearch();
     }
 
     const PORTALS = [
@@ -465,12 +654,24 @@
       document.getElementById('enBtn').classList.toggle('active', l === 'en');
       document.getElementById('knBtn').classList.toggle('active', l === 'kn');
       document.getElementById('portalHeading').textContent = l === 'kn' ? 'ವಿಭಾಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ' : 'Explore Category Portals';
-      const routeBarTitle = document.getElementById('routeBarTitle');
-      if (routeBarTitle) {
-        routeBarTitle.textContent = l === 'kn'
-          ? '📍 ಕಸ್ಟಮ್ ಮಾರ್ಗ ಮತ್ತು ದರ ಹೋಲಿಕೆ (ಎಲ್ಲಿಂದ → ಎಲ್ಲಿಗೆ)'
-          : '📍 Custom Route Fare & Distance Comparison (From → To)';
+
+      const rideTitle = document.getElementById('rideBoxTitle');
+      if (rideTitle) {
+        rideTitle.textContent = l === 'kn'
+          ? '📍 ಪಿಕ್‌ಅಪ್ ಮತ್ತು ಡ್ರಾಪ್ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ (ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ • ಆಟೋ • ಕ್ಯಾಬ್)'
+          : '📍 Select Pickup & Drop Location (Bike-Taxi • Auto • Cab • Intercity)';
       }
+      const gpsBtn = document.getElementById('gpsBtn');
+      if (gpsBtn) {
+        gpsBtn.textContent = l === 'kn' ? '🎯 ಪ್ರಸ್ತುತ ಸ್ಥಳ ಬಳಸಿ' : '🎯 Use Current Location';
+      }
+      const compareRidesBtn = document.getElementById('compareRidesBtn');
+      if (compareRidesBtn) {
+        compareRidesBtn.textContent = l === 'kn'
+          ? 'ಬೈಕ್-ಟ್ಯಾಕ್ಸಿ, ಆಟೋ ಮತ್ತು ಕ್ಯಾಬ್ ದರ ಹೋಲಿಸಿ →'
+          : 'Compare Bike-Taxi, Auto & Cab Fares →';
+      }
+
       renderPortals();
       renderSubTabs();
       runSearch();
@@ -499,8 +700,8 @@
     }
 
     function renderSubTabs() {
-      const routeBar = document.getElementById('routePlannerBar');
-      if (routeBar) routeBar.style.display = activePortal === 'travels' ? 'block' : 'none';
+      const rideBox = document.getElementById('rideLocationBox');
+      if (rideBox) rideBox.style.display = activePortal === 'travels' ? 'block' : 'none';
 
       const tabs = SUB_TABS[activePortal] || [];
       document.getElementById('subTabs').innerHTML = tabs.map(t => `
@@ -512,103 +713,6 @@
 
     function selectSub(subId) {
       activeSub = subId;
-      renderSubTabs();
-      runSearch();
-    }
-
-    function buildCustomRouteOffers() {
-      const fromRaw = document.getElementById('fromInput').value.trim();
-      const toRaw = document.getElementById('toInput').value.trim();
-      if (!fromRaw || !toRaw) return;
-
-      const km = estimateDistanceKm(fromRaw, toRaw);
-      const isIntercity = km >= 90;
-
-      // Clean up previous custom route offers
-      for (let i = OFFERS.length - 1; i >= 0; i--) {
-        if (OFFERS[i].id.startsWith('custom_route_')) OFFERS.splice(i, 1);
-      }
-
-      if (!isIntercity) {
-        const rapidoFare = Math.round(65 + km * 12.2);
-        const olaFare = Math.round(90 + km * 15.5);
-        const uberFare = Math.round(95 + km * 16.2);
-
-        OFFERS.unshift({
-          id: 'custom_route_cab',
-          portal: 'travels',
-          sub: 'cabs',
-          badge: `★ AI PICK: Rapido Cab (₹${rapidoFare})`,
-          titleEn: `${fromRaw} → ${toRaw} Direct Cab (${km} km)`,
-          titleKn: `${fromRaw} → ${toRaw} ಕ್ಯಾಬ್ ಪ್ರಯಾಣ (${km} ಕಿ.ಮೀ)`,
-          subEn: `Ola Cabs vs. Uber vs. Rapido Cab • Est. ${Math.max(20, Math.round(km * 1.8))} mins`,
-          tip: `Rapido Cab saves ₹${olaFare - rapidoFare} on ${fromRaw} to ${toRaw} (${km} km).`,
-          price: `₹${rapidoFare}`,
-          rows: [
-            ['Rapido Cab Direct', `₹${rapidoFare}`, true],
-            ['Ola Mini Cab', `₹${olaFare}`, false],
-            ['Uber Go Sedan', `₹${uberFare}`, false]
-          ]
-        });
-      } else {
-        const cabFare = Math.round(km * 15.5);
-        const busFare = Math.round(350 + km * 1.6);
-        const trainFare = Math.round(240 + km * 1.1);
-
-        OFFERS.unshift(
-          {
-            id: 'custom_route_outstation',
-            portal: 'travels',
-            sub: 'cabs',
-            badge: `★ AI PICK: Direct Outstation Cab`,
-            titleEn: `${fromRaw} → ${toRaw} Outstation Sedan (${km} km)`,
-            titleKn: `${fromRaw} → ${toRaw} ಔಟ್‌ಸ್ಟೇಷನ್ ಕ್ಯಾಬ್ (${km} ಕಿ.ಮೀ)`,
-            subEn: `Savaari / Direct Taxi vs. Uber Intercity vs. Ola Outstation`,
-            tip: `Direct outstation cab saves ₹450 with transparent toll & driver allowance.`,
-            price: `₹${cabFare}`,
-            rows: [
-              ['Direct Outstation Cab', `₹${cabFare}`, true],
-              ['Uber Intercity Cab', `₹${cabFare + 450}`, false],
-              ['Ola Outstation Cab', `₹${cabFare + 580}`, false]
-            ]
-          },
-          {
-            id: 'custom_route_bus',
-            portal: 'travels',
-            sub: 'buses',
-            badge: `★ AI PICK: AbhiBus / KSRTC`,
-            titleEn: `${fromRaw} → ${toRaw} AC Sleeper / Express Bus (${km} km)`,
-            titleKn: `${fromRaw} → ${toRaw} AC ಸ್ಲೀಪರ್ ಬಸ್ (${km} ಕಿ.ಮೀ)`,
-            subEn: `AbhiBus vs. redBus vs. KSRTC Direct Bus`,
-            tip: `Zero booking fee saves ₹140 compared to third-party portals.`,
-            price: `₹${busFare}`,
-            rows: [
-              ['AbhiBus / KSRTC Direct Bus', `₹${busFare}`, true],
-              ['redBus', `₹${busFare + 140}`, false]
-            ]
-          },
-          {
-            id: 'custom_route_train',
-            portal: 'travels',
-            sub: 'trains',
-            badge: `★ AI PICK: IRCTC Official`,
-            titleEn: `${fromRaw} → ${toRaw} Express Train Ticket (${km} km)`,
-            titleKn: `${fromRaw} → ${toRaw} ಎಕ್ಸ್‌ಪ್ರೆಸ್ ರೈಲು (${km} ಕಿ.ಮೀ)`,
-            subEn: `IRCTC Official vs. ConfirmTkt Train`,
-            tip: `Lowest base fare on IRCTC Official with ₹0 agent markup.`,
-            price: `₹${trainFare}`,
-            rows: [
-              ['IRCTC Official App', `₹${trainFare}`, true],
-              ['ConfirmTkt Train', `₹${trainFare + 95}`, false]
-            ]
-          }
-        );
-      }
-
-      activePortal = 'travels';
-      activeSub = 'all';
-      document.getElementById('searchInput').value = '';
-      renderPortals();
       renderSubTabs();
       runSearch();
     }
