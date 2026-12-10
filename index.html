@@ -117,16 +117,16 @@
       </div>
     </div>
 
-    <!-- SEARCH CARD WITH WORKING MIC 🎤 & CAMERA 📷 BUTTONS -->
+    <!-- SEARCH CARD WITH VOICE & CAMERA SEARCH -->
     <div class="search-card">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="text"
           placeholder="Ask AI what you want (e.g. Rameshwaram Cafe, Moto g57 5G, TVS Raider 125, AquaPure)..."
-          oninput="renderOffers()" />
+          oninput="handleSearchInput()" />
         <button type="button" class="media-btn" title="Voice Search" onclick="startVoiceSearch()">🎤</button>
-        <button type="button" class="media-btn" title="Camera / Photo Search" onclick="document.getElementById('camInput').click()">📷</button>
+        <button type="button" class="media-btn" title="Camera Search" onclick="document.getElementById('camInput').click()">📷</button>
         <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none" onchange="handleCamSearch(event)" />
-        <button type="button" class="btn-gold" onclick="renderOffers()">Search →</button>
+        <button type="button" class="btn-gold" onclick="executeSearchTrigger()">Search →</button>
       </div>
       <div id="mediaStatus"></div>
 
@@ -136,12 +136,12 @@
         <button class="chip-btn" onclick="setSearch('Rameshwaram Cafe')">Rameshwaram Cafe</button>
         <button class="chip-btn" onclick="setSearch('Moto g57 5G')">Moto g57 5G</button>
         <button class="chip-btn" onclick="setSearch('TVS Raider 125')">TVS Raider 125</button>
-        <button class="chip-btn" onclick="setSearch('AquaPure 20L')">AquaPure 20L Water</button>
+        <button class="chip-btn" onclick="setSearch('AquaPure 20L Water')">AquaPure 20L Water</button>
         <button class="chip-btn" onclick="setSearch('UltraTech Cement')">UltraTech Cement</button>
       </div>
     </div>
 
-    <!-- 9 CATEGORY PORTALS (BALANCED 3x3 GRID) -->
+    <!-- 9 CATEGORY PORTALS (3x3 GRID) -->
     <div class="sec-head">
       <h2 id="portalHeading">Explore Category Portals</h2>
       <span style="color:var(--muted); font-size:0.8rem;" id="countLabel"></span>
@@ -241,6 +241,24 @@
       ]
     };
 
+    const SMART_INTENTS = [
+      { portal: 'water', sub: 'cans', keywords: ['water', '20l', '20 l', '20 litre', '20 liter', 'can', 'ro', 'aquapure', 'bisleri', 'ನೀರು', 'ವಾಟರ್', 'ಕ್ಯಾನ್', 'ಲೀಟರ್'] },
+      { portal: 'water', sub: 'tankers', keywords: ['tanker', '6000', '12000', 'sump', 'ಟ್ಯಾಂಕರ್'] },
+      { portal: 'travels', sub: 'cabs', keywords: ['cab', 'taxi', 'ola', 'uber', 'rapido', 'airport', 'ಕ್ಯಾಬ್', 'ಟ್ಯಾಕ್ಸಿ'] },
+      { portal: 'travels', sub: 'stays', keywords: ['stay', 'stays', 'hotel', 'resort', 'room', 'goa', 'gokarna', 'beach', 'ಸ್ಟೇ', 'ಹೋಟೆಲ್', 'ರೆಸಾರ್ಟ್'] },
+      { portal: 'travels', sub: 'flights', keywords: ['flight', 'flights', 'indigo', 'dubai', 'air', 'ವಿಮಾನ', 'ಫ್ಲೈಟ್'] },
+      { portal: 'travels', sub: 'buses', keywords: ['bus', 'buses', 'ksrtc', 'redbus', 'abhibus', 'ಬಸ್'] },
+      { portal: 'travels', sub: 'trains', keywords: ['train', 'trains', 'irctc', 'railway', 'ರೈಲು'] },
+      { portal: 'food', sub: 'all', keywords: ['food', 'biryani', 'idli', 'dosa', 'coffee', 'burger', 'swiggy', 'zomato', 'rameshwaram', 'meghana', 'ಊಟ', 'ತಿಂಡಿ', 'ಬಿರಿಯಾನಿ', 'ಕಾಫಿ'] },
+      { portal: 'vehicles', sub: 'bikes', keywords: ['bike', 'scooter', 'honda', 'sp 125', 'raider', 'tvs', 'hero', 'splendor', 'ಬೈಕ್', 'ಸ್ಕೂಟರ್'] },
+      { portal: 'vehicles', sub: 'cars', keywords: ['car', 'cars', 'suv', 'brezza', 'nexon', 'maruti', 'tata', 'ಕಾರ್'] },
+      { portal: 'electronics', sub: 'all', keywords: ['phone', 'smartphone', 'moto', 'samsung', 'laptop', 'macbook', 'lenovo', 'headphone', 'sony', 'ಫೋನ್', 'ಲ್ಯಾಪ್‌ಟಾಪ್', 'ಹೆಡ್‌ಫೋನ್'] },
+      { portal: 'construction', sub: 'all', keywords: ['cement', 'ultratech', 'steel', 'tmt', 'sand', 'm-sand', 'brick', 'bricks', 'ಸಿಮೆಂಟ್', 'ಸ್ಟೀಲ್', 'ಮರಳು', 'ಇಟ್ಟಿಗೆ'] },
+      { portal: 'home_services', sub: 'all', keywords: ['ac', 'repair', 'electrician', 'plumber', 'cleaning', 'service', 'ರಿಪೇರಿ', 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', 'ಪ್ಲಂಬರ್', 'ಕ್ಲೀನಿಂಗ್'] },
+      { portal: 'rentals_pg', sub: 'all', keywords: ['rent', 'rental', 'house', '2bhk', '1bhk', 'pg', 'packers', 'movers', 'ಬಾಡಿಗೆ', 'ಮನೆ', 'ಪ್ಯಾಕರ್ಸ್'] },
+      { portal: 'groceries', sub: 'all', keywords: ['grocery', 'groceries', 'rice', 'milk', 'nandini', 'vegetable', 'fruit', 'zepto', 'blinkit', 'ದಿನಸಿ', 'ಅಕ್ಕಿ', 'ಹಾಲು', 'ತರಕಾರಿ'] }
+    ];
+
     const OFFERS = [
       // 1. TRAVELS
       { id: 't1', portal: 'travels', sub: 'cabs', badge: '★ AI PICK: Rapido Cab', titleEn: 'Koramangala → Kempegowda Airport (42 km)', titleKn: 'ಕೋರಮಂಗಲ → ಬೆಂಗಳೂರು ಏರ್‌ಪೋರ್ಟ್ ಕ್ಯಾಬ್', subEn: 'Ola vs. Uber vs. Rapido Cab Direct Comparison', tip: 'Rapido Cab saves ₹190 with zero airport toll markup.', price: '₹580', rows: [['Rapido Cab', '₹580', true], ['Ola Mini', '₹740', false], ['Uber Go', '₹770', false]] },
@@ -290,6 +308,51 @@
       { id: 'gr2', portal: 'groceries', sub: 'dairy', badge: '★ AI PICK: Zepto / Milk Sub', titleEn: 'Daily Morning Nandini Milk, Curd, Bread & Eggs Basket', titleKn: 'ಬೆಳಗಿನ ನಂದಿನಿ ಹಾಲು, ಮೊಸರು, ಬ್ರೆಡ್ & ಮೊಟ್ಟೆ', subEn: 'Zero Handling Fee Comparison • 7 AM Delivery', tip: 'Zero delivery & handling fee at ₹195 total basket.', price: '₹195', rows: [['Morning Subscription / Kirana', '₹195', true], ['Zepto Quick', '₹214', false], ['Blinkit', '₹219', false]] },
       { id: 'gr3', portal: 'groceries', sub: 'produce', badge: '★ AI PICK: BigBasket Farm Direct', titleEn: 'Weekly Fresh Fruits & Farm Vegetables Basket (6 kg)', titleKn: 'ವಾರದ ತಾಜಾ ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬಾಸ್ಕೆಟ್ (6 kg)', subEn: 'BigBasket vs. Blinkit vs. Zepto vs. Instamart', tip: 'Farm-direct harvest saves ₹85 with zero small-cart fee.', price: '₹340', rows: [['BigBasket Farm Direct', '₹340', true], ['Swiggy Instamart', '₹395', false], ['Blinkit', '₹425', false]] }
     ];
+
+    function extractSearchTokens(rawQuery) {
+      const stopWords = new Set([
+        'i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'give', 'show', 'find', 'buy', 'need', 'please', 'in', 'of',
+        'ನನಗೆ', 'ಬೇಕು', 'ತೋರಿಸಿ', 'ಹುಡುಕಿ', 'ಒಂದು'
+      ]);
+      return rawQuery
+        .toLowerCase()
+        .replace(/[.,!?'"()]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 1 && !stopWords.has(w));
+    }
+
+    function applySmartVoiceOrTextRouting(rawQuery) {
+      const clean = rawQuery.toLowerCase().trim();
+      if (!clean) return;
+
+      for (const intent of SMART_INTENTS) {
+        if (intent.keywords.some(kw => clean.includes(kw))) {
+          activePortal = intent.portal;
+          activeSub = intent.sub;
+          renderPortals();
+          renderSubTabs();
+          break;
+        }
+      }
+    }
+
+    function handleSearchInput() {
+      const raw = document.getElementById('searchInput').value;
+      if (raw.trim().length > 2) {
+        applySmartVoiceOrTextRouting(raw);
+      }
+      renderOffers();
+    }
+
+    function executeSearchTrigger() {
+      handleSearchInput();
+    }
+
+    function setSearch(q) {
+      document.getElementById('searchInput').value = q;
+      applySmartVoiceOrTextRouting(q);
+      renderOffers();
+    }
 
     function toggleTheme() {
       const html = document.documentElement;
@@ -346,10 +409,13 @@
     }
 
     function renderOffers() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rawQuery = document.getElementById('searchInput').value.trim();
+      const tokens = extractSearchTokens(rawQuery);
+
       const list = OFFERS.filter(o => {
-        if (q.length > 0) {
-          return `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.sub}`.toLowerCase().includes(q);
+        if (tokens.length > 0) {
+          const haystack = `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.portal} ${o.sub} ${o.tip}`.toLowerCase();
+          return tokens.some(tok => haystack.includes(tok));
         }
         return o.portal === activePortal && (activeSub === 'all' || o.sub === activeSub);
       });
@@ -373,12 +439,7 @@
             </button>
           </div>
         </div>
-      `).join('') : '<div style="grid-column: 1/-1; padding:24px; text-align:center; color:var(--muted);">No matching offers found. Try selecting another tab above!</div>';
-    }
-
-    function setSearch(q) {
-      document.getElementById('searchInput').value = q;
-      renderOffers();
+      `).join('') : '<div style="grid-column: 1/-1; padding:24px; text-align:center; color:var(--muted);">No matching offers found. Try another keyword or tap a portal above.</div>';
     }
 
     function openCompare(id) {
@@ -412,22 +473,31 @@
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const st = document.getElementById('mediaStatus');
       if (!SR) {
-        alert(lang === 'kn' ? 'ಧ್ವನಿ ಹುಡುಕಾಟಕ್ಕೆ Chrome ಅಥವಾ Edge ಬ್ರೌಸರ್ ಅಗತ್ಯವಿದೆ.' : 'Voice search requires Chrome or Edge browser.');
-        st.textContent = 'Voice search requires Chrome or Edge.';
+        st.textContent = lang === 'kn' ? 'Chrome / Edge ಬ್ರೌಸರ್ ಬಳಸಿ.' : 'Voice search works in Chrome / Edge browser.';
         return;
       }
+
       const rec = new SR();
       rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
-      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+
+      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ (ಕನ್ನಡ ಅಥವಾ English)...' : '🎤 Listening (English / ಕನ್ನಡ)...';
+
       rec.onresult = e => {
-        const text = e.results[0][0].transcript;
-        document.getElementById('searchInput').value = text;
-        st.textContent = `🎤 "${text}"`;
+        const transcript = e.results[0][0].transcript;
+        document.getElementById('searchInput').value = transcript;
+        st.textContent = `🎤 "${transcript}"`;
+        applySmartVoiceOrTextRouting(transcript);
         renderOffers();
       };
-      rec.onerror = (err) => {
-        st.textContent = lang === 'kn' ? '🎤 ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ - ಮಾತನಾಡಿ' : '🎤 Speech active - Speak now';
+
+      rec.onerror = err => {
+        st.textContent = err.error === 'not-allowed'
+          ? (lang === 'kn' ? '⚠️ ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ (Allow Mic)' : '⚠️ Please allow microphone permission in browser')
+          : (lang === 'kn' ? '🎤 ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ - ಮಾತನಾಡಿ' : '🎤 Speech active - Speak now');
       };
+
       rec.start();
     }
 
