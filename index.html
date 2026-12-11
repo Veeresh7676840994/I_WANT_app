@@ -693,20 +693,92 @@
       runSearch();
     }
 
-    function runSearch() {
-      const raw = document.getElementById('searchInput').value.toLowerCase().replace(/[.,!?]+/g, ' ').trim();
-      const ignore = new Set(['i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'please', 'show', 'find', 'ನನಗೆ', 'ಬೇಕು']);
-      const words = raw.split(/\s+/).filter(w => w.length > 1 && !ignore.has(w));
-      if (words.length === 0) { renderOffers(); return; }
+    const VOICE_PORTAL_ROUTES = [
+      { portal: 'water', sub: 'cans', keys: ['water', '20l', '20 litre', '20 liter', 'can', 'ro', 'aquapure', 'bisleri', 'ನೀರು', 'ಕ್ಯಾನ್', 'ಲೀಟರ್'] },
+      { portal: 'water', sub: 'tankers', keys: ['tanker', '6000', '12000', 'sump', 'ಟ್ಯಾಂಕರ್'] },
+      { portal: 'travels', sub: 'cabs', keys: ['cab', 'taxi', 'auto', 'bike taxi', 'rapido', 'ola', 'uber', 'ಕ್ಯಾಬ್', 'ಆಟೋ'] },
+      { portal: 'travels', sub: 'stays', keys: ['stay', 'hotel', 'resort', 'goa', 'gokarna', 'ಹೋಟೆಲ್', 'ರೆಸಾರ್ಟ್'] },
+      { portal: 'travels', sub: 'flights', keys: ['flight', 'indigo', 'dubai', 'mumbai', 'ವಿಮಾನ'] },
+      { portal: 'travels', sub: 'buses', keys: ['bus', 'ksrtc', 'redbus', 'abhibus', 'ಬಸ್'] },
+      { portal: 'travels', sub: 'trains', keys: ['train', 'irctc', 'railway', 'rajasthan', 'ರೈಲು'] },
+      { portal: 'food', sub: 'all', keys: ['food', 'biryani', 'chicken', 'mutton', 'dosa', 'rameshwaram', 'idli', 'parota', 'ಬಿರಿಯಾನಿ', 'ದೋಸೆ', 'ಇಡ್ಲಿ', 'ಪರೋಟ'] },
+      { portal: 'electronics', sub: 'all', keys: ['phone', 'samsung', 'moto', 'laptop', 'macbook', 'lenovo', 'headphone', 'sony', 'ಫೋನ್', 'ಲ್ಯಾಪ್‌ಟಾಪ್'] },
+      { portal: 'vehicles', sub: 'all', keys: ['bike', 'scooter', 'honda', 'sp 125', 'raider', 'platina', 'splendor', 'car', 'brezza', 'nexon', 'ಬೈಕ್', 'ಕಾರ್'] },
+      { portal: 'construction', sub: 'all', keys: ['cement', 'ultratech', 'steel', 'tmt', 'sand', 'm-sand', 'brick', 'ಸಿಮೆಂಟ್', 'ಸ್ಟೀಲ್', 'ಮರಳು'] },
+      { portal: 'home_services', sub: 'all', keys: ['ac', 'repair', 'electrician', 'plumber', 'cleaning', 'ರಿಪೇರಿ', 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', 'ಪ್ಲಂಬರ್'] },
+      { portal: 'rentals_pg', sub: 'all', keys: ['rent', '2bhk', '1bhk', 'pg', 'packers', 'movers', 'ಬಾಡಿಗೆ', 'ಮನೆ', 'ಪ್ಯಾಕರ್ಸ್'] },
+      { portal: 'groceries', sub: 'all', keys: ['grocery', 'groceries', 'rice', 'milk', 'nandini', 'vegetable', 'fruit', 'zepto', 'blinkit', 'ದಿನಸಿ', 'ಅಕ್ಕಿ', 'ಹಾಲು'] }
+    ];
+
+    function normalizeSearchText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,!?'"()]+/g, ' ')
+        .replace(/(\d+)\s*(litre|litres|liter|liters|ಲೀಟರ್)\b/g, '$1l')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function runSearch(fromVoice = false) {
+      const rawInput = document.getElementById('searchInput').value;
+      const clean = normalizeSearchText(rawInput);
+      const ignore = new Set(['i', 'want', 'a', 'an', 'the', 'for', 'to', 'me', 'please', 'show', 'find', 'need', 'ನನಗೆ', 'ಬೇಕು', 'ತೋರಿಸಿ']);
+      const words = clean.split(' ').filter(w => w.length > 1 && !ignore.has(w));
+
+      if (words.length === 0) {
+        renderOffers();
+        return;
+      }
+
+      // Auto-switch to the matching portal & sub-tab (closes unrelated route boxes)
+      let detectedPortal = null;
+      for (const route of VOICE_PORTAL_ROUTES) {
+        if (route.keys.some(k => clean.includes(k))) {
+          detectedPortal = route.portal;
+          activePortal = route.portal;
+          activeSub = route.sub;
+          renderPortals();
+          renderSubTabs();
+          break;
+        }
+      }
 
       const matches = OFFERS.filter(o => {
-        const hay = `${o.titleEn} ${o.titleKn} ${o.subEn} ${o.portal} ${o.sub} ${o.tip}`.toLowerCase();
+        if (detectedPortal && o.portal !== detectedPortal) return false;
+        const hay = normalizeSearchText(`${o.titleEn} ${o.titleKn} ${o.subEn} ${o.portal} ${o.sub} ${o.tip}`);
         return words.some(w => {
           const sing = w.endsWith('s') && w.length > 3 ? w.slice(0, -1) : w;
           return hay.includes(w) || hay.includes(sing);
         });
       });
+
       renderOfferCards(matches);
+
+      // Smoothly scroll to the results grid when triggered by mic or Search button
+      const grid = document.getElementById('offersGrid');
+      if (grid && (fromVoice || matches.length > 0)) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById('mediaStatus');
+      if (!SR) {
+        st.textContent = lang === 'kn' ? 'Chrome / Edge ಬ್ರೌಸರ್ ಬಳಸಿ.' : 'Voice search works in Chrome / Edge browser.';
+        return;
+      }
+      const rec = new SR();
+      rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
+      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript;
+        document.getElementById('searchInput').value = text;
+        st.textContent = `🎤 "${text}"`;
+        runSearch(true);
+      };
+      rec.onerror = () => { st.textContent = ''; };
+      rec.start();
     }
 
     function getOffersForCurrentTab() {
@@ -807,23 +879,6 @@
         ? saved.map(s => `<div class="comp-row best"><div><strong>${s.titleEn}</strong></div><div style="color:var(--green);font-weight:800;">${s.price}</div></div>`).join('')
         : '<p style="color:var(--muted);margin-top:10px;">No offers saved yet. Click "Save Offer" on any card.</p>';
       document.getElementById('compModal').classList.add('open');
-    }
-
-    function startVoiceSearch() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const st = document.getElementById('mediaStatus');
-      if (!SR) { st.textContent = 'Voice search works in Chrome / Edge browser.'; return; }
-      const rec = new SR();
-      rec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
-      st.textContent = lang === 'kn' ? '🎤 ಮಾತನಾಡಿ...' : '🎤 Listening...';
-      rec.onresult = e => {
-        const text = e.results[0][0].transcript;
-        document.getElementById('searchInput').value = text;
-        st.textContent = `🎤 "${text}"`;
-        runSearch();
-      };
-      rec.onerror = () => { st.textContent = ''; };
-      rec.start();
     }
 
     function handleCamSearch(e) {
